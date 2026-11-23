@@ -3,173 +3,152 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0d0d0f">
-<title>Challenge Four: Gather at Salazen Grum</title>
+<meta name="theme-color" content="#0b0d11">
+<title>Challenge Four: The White Knights</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <style>
   :root{
-    --bg:#0d0d0f; --panel:#151518; --panel-2:#1c1c20; --line:#2b2b31;
-    --text:#f3eee8; --dim:#a39b94; --faint:#6f6963;
-    --red:#b3121f; --red-bright:#d6232f; --red-dark:#5e0a12;
-    --gold:#c9a24a; --ok:#6fcf97; --radius:18px;
+    --bg:#0b0d11; --panel:#12151b; --panel-2:#181c24; --line:#272c37;
+    --text:#eef2f7; --dim:#98a2b3; --faint:#667085;
+    --blue:#6ea8ff; --blue-bright:#9cc4ff; --blue-dark:#1b3a6b; --silver:#dfe6f0;
+    --ok:#6fcf97; --warn:#f0c36a; --radius:18px;
   }
   *{ box-sizing:border-box; }
   html{ scroll-behavior:smooth; }
   body{
     margin:0; min-height:100vh; color:var(--text); font-family:'Inter',system-ui,sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased;
-    background: radial-gradient(900px 420px at 50% -120px, rgba(179,18,31,.30), transparent 70%), var(--bg);
+    background: radial-gradient(900px 420px at 50% -140px, rgba(110,168,255,.22), transparent 70%), var(--bg);
     padding-bottom: calc(60px + env(safe-area-inset-bottom));
   }
-  .wrap{ max-width:980px; margin:0 auto; padding:0 16px; }
+  .wrap{ max-width:900px; margin:0 auto; padding:0 16px; }
   .num{ font-variant-numeric: tabular-nums lining-nums; font-feature-settings:'tnum','lnum'; }
   [hidden]{ display:none !important; }
+  .glyph{ font-variant-emoji:text; }
 
-  nav.top{ position:sticky; top:0; z-index:20; backdrop-filter:blur(10px); background:rgba(13,13,15,.82); border-bottom:1px solid var(--line); }
+  nav.top{ position:sticky; top:0; z-index:20; backdrop-filter:blur(10px); background:rgba(11,13,17,.84); border-bottom:1px solid var(--line); }
   nav.top .wrap{ display:flex; gap:6px; overflow-x:auto; padding-top:10px; padding-bottom:10px; scrollbar-width:none; }
   nav.top .wrap::-webkit-scrollbar{ display:none; }
   nav.top a{ flex:none; color:var(--dim); text-decoration:none; font-size:13px; font-weight:600; padding:7px 14px; border-radius:999px; border:1px solid transparent; }
   nav.top a:hover, nav.top a:focus-visible{ color:var(--text); border-color:var(--line); outline:none; }
-  nav.top a.go{ margin-left:auto; background:var(--red); color:#fff; }
+  nav.top a.go{ margin-left:auto; background:var(--blue); color:#071225; }
 
   header.hero{ position:relative; padding:34px 0 8px; overflow:hidden; }
-  .watermark{ position:absolute; right:-40px; top:-10px; width:260px; height:260px; color:var(--red); opacity:.10; pointer-events:none; }
-  .kicker{ display:flex; align-items:center; gap:10px; color:var(--red-bright); font-size:12px; font-weight:800; letter-spacing:.28em; text-transform:uppercase; }
-  .kicker svg{ width:22px; height:22px; }
-  h1{ font-family:'Playfair Display',Georgia,serif; font-weight:800; margin:10px 0 14px; font-size:clamp(36px,9.5vw,64px); line-height:1.02; letter-spacing:-.01em; }
-  h1 em{ color:var(--red-bright); font-style:italic; }
+  .watermark{ position:absolute; right:-10px; top:-30px; font-size:260px; line-height:1; color:var(--blue); opacity:.09; pointer-events:none; }
+  .kicker{ display:flex; align-items:center; gap:10px; color:var(--blue); font-size:12px; font-weight:800; letter-spacing:.28em; text-transform:uppercase; }
+  h1{ font-family:'Playfair Display',Georgia,serif; font-weight:800; margin:10px 0 14px; font-size:clamp(38px,10vw,66px); line-height:1.02; letter-spacing:-.01em; }
+  h1 em{ color:var(--blue-bright); font-style:italic; }
   .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
   .chip-info{ font-size:13px; font-weight:600; padding:6px 12px; border-radius:999px; background:var(--panel); border:1px solid var(--line); }
-  .lede{ color:var(--dim); max-width:640px; margin:0 0 6px; font-size:15px; }
-  .thorns{ height:14px; margin:24px 0 20px; opacity:.55;
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='14'%3E%3Cpath d='M0 7h36' stroke='%23b3121f' stroke-width='1.5'/%3E%3Cpath d='M6 7l3-6 3 6M22 7l3 6 3-6' fill='%23b3121f'/%3E%3C/svg%3E") repeat-x center; }
+  .lede{ color:var(--dim); max-width:620px; margin:0 0 6px; font-size:15px; }
+  .banner{ display:inline-block; margin-top:10px; font-family:'Playfair Display',serif; font-weight:800; letter-spacing:.08em; font-size:18px; color:var(--silver); border:1px solid var(--blue-dark); background:rgba(27,58,107,.35); padding:8px 16px; border-radius:12px; }
+  .rule-line{ height:14px; margin:24px 0 20px; opacity:.5;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 7h28' stroke='%236ea8ff' stroke-width='1.2'/%3E%3Cpath d='M10 3h8v8h-8z' fill='none' stroke='%236ea8ff' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x center; }
 
   section{ margin-top:34px; scroll-margin-top:70px; }
   .sec-head{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:12px; }
   h2{ font-family:'Playfair Display',serif; font-weight:700; font-size:26px; margin:0; }
-  .part{ font-size:11px; font-weight:800; letter-spacing:.22em; text-transform:uppercase; color:var(--red-bright); }
   .sec-note{ font-size:12px; color:var(--dim); }
   .card{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px; }
-  .card + .card{ margin-top:12px; }
 
-  /* overview tiles */
-  .ov{ display:grid; gap:10px; grid-template-columns:1fr; }
-  @media(min-width:640px){ .ov{ grid-template-columns:1fr 1fr; } }
-  .tile{ background:linear-gradient(135deg,rgba(179,18,31,.22),var(--panel) 62%); border:1px solid rgba(214,35,47,.35); border-radius:var(--radius); padding:18px; }
+  .ov{ display:grid; gap:10px; grid-template-columns:repeat(3,1fr); }
+  .tile{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:14px; min-width:0; }
+  .tile.big{ grid-column:1/-1; background:linear-gradient(135deg,rgba(110,168,255,.20),var(--panel) 62%); border-color:rgba(110,168,255,.4); padding:18px; }
   .tile-label{ font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--dim); }
-  .tile-val{ font-size:clamp(46px,13vw,68px); font-weight:800; line-height:1.05; margin-top:4px; }
-  .tile-val small{ font-size:.4em; color:var(--dim); font-weight:700; margin-left:4px; }
-  .tile-sub{ font-size:13px; color:var(--dim); margin-top:2px; }
+  .tile-val{ font-size:28px; font-weight:800; line-height:1.1; margin-top:4px; }
+  .tile.big .tile-val{ font-size:clamp(54px,16vw,84px); line-height:1; }
+  .tile-val small{ font-size:.38em; color:var(--dim); font-weight:700; margin-left:5px; letter-spacing:.04em; }
 
-  /* attendance */
-  .att-top{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
-  .ring{ width:132px; height:132px; flex:none; position:relative; }
-  .ring svg{ width:100%; height:100%; transform:rotate(-90deg); }
-  .ring .bgc{ stroke:var(--panel-2); }
-  .ring .fgc{ stroke:var(--red-bright); transition:stroke-dasharray .8s cubic-bezier(.2,.8,.2,1); }
-  .ring .mid{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
-  .ring .mid b{ font-size:30px; font-weight:800; line-height:1; }
-  .ring .mid span{ font-size:11px; color:var(--dim); letter-spacing:.12em; text-transform:uppercase; margin-top:3px; }
-  .att-info{ flex:1; min-width:180px; }
-  .att-line{ font-size:18px; font-weight:700; }
-  .size-row{ display:flex; align-items:center; gap:8px; margin-top:10px; font-size:13px; color:var(--dim); flex-wrap:wrap; }
-  .size-row input{ width:78px; height:40px; padding:0 10px; border-radius:10px; border:1.5px solid var(--line); background:var(--panel-2); color:var(--text); font:700 16px 'Inter',sans-serif; }
-  .warn{ font-size:13px; color:var(--gold); margin-top:8px; }
-  .attendees{ list-style:none; margin:14px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
-  .attendees li{ display:flex; align-items:center; gap:6px; background:var(--panel-2); border:1px solid var(--line); border-radius:999px; padding:6px 8px 6px 14px; font-size:14px; font-weight:600; }
-  .attendees button{ border:none; background:transparent; color:var(--faint); cursor:pointer; font-size:14px; padding:2px 6px; border-radius:99px; }
-  .attendees button.armed{ color:#fff; background:var(--red); font-size:12px; font-weight:700; }
-
-  /* station tiles */
-  .st{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
-  .st div{ background:var(--panel-2); border:1px solid var(--line); border-radius:14px; padding:12px 8px; text-align:center; }
-  .st b{ display:block; font-size:24px; font-weight:800; }
-  .st span{ font-size:11px; color:var(--dim); font-weight:700; letter-spacing:.06em; }
-
-  /* forms */
   label.fl{ display:block; font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--dim); margin:16px 0 8px; }
   label.fl:first-child{ margin-top:0; }
-  select.sel, input.txt, input.amt{
+  input.txt, input.big{
     width:100%; height:54px; padding:0 14px; border-radius:12px; border:1.5px solid var(--line);
     background:var(--panel-2); color:var(--text); font:600 16px 'Inter',sans-serif;
   }
-  input.amt{ height:64px; font-size:30px; font-weight:800; text-align:center; }
-  select.sel:focus, input:focus{ outline:2px solid var(--red-bright); outline-offset:1px; }
-  .name-new{ margin-top:8px; }
-  .opts{ display:grid; gap:8px; grid-template-columns:repeat(3,1fr); }
-  .opts.two{ grid-template-columns:repeat(2,1fr); }
-  .opt{ min-height:56px; background:var(--panel-2); color:var(--text); border:1.5px solid var(--line); border-radius:14px; font:700 15px 'Inter',sans-serif; cursor:pointer; padding:8px 6px; transition:transform .08s ease, border-color .15s, background .15s; }
-  .opt small{ display:block; font-size:11px; font-weight:600; color:var(--dim); }
-  .opt:active{ transform:scale(.96); }
-  .opt:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
-  .opt[aria-pressed="true"]{ background:var(--red); border-color:var(--red-bright); color:#fff; }
-  .opt[aria-pressed="true"] small{ color:#ffd7da; }
-  .quick{ display:flex; gap:8px; margin-top:8px; }
-  .quick button{ flex:1; height:44px; border-radius:12px; border:1.5px solid var(--line); background:var(--panel-2); color:var(--text); font:700 14px 'Inter',sans-serif; cursor:pointer; }
-  .rule-box{ display:flex; gap:12px; align-items:flex-start; background:var(--panel-2); border:1px dashed rgba(214,35,47,.55); border-radius:14px; padding:12px 14px; margin-top:16px; cursor:pointer; font-size:14px; line-height:1.4; }
-  .rule-box input{ width:24px; height:24px; accent-color:var(--red-bright); flex:none; margin:1px 0 0; }
-  .summary{ margin:16px 0 14px; padding:14px 16px; border-radius:14px; background:var(--panel-2); border:1px dashed rgba(214,35,47,.5); text-align:center; }
+  input.big{ height:72px; font-size:38px; font-weight:800; text-align:center; }
+  input:focus{ outline:2px solid var(--blue); outline-offset:1px; }
+  .help{ font-size:12px; color:var(--dim); margin-top:6px; }
+  .opts{ display:grid; gap:8px; grid-template-columns:repeat(2,1fr); }
+  .opt{ min-height:54px; background:var(--panel-2); color:var(--text); border:1.5px solid var(--line); border-radius:14px; font:700 16px 'Inter',sans-serif; cursor:pointer; transition:transform .08s ease, border-color .15s, background .15s; }
+  .opt:active{ transform:scale(.97); }
+  .opt:focus-visible{ outline:2px solid var(--silver); outline-offset:2px; }
+  .opt[aria-pressed="true"]{ background:var(--blue); border-color:var(--blue-bright); color:#071225; }
+
+  .load-out{ margin-top:16px; padding:16px; border-radius:14px; background:var(--panel-2); border:1px dashed rgba(110,168,255,.55); text-align:center; }
+  .load-out .v{ font-size:46px; font-weight:800; line-height:1.1; color:var(--blue-bright); }
+  .load-out .v small{ font-size:.4em; color:var(--dim); margin-left:4px; }
+  .load-out .d{ font-size:13px; color:var(--dim); margin-top:4px; }
+  .load-out .w{ font-size:13px; color:var(--warn); margin-top:6px; }
+
+  .check{ display:flex; gap:12px; align-items:flex-start; background:var(--panel-2); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-top:10px; cursor:pointer; font-size:14px; line-height:1.4; }
+  .check input{ width:24px; height:24px; accent-color:var(--blue); flex:none; margin:1px 0 0; }
+  .summary{ margin:16px 0 14px; padding:14px 16px; border-radius:14px; background:var(--panel-2); border:1px dashed rgba(110,168,255,.5); text-align:center; }
   .summary .eq{ font-size:13px; color:var(--dim); }
-  .summary .add{ font-size:36px; font-weight:800; line-height:1.15; }
-  .summary .add span{ color:var(--red-bright); font-size:.5em; }
-  .submit{ width:100%; min-height:60px; border:none; border-radius:16px; cursor:pointer; background:linear-gradient(180deg,var(--red-bright),var(--red)); color:#fff; font:800 15px 'Inter',sans-serif; letter-spacing:.14em; text-transform:uppercase; box-shadow:0 12px 28px -12px rgba(214,35,47,.8); transition:transform .08s ease, filter .15s; }
-  .submit:hover:not(:disabled){ filter:brightness(1.08); }
+  .summary .add{ font-size:38px; font-weight:800; line-height:1.15; }
+  .summary .add span{ color:var(--blue); font-size:.5em; }
+  .submit{ width:100%; min-height:60px; border:none; border-radius:16px; cursor:pointer; background:linear-gradient(180deg,var(--blue-bright),var(--blue)); color:#071225; font:800 15px 'Inter',sans-serif; letter-spacing:.14em; text-transform:uppercase; box-shadow:0 12px 28px -14px rgba(110,168,255,.9); transition:transform .08s ease, filter .15s; }
+  .submit:hover:not(:disabled){ filter:brightness(1.07); }
   .submit:active:not(:disabled){ transform:scale(.98); }
   .submit:disabled{ background:var(--panel-2); color:var(--faint); box-shadow:none; cursor:not-allowed; border:1px solid var(--line); }
-  .submit.small{ min-height:52px; font-size:14px; letter-spacing:.1em; }
   .lock-note{ margin-top:10px; font-size:13px; color:var(--dim); text-align:center; min-height:19px; }
   .ok{ margin-top:12px; padding:12px 14px; border-radius:12px; background:rgba(111,207,151,.10); border:1px solid rgba(111,207,151,.4); color:var(--ok); font-size:14px; font-weight:600; text-align:center; }
 
-  /* lists */
   ol.lb{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
-  .lb-row{ display:grid; grid-template-columns:40px 1fr; gap:10px; align-items:center; background:var(--panel-2); border:1px solid var(--line); border-radius:14px; padding:12px 12px 12px 8px; }
-  .lb-row.first{ border-color:rgba(201,162,74,.65); background:linear-gradient(135deg,rgba(179,18,31,.28),var(--panel-2) 70%); }
-  .pos{ font-family:'Playfair Display',serif; font-size:26px; font-weight:800; text-align:center; color:var(--dim); }
-  .lb-row.first .pos{ color:var(--gold); }
+  .lb-row{ display:grid; grid-template-columns:42px 1fr; gap:10px; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:14px 14px 14px 8px; }
+  .lb-row.first{ border-color:rgba(223,230,240,.75); background:linear-gradient(135deg,rgba(110,168,255,.24),var(--panel) 70%); box-shadow:0 10px 30px -16px rgba(110,168,255,.8); }
+  .pos{ font-family:'Playfair Display',serif; font-size:28px; font-weight:800; text-align:center; color:var(--dim); }
+  .lb-row.first .pos{ color:var(--silver); }
   .lb-top{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
-  .lb-name{ font-weight:700; font-size:16px; overflow-wrap:anywhere; }
-  .lb-row.first .lb-name::before{ content:'♛ '; color:var(--gold); }
-  .lb-kg{ font-size:22px; font-weight:800; flex:none; }
-  .lb-sub{ font-size:12px; color:var(--dim); margin-top:2px; }
-  .bar{ height:6px; border-radius:99px; background:var(--bg); margin:8px 0 2px; overflow:hidden; }
-  .bar i{ display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--red-dark),var(--red-bright)); transition:width .8s cubic-bezier(.2,.8,.2,1); }
-  .empty{ color:var(--dim); text-align:center; padding:22px 8px; font-size:14px; }
-  ul.feed{ list-style:none; margin:0; padding:0; }
-  .feed li{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:11px 0; border-bottom:1px solid var(--line); font-size:14px; }
-  .feed li:last-child{ border-bottom:none; }
-  .feed .who{ color:var(--dim); font-size:12px; display:block; }
-  .feed .right{ display:flex; align-items:center; gap:6px; flex:none; flex-wrap:wrap; justify-content:flex-end; }
-  .feed .when{ color:var(--dim); font-size:12px; white-space:nowrap; }
+  .lb-name{ font-weight:700; font-size:17px; overflow-wrap:anywhere; }
+  .lb-row.first .lb-name::before{ content:'♞\FE0E '; color:var(--silver); }
+  .lb-reps{ font-size:26px; font-weight:800; flex:none; }
+  .lb-reps small{ font-size:12px; color:var(--dim); margin-left:3px; font-weight:700; }
+  .bar{ height:7px; border-radius:99px; background:var(--panel-2); margin:9px 0 6px; overflow:hidden; }
+  .bar i{ display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--blue-dark),var(--blue-bright)); transition:width .8s cubic-bezier(.2,.8,.2,1); }
+  .lb-sub{ font-size:12px; color:var(--dim); display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .tag{ color:var(--warn); font-weight:600; }
+  .acts{ display:flex; gap:6px; align-items:center; }
   .mini{ height:34px; padding:0 12px; border-radius:9px; border:1.5px solid var(--line); background:var(--panel-2); color:var(--text); font:700 12px 'Inter',sans-serif; cursor:pointer; }
-  .mini.save{ background:var(--red); border-color:var(--red-bright); color:#fff; }
-  .mini.armed{ background:var(--red); border-color:var(--red-bright); color:#fff; }
-  .edit-in{ width:84px; height:34px; border-radius:9px; border:1.5px solid var(--red-bright); background:var(--panel-2); color:var(--text); font:700 15px 'Inter',sans-serif; text-align:center; }
+  .mini.save{ background:var(--blue); border-color:var(--blue-bright); color:#071225; }
+  .mini.armed{ background:#c2332f; border-color:#e5605c; color:#fff; }
+  .edit-in{ width:90px; height:36px; border-radius:9px; border:1.5px solid var(--blue); background:var(--panel-2); color:var(--text); font:700 16px 'Inter',sans-serif; text-align:center; }
+  .lb-edit{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; padding-top:12px; border-top:1px solid var(--line); }
+  .lb-edit label{ display:flex; flex-direction:column; gap:4px; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); }
+  .lb-edit label.wide{ grid-column:1/-1; }
+  .lb-edit input{ height:44px; padding:0 10px; border-radius:10px; border:1.5px solid var(--line); background:var(--panel-2); color:var(--text); font:600 16px 'Inter',sans-serif; text-transform:none; letter-spacing:0; }
+  .lb-edit input:focus{ outline:2px solid var(--blue); outline-offset:1px; }
+  .lb-edit .edit-btns{ grid-column:1/-1; display:flex; gap:8px; }
+  .lb-edit .mini{ height:44px; flex:1; }
+  .empty{ color:var(--dim); text-align:center; padding:24px 8px; font-size:14px; }
 
   .decree{ font-size:15px; }
-  .decree h3{ font-family:'Playfair Display',serif; font-size:20px; margin:22px 0 6px; color:var(--red-bright); }
+  .decree h3{ font-family:'Playfair Display',serif; font-size:20px; margin:22px 0 6px; color:var(--blue-bright); }
   .decree h3:first-child{ margin-top:0; }
-  .decree p{ margin:0 0 10px; color:#e3dcd4; }
-  .decree ul{ margin:0 0 10px; padding-left:20px; color:#e3dcd4; }
-  .decree .queen{ font-family:'Playfair Display',serif; font-style:italic; font-size:19px; color:var(--text); }
-  .decree .key{ border:1px solid rgba(214,35,47,.5); background:rgba(179,18,31,.12); border-radius:14px; padding:14px 16px; margin:10px 0 14px; }
-  .decree .sign{ font-family:'Playfair Display',serif; font-weight:800; letter-spacing:.06em; color:var(--red-bright); font-size:20px; margin-top:18px; }
+  .decree p{ margin:0 0 10px; color:#dde3ec; }
+  .decree ul{ margin:0 0 10px; padding-left:20px; color:#dde3ec; }
+  .decree li{ margin-bottom:4px; }
+  .decree .loads{ display:grid; gap:10px; grid-template-columns:1fr 1fr; margin:8px 0 14px; }
+  .decree .loads div{ background:var(--panel-2); border:1px solid var(--line); border-radius:14px; padding:12px 14px; font-size:14px; }
+  .decree .loads b{ display:block; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--blue); margin-bottom:6px; }
+  .decree .sign{ font-family:'Playfair Display',serif; font-weight:800; letter-spacing:.06em; color:var(--blue-bright); font-size:20px; margin-top:18px; }
+  .setup-error{ margin:18px 0; padding:14px 16px; border-radius:14px; background:rgba(240,195,106,.1); border:1px solid var(--warn); font-size:14px; }
 
-  .setup-error{ margin:18px 0; padding:14px 16px; border-radius:14px; background:rgba(214,35,47,.12); border:1px solid var(--red-bright); font-size:14px; }
-
-  .sheet{ position:fixed; inset:0; z-index:50; display:flex; align-items:flex-end; justify-content:center; background:rgba(0,0,0,.72); backdrop-filter:blur(3px); }
+  .sheet{ position:fixed; inset:0; z-index:50; display:flex; align-items:flex-end; justify-content:center; background:rgba(0,0,0,.74); backdrop-filter:blur(3px); }
   .sheet-card{ width:100%; max-width:480px; background:var(--panel); border:1px solid var(--line); border-radius:24px 24px 0 0; padding:24px 20px calc(24px + env(safe-area-inset-bottom)); text-align:center; animation:rise .25s ease; }
   @media(min-width:600px){ .sheet{ align-items:center; } .sheet-card{ border-radius:24px; } }
   @keyframes rise{ from{ transform:translateY(30px); opacity:0; } }
   .sheet-card h3{ font-family:'Playfair Display',serif; margin:0 0 4px; font-size:24px; }
-  .sheet-big{ font-size:54px; font-weight:800; color:var(--red-bright); line-height:1.1; margin:8px 0 2px; }
-  .sheet-sub{ color:var(--dim); font-size:15px; margin-bottom:20px; }
+  .sheet-big{ font-size:60px; font-weight:800; color:var(--blue-bright); line-height:1.1; margin:8px 0 2px; }
+  .sheet-sub{ color:var(--dim); font-size:15px; margin-bottom:8px; }
+  .sheet-warn{ color:var(--warn); font-size:13px; margin-bottom:18px; }
   .sheet-actions{ display:grid; gap:10px; }
   .btn-ghost{ min-height:52px; border-radius:14px; border:1.5px solid var(--line); background:transparent; color:var(--text); font:700 15px 'Inter',sans-serif; cursor:pointer; }
-  .toast{ position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(20px); background:var(--panel-2); border:1px solid var(--red-bright); padding:11px 18px; border-radius:14px; font-size:14px; font-weight:600; opacity:0; pointer-events:none; transition:all .25s ease; z-index:60; max-width:92vw; text-align:center; }
+  .toast{ position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(20px); background:var(--panel-2); border:1px solid var(--blue); padding:11px 18px; border-radius:14px; font-size:14px; font-weight:600; opacity:0; pointer-events:none; transition:all .25s ease; z-index:60; max-width:92vw; text-align:center; }
   .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
   footer{ margin-top:40px; text-align:center; color:var(--faint); font-size:12px; }
+  @media(max-width:420px){ .decree .loads{ grid-template-columns:1fr; } }
   @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } html{ scroll-behavior:auto; } }
 </style>
 </head>
@@ -177,180 +156,133 @@
 
 <nav class="top" aria-label="Sections">
   <div class="wrap">
-    <a href="#part1">Part One</a>
-    <a href="#part2">Part Two</a>
-    <a href="#rules">The Decree</a>
-    <a class="go" href="#you">Check in / record</a>
+    <a href="#board">Leaderboard</a>
+    <a href="#load">My load</a>
+    <a href="#rules">The Rules</a>
+    <a class="go" href="#lock">Lock in my score</a>
   </div>
 </nav>
 
 <div class="wrap">
   <header class="hero">
-    <svg class="watermark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M32 8c-10 0-18 6-18 15 0 10 8 16 18 16s18-6 18-16c0-9-8-15-18-15z"/>
-      <path d="M32 15c-6 0-11 4-11 9 0 6 5 10 11 10s11-4 11-10c0-5-4-7-8-7s-6 2-6 6 3 5 5 5"/>
-      <path d="M32 39v21M32 48c-7-1-11-5-12-9M32 53c6-1 10-4 12-8"/>
-    </svg>
-    <div class="kicker">
-      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 8c-10 0-18 6-18 15 0 10 8 16 18 16s18-6 18-16c0-9-8-15-18-15z"/><path d="M32 39v21M32 48c-7-1-11-5-12-9"/></svg>
-      Challenge Four
-    </div>
-    <h1>Gather at <em>Salazen Grum</em></h1>
+    <div class="watermark glyph" aria-hidden="true">♞&#xFE0E;</div>
+    <div class="kicker"><span class="glyph" aria-hidden="true">♞&#xFE0E;</span> Challenge Four</div>
+    <h1>The <em>White Knights</em></h1>
     <div class="chips">
       <span class="chip-info">Team Cheshire Cats</span>
-      <span class="chip-info" id="dateChip">Today</span>
+      <span class="chip-info" id="dateChip">Tuesday 24th</span>
     </div>
-    <p class="lede">The Queen has called you all to Salazen Grum. Showing up is not enough. You will be judged twice: once on attendance, once on performance.</p>
+    <p class="lede">Strength alone is not enough. The White Knights will test your strength endurance.</p>
+    <div class="banner">ONE SET. MAX REPS.</div>
   </header>
 
   <div class="setup-error" id="setupError" hidden>
-    <b>Setup not finished.</b> The Challenge Four tables were not found. In Supabase, open SQL Editor and run <code>cheshire-challenge4-setup.sql</code>, then refresh this page.
+    <b>Setup not finished.</b> The White Knights table was not found. In Supabase, open SQL Editor and run <code>cheshire-whiteknights-setup.sql</code>, then refresh this page.
   </div>
 
-  <div class="thorns" aria-hidden="true"></div>
+  <div class="rule-line" aria-hidden="true"></div>
 
   <div class="ov" aria-label="Cheshire Cats scoreboard">
-    <div class="tile">
-      <div class="tile-label">Part One · Attendance today</div>
-      <div class="tile-val num" id="ovPct">0<small>%</small></div>
-      <div class="tile-sub" id="ovPctSub">Set your team size to see the percentage</div>
+    <div class="tile big">
+      <div class="tile-label">Cheshire Cats · total reps</div>
+      <div class="tile-val num" id="ovTotal">0<small>reps</small></div>
     </div>
-    <div class="tile">
-      <div class="tile-label">Part Two · Team total</div>
-      <div class="tile-val num" id="ovTotal">0<small>pts</small></div>
-      <div class="tile-sub" id="ovTotalSub">Every calorie and every wall-ball rep counts</div>
-    </div>
+    <div class="tile"><div class="tile-label">Knights in</div><div class="tile-val num" id="ovCount">0</div></div>
+    <div class="tile"><div class="tile-label">Best set</div><div class="tile-val num" id="ovBest">0</div></div>
+    <div class="tile"><div class="tile-label">Average</div><div class="tile-val num" id="ovAvg">0</div></div>
   </div>
 
-  <section id="you">
-    <div class="sec-head"><h2>Who are you?</h2><span class="sec-note">Pick your name first</span></div>
+  <section id="load">
+    <div class="sec-head"><h2>Find your load</h2><span class="sec-note">Not saved anywhere</span></div>
     <div class="card">
-      <label class="fl" for="nameSel">Your name</label>
-      <select class="sel" id="nameSel"></select>
-      <input type="text" class="txt name-new" id="nameNew" maxlength="30" placeholder="Type your name" autocomplete="given-name" hidden>
+      <label class="fl" id="sexLbl">Category</label>
+      <div class="opts" id="sexOpts" role="group" aria-labelledby="sexLbl">
+        <button type="button" class="opt" data-sex="m" aria-pressed="false">Male</button>
+        <button type="button" class="opt" data-sex="f" aria-pressed="false">Female</button>
+      </div>
+      <label class="fl" for="bwInput">Your bodyweight (kg)</label>
+      <input class="txt num" type="number" id="bwInput" inputmode="decimal" min="30" max="250" step="0.1" placeholder="e.g. 78.5">
+      <div class="load-out" id="loadOut"><div class="d">Choose your category and enter your bodyweight to see your bar load.</div></div>
+      <div class="help">This calculator runs on your phone only. Your bodyweight and category are never saved or shared. Your trainer has the final say on your load.</div>
     </div>
   </section>
 
-  <section id="part1">
-    <div class="sec-head"><div><div class="part">Part One</div><h2>Answer the call</h2></div><span class="sec-note">Highest % of the team in class wins</span></div>
+  <section id="lock">
+    <div class="sec-head"><h2>Lock in your score</h2><span class="sec-note">One set. One score.</span></div>
     <div class="card">
-      <div class="att-top">
-        <div class="ring" aria-hidden="true">
-          <svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="42" fill="none" stroke-width="10"/><circle class="fgc" id="ringFill" cx="50" cy="50" r="42" fill="none" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg>
-          <div class="mid"><b class="num" id="ringPct">0%</b><span>in class</span></div>
-        </div>
-        <div class="att-info">
-          <div class="att-line num" id="attLine">0 checked in</div>
-          <div class="size-row">
-            <label for="sizeInput">Cheshire Cats team size</label>
-            <input type="number" id="sizeInput" inputmode="numeric" min="0" max="500" step="1" value="0">
-          </div>
-          <div class="warn" id="attWarn" hidden></div>
-        </div>
-      </div>
-      <button class="submit small" id="checkinBtn" type="button" style="margin-top:16px" disabled>I’m here. Check me in</button>
-      <div class="lock-note" id="checkinNote"></div>
-      <ul class="attendees" id="attendees"></ul>
-      <div class="sec-note" style="margin-top:12px">Only team members count towards the percentage. Partners from other teams or non-team recruits are not checked in here.</div>
-    </div>
-  </section>
+      <label class="fl" for="nameInput">Your name</label>
+      <input class="txt" type="text" id="nameInput" maxlength="30" placeholder="First name and last initial" autocomplete="given-name">
+      <div class="help">Use the same name every time. Two people with the same first name? Add a last initial.</div>
 
-  <section id="part2">
-    <div class="sec-head"><div><div class="part">Part Two</div><h2>The summit battle</h2></div><span class="sec-note">Calories + reps = points</span></div>
-    <div class="card">
-      <div class="st">
-        <div><b class="num" id="tSki">0</b><span>SKIERG CAL</span></div>
-        <div><b class="num" id="tRow">0</b><span>ROWERG CAL</span></div>
-        <div><b class="num" id="tWb">0</b><span>WALL BALL REPS</span></div>
-      </div>
-    </div>
+      <label class="fl" for="repsInput">Total reps in your set</label>
+      <input class="big num" type="number" id="repsInput" inputmode="numeric" min="0" max="500" step="1" placeholder="0">
 
-    <div class="card">
-      <label class="fl" id="stLbl">Which station?</label>
-      <div class="opts" id="stOpts" role="group" aria-labelledby="stLbl">
-        <button type="button" class="opt" data-st="skierg" aria-pressed="false">SkiErg<small>calories</small></button>
-        <button type="button" class="opt" data-st="rowerg" aria-pressed="false">RowErg<small>calories</small></button>
-        <button type="button" class="opt" data-st="wallballs" aria-pressed="false">Wall Balls<small>reps</small></button>
-      </div>
+      <label class="fl" for="spotterInput">Who spotted and counted your reps?</label>
+      <input class="txt" type="text" id="spotterInput" maxlength="30" placeholder="Trainer or someone from another team">
 
-      <div id="wbWrap" hidden>
-        <label class="fl" id="wbLbl">Wall ball weight</label>
-        <div class="opts two" id="wbOpts" role="group" aria-labelledby="wbLbl">
-          <button type="button" class="opt" data-wb="6" aria-pressed="false">6 kg<small>men and women</small></button>
-          <button type="button" class="opt" data-wb="4" aria-pressed="false">4 kg<small>women only</small></button>
-        </div>
-      </div>
-
-      <label class="fl" for="amtInput" id="amtLbl">How many calories?</label>
-      <input class="amt num" type="number" id="amtInput" inputmode="numeric" min="1" max="5000" step="1" placeholder="0">
-      <div class="quick">
-        <button type="button" data-add="10">+10</button><button type="button" data-add="25">+25</button><button type="button" data-add="50">+50</button><button type="button" data-clear>Clear</button>
-      </div>
-
-      <label class="fl" for="partnerInput">Partner (optional)</label>
-      <input class="txt" type="text" id="partnerInput" maxlength="30" placeholder="Who you worked with">
-
-      <label class="rule-box" for="sameBox">
-        <input type="checkbox" id="sameBox">
-        <span><b>The important rule:</b> my partner and I used the <b>same</b> rower, SkiErg or wall-ball station. This is one shared effort, not a combined total from separate machines.</span>
-      </label>
+      <label class="check" for="chkLock"><input type="checkbox" id="chkLock"><span>Every counted rep had my <b>arms fully locked out at the top</b>.</span></label>
+      <label class="check" for="chkSpot"><input type="checkbox" id="chkSpot"><span>My reps were <b>counted by a trainer or someone from another team</b>, in <b>one set only</b>.</span></label>
 
       <div class="summary">
-        <div class="eq num" id="eq">Choose your name, a station and your score</div>
-        <div class="add num" id="addPts">+0<span> pts</span></div>
+        <div class="eq num" id="eq">Enter your name and your reps</div>
+        <div class="add num" id="addReps">+0<span> reps</span></div>
       </div>
-      <button class="submit" id="submitBtn" type="button" disabled>Submit my score</button>
+      <button class="submit" id="submitBtn" type="button" disabled>Lock in my score</button>
       <div class="lock-note" id="lockNote"></div>
       <div class="ok" id="okMsg" hidden></div>
-      <div class="sec-note" style="margin-top:10px;text-align:center">Paired with someone from another team? You each record the full score for your own team.</div>
     </div>
+  </section>
 
-    <div class="sec-head" style="margin-top:26px"><h2 style="font-size:22px">Top contributors</h2></div>
-    <ol class="lb" id="lb"><li class="empty">No scores yet.</li></ol>
-
-    <div class="sec-head" style="margin-top:26px"><h2 style="font-size:22px">Recent scores</h2><span class="sec-note">Fix a mistake with Edit</span></div>
-    <div class="card"><ul class="feed" id="feed"><li class="empty">No scores yet.</li></ul></div>
+  <section id="board">
+    <div class="sec-head"><h2>The Knights</h2><span class="sec-note">Ranked by reps · updates live</span></div>
+    <ol class="lb" id="lb"><li class="empty">Loading the field…</li></ol>
   </section>
 
   <section id="rules">
-    <div class="sec-head"><h2>The Decree</h2></div>
+    <div class="sec-head"><h2>The Rules</h2></div>
     <div class="card decree">
-      <h3>Gather at Salazen Grum</h3>
-      <p class="queen">The Queen has called you all to Salazen Grum.</p>
-      <p>This time, simply showing up is not enough. You will be judged twice.</p>
+      <h3>Challenge Four: The White Knights</h3>
+      <p>Strength alone is not enough. Tomorrow, the White Knights will test your strength endurance.</p>
+      <p><b>ONE SET. MAX REPS.</b> Complete as many bench press repetitions as possible in one unbroken set.</p>
 
-      <h3>Part One: answer the call</h3>
-      <p>The first battle is attendance. The team with the <b>highest percentage of team members attending class on the day</b> wins Part One.</p>
-      <p>This is based on <b>percentage attendance</b>, not total numbers. If the Queen calls for you, you had better be there.</p>
-
-      <h3>Part Two: the summit battle</h3>
-      <p>During class, complete the session exactly as briefed by the trainers. This time you will also be recording your team’s performance. Your score comes from:</p>
-      <ul><li><b>SkiErg:</b> calories</li><li><b>RowErg:</b> calories</li><li><b>Wall Balls:</b> reps</li></ul>
-      <p>Every valid calorie and every valid wall-ball rep contributes to your team total.</p>
-      <p>If you are paired with someone from another team, <b>both athletes record the full score for their own team</b>. You may also recruit a <b>non-team member</b> to work with you. You may complete <b>as many classes as you wish</b> and may change teammates between classes.</p>
-
-      <h3>The important rule</h3>
-      <div class="key">
-        <p style="margin:0 0 8px">For your score to count, you and your partner must be using the <b>same machine or wall-ball station</b>. That means the same rower, SkiErg or wall ball.</p>
-        <p style="margin:0 0 8px"><b>Wall-ball weights:</b> Men 6 kg. Women 6 kg or 4 kg.</p>
-        <p style="margin:0">No splitting onto separate machines and combining the result. One station. One shared effort. One recorded score.</p>
+      <h3>Your load</h3>
+      <p>Your load is based on bodyweight.</p>
+      <div class="loads">
+        <div><b>Males</b>Over 90 kg: 45% bodyweight<br>Under 90 kg: 50% bodyweight</div>
+        <div><b>Females</b>Over 75 kg: 36% bodyweight<br>Under 75 kg: 40% bodyweight</div>
       </div>
-      <p>Every class is another chance to add to your team total. At the end of the day, there will be one winner for attendance and one winner for performance.</p>
-      <p>The Queen wants to know which team answers the call… and which team can actually deliver once they arrive.</p>
-      <div class="sign">GATHER AT SALAZEN GRUM.</div>
+      <p>Exactly 90 kg (male) or exactly 75 kg (female) counts as <b>over</b>.</p>
+
+      <h3>The rules</h3>
+      <ul>
+        <li>One set only</li>
+        <li>Maximum repetitions</li>
+        <li>Arms must fully lock out at the top of every rep</li>
+        <li>You may rest at the top of the lift</li>
+        <li>Once the set ends, your score is locked in</li>
+        <li>Have a trainer or someone from another team spot you and count your reps</li>
+      </ul>
+
+      <h3>The score</h3>
+      <p>The team score is the <b>total reps from your team</b>: every member’s locked-in rep count added together.</p>
+
+      <p>Every rep matters. This is not about who can lift the heaviest weight. It is about who can keep going when the weight starts to fight back.</p>
+      <p>The White Knights are watching. Show them what you’ve got.</p>
+      <div class="sign">ONE SET. MAX REPS.</div>
     </div>
   </section>
 
-  <footer>All times New Zealand. Scores are saved to the shared database and update live for everyone. ♥ ♠ ♦ ♣</footer>
+  <footer>All times New Zealand. Scores are saved to the shared database and update live for everyone. <span class="glyph">♘&#xFE0E; ♞&#xFE0E;</span></footer>
 </div>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
   <div class="sheet-card">
-    <h3 id="sheetTitle">Confirm your score</h3>
-    <div class="sheet-big num" id="sheetBig">+0</div>
+    <h3 id="sheetTitle">Lock in this score?</h3>
+    <div class="sheet-big num" id="sheetBig">0 reps</div>
     <div class="sheet-sub" id="sheetSub"></div>
+    <div class="sheet-warn">Made a mistake? You can fix it afterwards with ✎ Correct on your row.</div>
     <div class="sheet-actions">
-      <button class="submit" id="confirmBtn" type="button">Yes, add it to the total</button>
+      <button class="submit" id="confirmBtn" type="button">Yes, lock it in</button>
       <button class="btn-ghost" id="cancelBtn" type="button">Go back</button>
     </div>
   </div>
@@ -365,333 +297,227 @@
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   const TZ = 'Pacific/Auckland';
+  const EVENT_DATE = '2026-11-24';      // Tuesday 24th
   const TEAM = 'Cheshire Cats';
   const $ = id => document.getElementById(id);
 
   /*PURE-START*/
-  const STATIONS = {
-    skierg:    { label: 'SkiErg',     unit: 'calories', short: 'cal' },
-    rowerg:    { label: 'RowErg',     unit: 'calories', short: 'cal' },
-    wallballs: { label: 'Wall Balls', unit: 'reps',     short: 'reps' }
-  };
-  function nzDay(ms){
-    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Pacific/Auckland', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
+  // Load rules from the brief. Exactly 90 kg (male) or 75 kg (female) counts as OVER.
+  function loadFor(sex, bw){
+    if(!(bw >= 30 && bw <= 250) || (sex !== 'm' && sex !== 'f')) return null;
+    const limit = sex === 'm' ? 90 : 75;
+    const over = bw >= limit;
+    const pct = sex === 'm' ? (over ? 45 : 50) : (over ? 36 : 40);
+    const exact = bw * pct / 100;
+    return {
+      pct, exact: Math.round(exact * 10) / 10, rounded: Math.round(exact * 2) / 2,
+      band: over ? 'over ' + limit + ' kg' : 'under ' + limit + ' kg'
+    };
   }
-  function pctAttend(attended, size){
-    if(!(size > 0)) return 0;
-    return Math.min(100, Math.round(attended / size * 1000) / 10);
-  }
-  function ordinal(n){
-    const v = n % 100;
-    if(v >= 11 && v <= 13) return n + 'th';
-    return n + (['th','st','nd','rd'][n % 10] || 'th');
-  }
-  function rankPeople(rows){
-    const sorted = rows.slice().sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+  function validReps(n){ return Number.isInteger(n) && n >= 0 && n <= 500; }
+  function totalReps(rows){ return rows.reduce((s, r) => s + r.reps, 0); }
+  function averageReps(rows){ return rows.length ? Math.round(totalReps(rows) / rows.length * 10) / 10 : 0; }
+  function rankKnights(rows){
+    const sorted = rows.slice().sort((a, b) => b.reps - a.reps || a.name.localeCompare(b.name));
     let pos = 0, prev = null;
-    return sorted.map((r, i) => {
-      if(prev === null || r.total !== prev){ pos = i + 1; prev = r.total; }
-      return Object.assign({}, r, { pos });
-    });
+    return sorted.map((r, i) => { if(prev === null || r.reps !== prev){ pos = i + 1; prev = r.reps; } return Object.assign({}, r, { pos }); });
   }
-  function teamPoints(ski, row, wb){ return ski + row + wb; }
-  function validAmount(n){ return Number.isInteger(n) && n >= 1 && n <= 5000; }
+  function ordinal(n){ const v = n % 100; if(v >= 11 && v <= 13) return n + 'th'; return n + (['th','st','nd','rd'][n % 10] || 'th'); }
+  function normName(s){ return (s || '').trim().replace(/\s+/g, ' '); }
   /*PURE-END*/
 
-  const state = { size: 0, att: [], totals: { ski_cal: 0, row_cal: 0, wb_reps: 0, total: 0, entries: 0 }, people: [], recent: [], offset: 0, ready: false, setupMissing: false };
-  let selNameVal = '', nameInit = false, station = null, wbWeight = null, pendingId = null, sending = false;
-  let editingId = null, armedKey = null, armedTimer = null, today = nzDay(Date.now());
+  const state = { scores: [], ready: false, setupMissing: false };
+  let sex = null, pendingId = null, sending = false, editingId = null, armedId = null, armedTimer = null;
 
   const fmt = n => Number(n).toLocaleString('en-NZ');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const nowMs = () => Date.now() + state.offset;
   function uuid(){
     if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
     return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
   }
   const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k, v){ try{ localStorage.setItem(k, v); }catch(e){} } };
   function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 3400); }
-  function nzClock(ms){
-    const o = {};
-    new Intl.DateTimeFormat('en-NZ', { timeZone: TZ, weekday: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(ms)).forEach(p => { o[p.type] = p.value; });
-    return o;
-  }
-  const nzTime = ms => { const p = nzClock(ms); return p.hour + ':' + p.minute; };
+  const nzTime = ms => new Intl.DateTimeFormat('en-NZ', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms));
+  const existingFor = name => state.scores.find(s => s.name.toLowerCase() === name.toLowerCase());
 
-  // ---------- name (needed for every check-in and every score) ----------
-  const namesList = () => {
-    const set = new Map();
-    state.people.forEach(p => set.set(p.name.toLowerCase(), p.name));
-    state.att.forEach(a => { if(!set.has(a.name.toLowerCase())) set.set(a.name.toLowerCase(), a.name); });
-    return Array.from(set.values()).sort((a, b) => a.localeCompare(b));
-  };
-  function currentName(){
-    let v = selNameVal === '__new__' ? $('nameNew').value : selNameVal;
-    v = (v || '').trim().replace(/\s+/g, ' ');
-    if(!v) return '';
-    const m = namesList().find(n => n.toLowerCase() === v.toLowerCase());
-    return (m || v).slice(0, 30);
-  }
-  const hasName = () => currentName().length >= 2;
-  function renderNameSelect(){
-    const names = namesList();
-    if(selNameVal === '__new__'){
-      const m = names.find(n => n.toLowerCase() === $('nameNew').value.trim().toLowerCase());
-      if(m){ selNameVal = m; $('nameNew').value = ''; }
-    }
-    if(selNameVal && selNameVal !== '__new__' && !names.includes(selNameVal)) selNameVal = '';
-    $('nameSel').innerHTML = '<option value="">Select your name…</option>' + names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('') + '<option value="__new__">+ My name isn’t here</option>';
-    $('nameSel').value = selNameVal;
-    $('nameNew').hidden = selNameVal !== '__new__';
+  // ---------- load calculator (nothing here is saved) ----------
+  function renderLoad(){
+    document.querySelectorAll('[data-sex]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sex === sex)));
+    const bw = parseFloat($('bwInput').value), r = loadFor(sex, bw), out = $('loadOut');
+    if(!r){ out.innerHTML = '<div class="d">Choose your category and enter your bodyweight (30 to 250 kg) to see your bar load.</div>'; return; }
+    out.innerHTML = `<div class="v num">${r.rounded}<small>kg</small></div>
+      <div class="d num">${r.pct}% of ${bw} kg bodyweight (${r.band}) = ${r.exact} kg, shown to the nearest 0.5 kg</div>
+`;
   }
 
   // ---------- rendering ----------
-  function renderHeader(){
-    const p = nzClock(nowMs());
-    $('dateChip').textContent = p.weekday + ' ' + ordinal(parseInt(p.day, 10));
+  function renderOverview(){
+    const rows = state.scores, best = rows.reduce((m, r) => Math.max(m, r.reps), 0);
+    $('ovTotal').innerHTML = fmt(totalReps(rows)) + '<small>reps</small>';
+    $('ovCount').textContent = fmt(rows.length);
+    $('ovBest').textContent = fmt(best);
+    $('ovAvg').textContent = fmt(averageReps(rows));
   }
 
-  function renderAttendance(){
-    const n = state.att.length, size = state.size, pct = pctAttend(n, size);
-    const label = Number.isInteger(pct) ? String(pct) : pct.toFixed(1);
-    $('ovPct').innerHTML = (size > 0 ? label : '0') + '<small>%</small>';
-    $('ovPctSub').textContent = size > 0 ? `${n} of ${size} team members checked in today` : 'Set your team size to see the percentage';
-    $('ringPct').textContent = (size > 0 ? label : '0') + '%';
-    $('ringFill').setAttribute('stroke-dasharray', pct + ' 100');
-    $('attLine').textContent = size > 0 ? `${n} of ${size} in class` : `${n} checked in`;
-    if(document.activeElement !== $('sizeInput')) $('sizeInput').value = size;
-    const w = $('attWarn');
-    if(size > 0 && n > size){ w.hidden = false; w.textContent = 'More people have checked in than your team size. Raise the team size so the percentage is right.'; }
-    else if(size === 0){ w.hidden = false; w.textContent = 'Enter how many people are on the Cheshire Cats team.'; }
-    else w.hidden = true;
-
-    const me = hasName() ? state.att.find(a => a.name.toLowerCase() === currentName().toLowerCase()) : null;
-    $('checkinBtn').disabled = !hasName() || !!me || !state.ready;
-    $('checkinBtn').textContent = me ? '✔ You’re checked in' : 'I’m here. Check me in';
-    $('checkinNote').textContent = !hasName() ? 'Select your name first.' : '';
-
-    $('attendees').innerHTML = state.att.length ? state.att.map(a => {
-      const armed = armedKey === 'a:' + a.id;
-      return `<li>${esc(a.name)}<button type="button" data-rmatt="${a.id}" class="${armed ? 'armed' : ''}" aria-label="Remove ${esc(a.name)}">${armed ? 'Tap to remove' : '✕'}</button></li>`;
-    }).join('') : '<li style="border-style:dashed;color:var(--dim)">Nobody checked in yet</li>';
-  }
-
-  function renderTotals(){
-    const t = state.totals;
-    $('tSki').textContent = fmt(t.ski_cal); $('tRow').textContent = fmt(t.row_cal); $('tWb').textContent = fmt(t.wb_reps);
-    $('ovTotal').innerHTML = fmt(t.total) + '<small>pts</small>';
-    $('ovTotalSub').textContent = t.entries ? `${fmt(t.entries)} score${t.entries === 1 ? '' : 's'} recorded · last at ${t.last_at ? nzTime(new Date(t.last_at).getTime()) : '—'}` : 'Every calorie and every wall-ball rep counts';
-  }
-
-  function renderPeople(){
-    const ranked = rankPeople(state.people);
-    if(!ranked.length){ $('lb').innerHTML = '<li class="empty">No scores yet.</li>'; return; }
-    const top = ranked[0].total;
-    $('lb').innerHTML = ranked.map(r => `<li class="lb-row${r.pos === 1 && top > 0 ? ' first' : ''}">
-      <div class="pos num">${r.pos}</div>
-      <div><div class="lb-top"><span class="lb-name">${esc(r.name)}</span><span class="lb-kg num">${fmt(r.total)}<small style="font-size:12px;color:var(--dim)"> pts</small></span></div>
-      <div class="bar"><i style="width:${top > 0 ? Math.max(2, Math.round(r.total / top * 100)) : 0}%"></i></div>
-      <div class="lb-sub num">SkiErg ${fmt(r.ski_cal)} cal · RowErg ${fmt(r.row_cal)} cal · Wall Balls ${fmt(r.wb_reps)} reps</div></div></li>`).join('');
-  }
-
-  function renderFeed(){
-    const f = $('feed');
-    if(!state.recent.length){ f.innerHTML = '<li class="empty">No scores yet.</li>'; return; }
-    f.innerHTML = state.recent.map(e => {
-      const st = STATIONS[e.station], when = nzTime(new Date(e.created_at).getTime());
-      const wb = e.station === 'wallballs' ? ` · ${e.weight_kg} kg` : '';
-      const left = `<span><b class="num">${fmt(e.amount)} ${st.short}</b> · ${st.label}${wb}<span class="who">${esc(e.athlete)}${e.partner ? ' with ' + esc(e.partner) : ''}</span></span>`;
-      if(editingId === e.id){
-        return `<li>${left}<span class="right"><input class="edit-in num" id="editAmt" type="number" inputmode="numeric" min="1" max="5000" value="${e.amount}"><button class="mini save" type="button" data-save="${e.id}">Save</button><button class="mini" type="button" data-cancel>Cancel</button></span></li>`;
-      }
-      const armed = armedKey === 'e:' + e.id;
-      return `<li>${left}<span class="right"><span class="when num">${when}</span><button class="mini" type="button" data-edit="${e.id}">✎ Edit</button><button class="mini${armed ? ' armed' : ''}" type="button" data-del="${e.id}">${armed ? 'Tap to delete' : '✕'}</button></span></li>`;
+  function renderBoard(){
+    const ranked = rankKnights(state.scores), lb = $('lb');
+    if(!ranked.length){ lb.innerHTML = '<li class="empty">No scores yet. Be the first knight on the board.</li>'; return; }
+    const top = ranked[0].reps;
+    lb.innerHTML = ranked.map(r => {
+      const editing = editingId === r.id, armed = armedId === r.id;
+      const acts = editing ? '' : `<span class="acts"><button class="mini" type="button" data-edit="${r.id}">✎ Correct</button><button class="mini${armed ? ' armed' : ''}" type="button" data-del="${r.id}">${armed ? 'Tap to delete' : '✕'}</button></span>`;
+      const form = editing ? `<div class="lb-edit">
+          <label class="wide">Name<input id="editName" type="text" maxlength="30" value="${esc(r.name)}"></label>
+          <label>Total reps<input id="editReps" class="num" type="number" inputmode="numeric" min="0" max="500" value="${r.reps}"></label>
+          <label>Counted by<input id="editSpot" type="text" maxlength="30" value="${esc(r.spotter)}"></label>
+          <div class="edit-btns"><button class="mini save" type="button" data-save>Save correction</button><button class="mini" type="button" data-cancel>Cancel</button></div>
+        </div>` : '';
+      return `<li class="lb-row${r.pos === 1 && top > 0 ? ' first' : ''}">
+        <div class="pos num">${r.pos}</div>
+        <div>
+          <div class="lb-top"><span class="lb-name">${esc(r.name)}</span><span class="lb-reps num">${fmt(r.reps)}<small>reps</small></span></div>
+          <div class="bar"><i style="width:${top > 0 ? Math.max(2, Math.round(r.reps / top * 100)) : 0}%"></i></div>
+          <div class="lb-sub"><span>Counted by ${esc(r.spotter)} · ${nzTime(new Date(r.created_at).getTime())}${r.corrected ? ' <span class="tag">· corrected</span>' : ''}</span>${acts}</div>
+          ${form}
+        </div></li>`;
     }).join('');
   }
 
   function formState(){
-    const amt = parseInt($('amtInput').value, 10);
-    const need = station === 'wallballs' && !wbWeight;
-    return { amt, ok: hasName() && !!station && validAmount(amt) && !need && $('sameBox').checked && !sending && state.ready, need };
+    const name = normName($('nameInput').value), reps = $('repsInput').value === '' ? NaN : parseInt($('repsInput').value, 10);
+    const spotter = normName($('spotterInput').value), ex = name.length >= 2 ? existingFor(name) : null;
+    return { name, reps, spotter, ex, ok: name.length >= 2 && !ex && validReps(reps) && spotter.length >= 2 && $('chkLock').checked && $('chkSpot').checked && !sending && state.ready };
   }
   function renderForm(){
-    document.querySelectorAll('[data-st]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.st === station)));
-    document.querySelectorAll('[data-wb]').forEach(b => b.setAttribute('aria-pressed', String(parseInt(b.dataset.wb, 10) === wbWeight)));
-    $('wbWrap').hidden = station !== 'wallballs';
-    $('amtLbl').textContent = station === 'wallballs' ? 'How many reps?' : 'How many calories?';
-    const f = formState(), st = station ? STATIONS[station] : null;
-    $('eq').textContent = st && validAmount(f.amt) ? `${currentName() || 'No name yet'} · ${st.label}${station === 'wallballs' && wbWeight ? ' ' + wbWeight + ' kg' : ''} · ${fmt(f.amt)} ${st.unit}` : 'Choose your name, a station and your score';
-    $('addPts').innerHTML = '+' + fmt(validAmount(f.amt) ? f.amt : 0) + '<span> pts</span>';
+    const f = formState();
+    $('eq').textContent = f.name.length >= 2 && validReps(f.reps) ? `${f.name} · ${TEAM}` : 'Enter your name and your reps';
+    $('addReps').innerHTML = '+' + fmt(validReps(f.reps) ? f.reps : 0) + '<span> reps</span>';
     $('submitBtn').disabled = !f.ok;
-    $('lockNote').textContent = !hasName() ? 'Select your name first. Scores can only be added against a name.'
-      : !station ? 'Pick the station.'
-      : f.need ? 'Pick the wall ball weight.'
-      : !validAmount(f.amt) ? 'Enter your calories or reps (1 to 5000).'
-      : !$('sameBox').checked ? 'Tick the box to confirm you and your partner shared one station.' : '';
+    $('lockNote').textContent = f.name.length < 2 ? 'Type your name first. Scores can only be added against a name.'
+      : f.ex ? `${f.ex.name} has already locked in ${fmt(f.ex.reps)} reps. One score per person. Use ✎ Correct on your row to fix it.`
+      : !validReps(f.reps) ? 'Enter your total reps (0 to 500).'
+      : f.spotter.length < 2 ? 'Enter who spotted and counted your reps.'
+      : !($('chkLock').checked && $('chkSpot').checked) ? 'Tick both boxes to confirm the rules were followed.' : '';
   }
-
-  function renderAll(){
-    renderHeader(); renderNameSelect(); renderAttendance(); renderTotals(); renderPeople();
-    if(editingId === null) renderFeed();
-    renderForm();
-  }
+  function renderAll(){ renderOverview(); if(editingId === null) renderBoard(); renderForm(); }
 
   // ---------- data ----------
   async function refresh(){
     try{
-      today = nzDay(nowMs());
-      const [set, att, tot, ppl, rec, now] = await Promise.all([
-        sb.from('cc_c4_settings').select('*').eq('id', 1).maybeSingle(),
-        sb.from('cc_c4_attendance').select('id,name,created_at').eq('day', today).order('created_at', { ascending: true }),
-        sb.from('cc_c4_totals').select('*').maybeSingle(),
-        sb.from('cc_c4_people').select('*'),
-        sb.from('cc_c4_entries').select('id,athlete,station,amount,weight_kg,partner,created_at').order('created_at', { ascending: false }).limit(15),
-        sb.rpc('cc_c4_now')
-      ]);
-      if(set.error || att.error || tot.error || rec.error) throw (set.error || att.error || tot.error || rec.error);
-      if(!now.error && now.data) state.offset = new Date(now.data).getTime() - Date.now();
-      state.size = set.data ? Number(set.data.team_size) || 0 : 0;
-      state.att = att.data || [];
-      const t = tot.data || {};
-      state.totals = { ski_cal: Number(t.ski_cal) || 0, row_cal: Number(t.row_cal) || 0, wb_reps: Number(t.wb_reps) || 0, total: teamPoints(Number(t.ski_cal) || 0, Number(t.row_cal) || 0, Number(t.wb_reps) || 0), entries: Number(t.entries) || 0, last_at: t.last_at };
-      state.people = ppl.error ? [] : (ppl.data || []).map(r => ({ name: r.name, total: Number(r.total) || 0, ski_cal: Number(r.ski_cal) || 0, row_cal: Number(r.row_cal) || 0, wb_reps: Number(r.wb_reps) || 0 }));
-      state.recent = rec.data || [];
-      state.setupMissing = !set.data;
-      state.ready = true;
-      if(!nameInit){
-        nameInit = true;
-        const saved = (store.get('c4_name') || '').trim();
-        if(saved){ const m = namesList().find(n => n.toLowerCase() === saved.toLowerCase()); if(m) selNameVal = m; else { selNameVal = '__new__'; $('nameNew').value = saved; } }
-      }
+      const { data, error } = await sb.from('cc_wk_scores').select('id,name,reps,spotter,corrected,created_at').order('reps', { ascending: false }).limit(1000);
+      if(error) throw error;
+      state.scores = (data || []).map(r => ({ id: r.id, name: r.name, reps: Number(r.reps) || 0, spotter: r.spotter, corrected: !!r.corrected, created_at: r.created_at }));
+      state.ready = true; state.setupMissing = false;
     }catch(e){
       console.error(e);
-      if(state.ready) toast('Connection hiccup. Showing the last known totals.'); else state.setupMissing = true;
+      if(state.ready) toast('Connection hiccup. Showing the last known scores.'); else state.setupMissing = true;
     }
     $('setupError').hidden = !state.setupMissing;
     renderAll();
   }
 
-  // ---------- Part One: check in ----------
-  async function checkIn(){
-    if(!hasName()) return;
-    const name = currentName();
-    store.set('c4_name', name);
-    const { error } = await sb.from('cc_c4_attendance').insert({ name, day: today });
-    if(error && error.code !== '23505'){ console.error(error); toast('Could not check you in. Try again.'); return; }
-    toast(error ? name + ' is already checked in.' : `${name} has answered the call ♥`);
-    await refresh();
-  }
-  let sizeT;
-  async function saveSize(){
-    const v = parseInt($('sizeInput').value, 10);
-    if(isNaN(v) || v < 0 || v > 500) return;
-    state.size = v; renderAttendance();
-    clearTimeout(sizeT);
-    sizeT = setTimeout(async () => { const { error } = await sb.from('cc_c4_settings').update({ team_size: v }).eq('id', 1); if(error){ console.error(error); toast('Could not save the team size.'); } }, 500);
-  }
-  function arm(key){
-    armedKey = key; clearTimeout(armedTimer); armedTimer = setTimeout(() => { armedKey = null; renderAttendance(); if(editingId === null) renderFeed(); }, 4000);
-    renderAttendance(); if(editingId === null) renderFeed();
-  }
-  async function removeAtt(id){
-    if(armedKey !== 'a:' + id){ arm('a:' + id); return; }
-    armedKey = null;
-    const { error } = await sb.from('cc_c4_attendance').delete().eq('id', id);
-    if(error){ console.error(error); toast('Could not remove that check-in.'); return; }
-    toast('Check-in removed'); refresh();
-  }
-
-  // ---------- Part Two: record a score ----------
+  // ---------- locking in a score ----------
   function openSheet(){
     const f = formState(); if(!f.ok){ renderForm(); return; }
-    pendingId = uuid(); const st = STATIONS[station];
-    $('sheetBig').textContent = '+' + fmt(f.amt) + ' pts';
-    $('sheetSub').textContent = `${currentName()} · ${st.label}${station === 'wallballs' ? ' ' + wbWeight + ' kg' : ''} · ${fmt(f.amt)} ${st.unit}`;
+    pendingId = uuid();
+    $('sheetBig').textContent = fmt(f.reps) + ' reps';
+    $('sheetSub').textContent = `${f.name} · counted by ${f.spotter}`;
     $('sheet').hidden = false; $('confirmBtn').disabled = false; $('confirmBtn').focus();
   }
   const closeSheet = () => { $('sheet').hidden = true; };
 
   async function confirmScore(){
     if(sending || !pendingId) return;
-    const f = formState(); const by = currentName();
-    if(by.length < 2 || !validAmount(f.amt)){ closeSheet(); toast('Check your name and score.'); return; }
+    const f = formState();
+    if(!(f.name.length >= 2 && validReps(f.reps) && f.spotter.length >= 2)){ closeSheet(); toast('Check your name, reps and spotter.'); return; }
     sending = true; $('confirmBtn').disabled = true; $('submitBtn').disabled = true;
-    store.set('c4_name', by);
-    const partner = $('partnerInput').value.trim().replace(/\s+/g, ' ').slice(0, 30) || null;
-    const st = STATIONS[station];
+    store.set('wk_name', f.name);
     try{
-      const { error } = await sb.from('cc_c4_entries').insert({ id: pendingId, athlete: by, station, amount: f.amt, weight_kg: station === 'wallballs' ? wbWeight : null, partner });
-      if(error && error.code !== '23505') throw error;
-      closeSheet(); pendingId = null;
-      $('okMsg').textContent = `✔ Recorded: +${fmt(f.amt)} ${st.short} on ${st.label} for ${by} at ${nzTime(nowMs())}`; $('okMsg').hidden = false;
-      toast(`+${fmt(f.amt)} pts for ${TEAM}`);
-      $('amtInput').value = ''; $('sameBox').checked = false;
+      const { error } = await sb.from('cc_wk_scores').insert({ id: pendingId, name: f.name, reps: f.reps, spotter: f.spotter });
+      if(error && error.code === '23505' && !/pkey/.test(error.message || '')){ closeSheet(); toast(f.name + ' has already locked in a score.'); }
+      else if(error && error.code !== '23505'){ throw error; }
+      else {
+        closeSheet(); pendingId = null;
+        $('okMsg').textContent = `✔ Locked in: ${fmt(f.reps)} reps for ${f.name} at ${nzTime(Date.now())}`; $('okMsg').hidden = false;
+        toast(`${fmt(f.reps)} reps added to ${TEAM}`);
+        $('repsInput').value = ''; $('spotterInput').value = ''; $('chkLock').checked = false; $('chkSpot').checked = false;
+      }
     }catch(e){ console.error(e); toast('Could not save that score. Check your signal and try again.'); }
     await refresh();
     setTimeout(() => { sending = false; renderForm(); }, 1200);
   }
 
-  async function saveEdit(id){
-    const v = parseInt($('editAmt').value, 10);
-    if(!validAmount(v)){ toast('Enter a whole number from 1 to 5000.'); return; }
-    const { error } = await sb.from('cc_c4_entries').update({ amount: v }).eq('id', id);
-    if(error){ console.error(error); toast('Could not save that edit.'); return; }
-    editingId = null; toast('Score updated'); await refresh(); renderFeed();
+  // ---------- corrections ----------
+  function arm(id){ armedId = id; clearTimeout(armedTimer); armedTimer = setTimeout(() => { armedId = null; if(editingId === null) renderBoard(); }, 4000); if(editingId === null) renderBoard(); }
+  async function saveFix(id){
+    const cur = state.scores.find(x => x.id === id);
+    if(!cur){ editingId = null; renderBoard(); return; }
+    const name = normName($('editName').value), spot = normName($('editSpot').value), reps = parseInt($('editReps').value, 10);
+    if(name.length < 2 || spot.length < 2){ toast('Name and counted-by each need at least 2 letters.'); return; }
+    if(!validReps(reps)){ toast('Enter a whole number of reps from 0 to 500.'); return; }
+    const dup = existingFor(name);
+    if(dup && dup.id !== id){ toast(dup.name + ' already has a score. Names must be different.'); return; }
+    if(name === cur.name && reps === cur.reps && spot === cur.spotter){ editingId = null; renderBoard(); return; }
+    const payload = { name, reps, spotter: spot, updated_at: new Date().toISOString() };
+    if(reps !== cur.reps) payload.corrected = true;      // flag changes to the score itself
+    const { error } = await sb.from('cc_wk_scores').update(payload).eq('id', id);
+    if(error){
+      console.error(error);
+      toast(error.code === '23505' ? 'That name already has a score.' : 'Could not save that correction.');
+      return;
+    }
+    editingId = null; toast('Score corrected'); await refresh(); renderBoard();
   }
-  async function removeEntry(id){
-    if(armedKey !== 'e:' + id){ arm('e:' + id); return; }
-    armedKey = null;
-    const { error } = await sb.from('cc_c4_entries').delete().eq('id', id);
+  async function removeScore(id){
+    if(armedId !== id){ arm(id); return; }
+    armedId = null;
+    const { error } = await sb.from('cc_wk_scores').delete().eq('id', id);
     if(error){ console.error(error); toast('Could not delete that score.'); return; }
     toast('Score deleted'); await refresh();
   }
 
   // ---------- wiring ----------
-  $('nameSel').addEventListener('change', () => { selNameVal = $('nameSel').value; $('nameNew').hidden = selNameVal !== '__new__'; if(selNameVal === '__new__') $('nameNew').focus(); $('okMsg').hidden = true; renderAttendance(); renderForm(); });
-  $('nameNew').addEventListener('input', () => { renderAttendance(); renderForm(); });
-  $('checkinBtn').addEventListener('click', checkIn);
-  $('sizeInput').addEventListener('input', saveSize);
-  $('attendees').addEventListener('click', e => { const b = e.target.closest('[data-rmatt]'); if(b) removeAtt(b.dataset.rmatt); });
-
-  $('stOpts').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if(!b) return; station = b.dataset.st; if(station !== 'wallballs') wbWeight = null; $('okMsg').hidden = true; renderForm(); });
-  $('wbOpts').addEventListener('click', e => { const b = e.target.closest('[data-wb]'); if(!b) return; wbWeight = parseInt(b.dataset.wb, 10); renderForm(); });
-  $('amtInput').addEventListener('input', () => { $('okMsg').hidden = true; renderForm(); });
-  document.querySelector('.quick').addEventListener('click', e => {
-    const a = e.target.closest('[data-add]'), c = e.target.closest('[data-clear]');
-    if(a){ $('amtInput').value = Math.min(5000, (parseInt($('amtInput').value, 10) || 0) + parseInt(a.dataset.add, 10)); }
-    if(c){ $('amtInput').value = ''; }
-    renderForm();
-  });
-  $('sameBox').addEventListener('change', renderForm);
+  $('sexOpts').addEventListener('click', e => { const b = e.target.closest('[data-sex]'); if(!b) return; sex = b.dataset.sex; renderLoad(); });
+  $('bwInput').addEventListener('input', renderLoad);
+  ['nameInput','repsInput','spotterInput'].forEach(id => $(id).addEventListener('input', () => { $('okMsg').hidden = true; renderForm(); }));
+  ['chkLock','chkSpot'].forEach(id => $(id).addEventListener('change', renderForm));
   $('submitBtn').addEventListener('click', openSheet);
   $('confirmBtn').addEventListener('click', confirmScore);
   $('cancelBtn').addEventListener('click', closeSheet);
   $('sheet').addEventListener('click', e => { if(e.target === $('sheet')) closeSheet(); });
   document.addEventListener('keydown', e => { if(e.key === 'Escape') closeSheet(); });
-
-  $('feed').addEventListener('click', e => {
+  $('lb').addEventListener('click', e => {
     const ed = e.target.closest('[data-edit]'), sv = e.target.closest('[data-save]'), dl = e.target.closest('[data-del]');
-    if(ed){ editingId = ed.dataset.edit; renderFeed(); const i = $('editAmt'); if(i){ i.focus(); i.select(); } return; }
-    if(e.target.closest('[data-cancel]')){ editingId = null; renderFeed(); return; }
-    if(sv){ saveEdit(sv.dataset.save); return; }
-    if(dl){ removeEntry(dl.dataset.del); }
+    if(ed){ editingId = ed.dataset.edit; armedId = null; renderBoard(); const i = $('editReps'); if(i){ i.focus(); i.select(); } return; }
+    if(e.target.closest('[data-cancel]')){ editingId = null; renderBoard(); return; }
+    if(sv){ saveFix(editingId); return; }
+    if(dl) removeScore(dl.dataset.del);
   });
-  $('feed').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.id === 'editAmt'){ const sv = $('feed').querySelector('[data-save]'); if(sv) saveEdit(sv.dataset.save); } });
+  $('lb').addEventListener('keydown', e => {
+    const inEdit = ['editName','editReps','editSpot'].includes(e.target.id);
+    if(!inEdit) return;
+    if(e.key === 'Enter'){ saveFix(editingId); }
+    if(e.key === 'Escape'){ editingId = null; renderBoard(); }
+  });
+
+  // header date from the EVENT_DATE setting above
+  try{
+    const d = new Date(EVENT_DATE + 'T12:00:00+13:00');
+    const wd = new Intl.DateTimeFormat('en-NZ', { timeZone: TZ, weekday: 'long' }).format(d);
+    const dn = parseInt(new Intl.DateTimeFormat('en-NZ', { timeZone: TZ, day: 'numeric' }).format(d), 10);
+    $('dateChip').textContent = wd + ' ' + ordinal(dn);
+  }catch(e){}
+
+  const savedName = store.get('wk_name'); if(savedName) $('nameInput').value = savedName;
 
   // live updates + backup polling
   try{
-    sb.channel('c4-live')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'cc_c4_entries' }, () => refresh())
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'cc_c4_attendance' }, () => refresh())
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'cc_c4_settings' }, () => { if(document.activeElement !== $('sizeInput')) refresh(); })
-      .subscribe();
+    sb.channel('wk-live').on('postgres_changes', { event: '*', schema: 'public', table: 'cc_wk_scores' }, () => { if(editingId === null) refresh(); }).subscribe();
   }catch(e){ console.warn('Realtime unavailable, using polling', e); }
   setInterval(() => { if(!document.hidden && editingId === null) refresh(); }, 15000);
   document.addEventListener('visibilitychange', () => { if(!document.hidden && editingId === null) refresh(); });
-  setInterval(() => { if(nzDay(nowMs()) !== today) refresh(); }, 60000);   // new day = fresh attendance
 
-  renderAll();
-  refresh();
+  renderLoad(); renderAll(); refresh();
 })();
 </script>
 </body>
