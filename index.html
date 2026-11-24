@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d11">
-<title>Challenge Four: The White Knights</title>
+<title>Challenge Five: The Queen’s Assassins</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -150,9 +150,190 @@
   footer{ margin-top:40px; text-align:center; color:var(--faint); font-size:12px; }
   @media(max-width:420px){ .decree .loads{ grid-template-columns:1fr; } }
   @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } html{ scroll-behavior:auto; } }
+
+  /* ================= TABS ================= */
+  :root{ --tabh:60px; }
+  .tabbar{ position:sticky; top:0; z-index:40; height:var(--tabh); background:rgba(8,9,12,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+  .tabbar .inner{ max-width:900px; margin:0 auto; height:100%; display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:8px 12px; }
+  .tab{ border:1.5px solid var(--line); background:var(--panel); color:var(--dim); border-radius:12px; cursor:pointer; font:700 13px 'Inter',sans-serif; line-height:1.15; padding:0 8px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; transition:background .15s, border-color .15s, color .15s; }
+  .tab small{ font-size:10px; letter-spacing:.2em; text-transform:uppercase; font-weight:800; opacity:.75; }
+  .tab:focus-visible{ outline:2px solid var(--silver); outline-offset:2px; }
+  .tab[aria-selected="true"]{ color:var(--text); }
+  .tab[data-k="c5"][aria-selected="true"]{ border-color:#d6232f; background:linear-gradient(180deg,rgba(214,35,47,.28),rgba(214,35,47,.10)); }
+  .tab[data-k="wk"][aria-selected="true"]{ border-color:#6ea8ff; background:linear-gradient(180deg,rgba(110,168,255,.26),rgba(110,168,255,.08)); }
+  nav.top{ top:var(--tabh); }
+  section{ scroll-margin-top:130px; }
+  body[data-tab="c5"]{ background: radial-gradient(900px 420px at 50% -140px, rgba(214,35,47,.26), transparent 70%), var(--bg); }
+
+  /* ================= CHALLENGE FIVE THEME (scoped) ================= */
+  #tab-c5{ --blue:#d6232f; --blue-bright:#ff6a73; --blue-dark:#5e0a12; --silver:#f1ece6; }
+  #tab-c5 nav.top a.go{ color:#fff; }
+  #tab-c5 .banner{ background:rgba(94,10,18,.45); border-color:#5e0a12; }
+  #tab-c5 .rule-line{ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='14'%3E%3Cpath d='M0 7h36' stroke='%23d6232f' stroke-width='1.4'/%3E%3Cpath d='M6 7l3-6 3 6M22 7l3 6 3-6' fill='%23d6232f'/%3E%3C/svg%3E") repeat-x center; }
+  #tab-c5 .tile.big{ background:linear-gradient(135deg,rgba(214,35,47,.24),var(--panel) 62%); border-color:rgba(214,35,47,.45); }
+  #tab-c5 .summary{ border-color:rgba(214,35,47,.55); }
+  #tab-c5 .submit{ color:#fff; background:linear-gradient(180deg,#e63a45,#c01622); box-shadow:0 12px 28px -14px rgba(214,35,47,.9); }
+  #tab-c5 .submit:disabled{ background:var(--panel-2); color:var(--faint); box-shadow:none; }
+  #tab-c5 .opt[aria-pressed="true"]{ color:#fff; border-color:#ff6a73; }
+  #tab-c5 .mini.save{ color:#fff; border-color:#ff6a73; }
+  #tab-c5 .lb-row.first{ border-color:rgba(241,236,230,.75); background:linear-gradient(135deg,rgba(214,35,47,.28),var(--panel) 70%); box-shadow:0 10px 30px -16px rgba(214,35,47,.85); }
+  #tab-c5 .lb-row.first .lb-name::before{ content:'♛\FE0E '; }
+  #tab-c5 .lb-edit select{ height:44px; padding:0 10px; border-radius:10px; border:1.5px solid var(--line); background:var(--panel-2); color:var(--text); font:600 16px 'Inter',sans-serif; text-transform:none; letter-spacing:0; }
+  #tab-c5 .lb-edit select:focus{ outline:2px solid var(--blue); outline-offset:1px; }
+  #tab-c5 .dev{ color:var(--dim); }
+  #tab-c5 .pill{ font-size:12px; font-weight:800; letter-spacing:.14em; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--panel-2); }
+  #tab-c5 .pill[data-phase="live"]{ background:#c01622; border-color:#ff6a73; color:#fff; }
+  #tab-c5 .pill[data-phase="live"]::before{ content:''; display:inline-block; width:7px; height:7px; border-radius:50%; background:#fff; margin-right:7px; animation:c5blink 1.4s infinite; }
+  #tab-c5 .pill[data-phase="ended"]{ border-color:var(--silver); color:var(--silver); }
+  @keyframes c5blink{ 50%{ opacity:.25; } }
+  #tab-c5 .cd{ display:inline-flex; flex-direction:column; gap:2px; margin-top:14px; padding:12px 18px; border-radius:var(--radius); background:linear-gradient(180deg,var(--panel-2),var(--panel)); border:1px solid var(--line); }
+  #tab-c5 .cd-label{ font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--dim); }
+  #tab-c5 .cd-time{ font-size:32px; font-weight:800; letter-spacing:.02em; }
+  #tab-c5 .tile-val{ overflow-wrap:anywhere; }
 </style>
 </head>
-<body>
+<body data-tab="c5">
+
+<div class="tabbar" role="tablist" aria-label="Challenges">
+  <div class="inner">
+    <button class="tab" id="tabBtnC5" data-k="c5" role="tab" aria-selected="true" aria-controls="tab-c5"><small>Challenge Five</small>The Queen’s Assassins</button>
+    <button class="tab" id="tabBtnWk" data-k="wk" role="tab" aria-selected="false" aria-controls="tab-wk" tabindex="-1"><small>Challenge Four</small>The White Knights</button>
+  </div>
+</div>
+
+<div id="tab-c5" class="pane" role="tabpanel" aria-labelledby="tabBtnC5">
+
+<nav class="top" aria-label="Challenge Five sections">
+  <div class="wrap">
+    <a href="#c5-board">Leaderboard</a>
+    <a href="#c5-mission">The Mission</a>
+    <a class="go" href="#c5-submit">Submit my steps</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="watermark glyph" aria-hidden="true">♛&#xFE0E;</div>
+    <div class="kicker"><span class="glyph" aria-hidden="true">♛&#xFE0E;</span> Challenge Five</div>
+    <h1>The Queen’s <em>Assassins</em></h1>
+    <div class="chips">
+      <span class="chip-info">Team Cheshire Cats</span>
+      <span class="chip-info" id="c5DateChip">Challenge day</span>
+      <span class="chip-info" id="c5HoursChip">04:00–19:00 NZ time</span>
+      <span class="pill" id="c5Pill" data-phase="before">LOADING</span>
+    </div>
+    <p class="lede">An assassin must be able to move. Quietly. Quickly. And for as long as the mission demands. Today, we test your endurance on your feet.</p>
+    <div class="banner">EVERY STEP COUNTS.</div><br>
+    <div class="cd">
+      <span class="cd-label" id="c5CdLabel">Time remaining</span>
+      <span class="cd-time num" id="c5CdTime">--:--:--</span>
+    </div>
+  </header>
+
+  <div class="setup-error" id="c5SetupError" hidden>
+    <b>Setup not finished.</b> The Challenge Five table was not found. In Supabase, open SQL Editor and run <code>cheshire-challenge5-setup.sql</code>, then refresh this page.
+  </div>
+
+  <div class="rule-line" aria-hidden="true"></div>
+
+  <div class="ov" aria-label="Cheshire Cats scoreboard">
+    <div class="tile big">
+      <div class="tile-label">Cheshire Cats · total steps</div>
+      <div class="tile-val num" id="c5Total">0<small>steps</small></div>
+    </div>
+    <div class="tile"><div class="tile-label">Assassins in</div><div class="tile-val num" id="c5Count">0</div></div>
+    <div class="tile"><div class="tile-label">Top total</div><div class="tile-val num" id="c5Top">0</div></div>
+    <div class="tile"><div class="tile-label">Average</div><div class="tile-val num" id="c5Avg">0</div></div>
+  </div>
+
+  <section id="c5-submit">
+    <div class="sec-head"><h2>Submit your steps</h2><span class="sec-note">One total per person</span></div>
+    <div class="card">
+      <label class="fl" for="c5Name">Your name</label>
+      <input class="txt" type="text" id="c5Name" maxlength="30" placeholder="First name and last initial" autocomplete="given-name">
+      <div class="help">Use the same name every time. Two people with the same first name? Add a last initial.</div>
+
+      <label class="fl" for="c5Steps">Your total steps</label>
+      <input class="big num" type="number" id="c5Steps" inputmode="numeric" min="0" max="300000" step="1" placeholder="0">
+      <div class="help">Read the total from your device at the end of the challenge window (04:00 to 19:00), then enter it here.</div>
+
+      <label class="fl" id="c5DevLbl">What recorded your steps?</label>
+      <div class="opts" id="c5DevOpts" role="group" aria-labelledby="c5DevLbl">
+        <button type="button" class="opt" data-dev="Smart watch" aria-pressed="false">Smart watch</button>
+        <button type="button" class="opt" data-dev="Fitness tracker" aria-pressed="false">Fitness tracker</button>
+        <button type="button" class="opt" data-dev="Phone step counter" aria-pressed="false">Phone step counter</button>
+        <button type="button" class="opt" data-dev="Other reliable device" aria-pressed="false">Other reliable device</button>
+      </div>
+
+      <label class="check" for="c5Chk"><input type="checkbox" id="c5Chk"><span>These steps were <b>recorded on a device</b> during the challenge window, and I can <b>show the evidence</b> if asked.</span></label>
+
+      <div class="summary">
+        <div class="eq num" id="c5Eq">Enter your name and your steps</div>
+        <div class="add num" id="c5Add">+0<span> steps</span></div>
+      </div>
+      <button class="submit" id="c5Submit" type="button" disabled>Submit my total</button>
+      <div class="lock-note" id="c5Lock"></div>
+      <div class="ok" id="c5Ok" hidden></div>
+      <div class="help" style="text-align:center">No shortcuts. No guessing. If it isn’t recorded, it doesn’t count.</div>
+    </div>
+  </section>
+
+  <section id="c5-board">
+    <div class="sec-head"><h2>The Assassins</h2><span class="sec-note">Ranked by steps · updates live</span></div>
+    <ol class="lb" id="c5Lb"><li class="empty">Loading the shadows…</li></ol>
+  </section>
+
+  <section id="c5-mission">
+    <div class="sec-head"><h2>The Mission</h2></div>
+    <div class="card decree">
+      <h3>Challenge Five: The Queen’s Assassins</h3>
+      <p>An assassin must be able to move. Quietly. Quickly. And for as long as the mission demands. Today, we test your endurance on your feet.</p>
+
+      <h3>Your mission</h3>
+      <p>Between <b>04:00–19:00</b>, accumulate as many steps as possible. Every step you take during the challenge window contributes to your team’s total.</p>
+      <p>Walk. Run. Train. Move. However you choose to do it, keep moving.</p>
+
+      <h3>The rules</h3>
+      <p>Your steps must be recorded on a device as evidence. This can include a:</p>
+      <ul>
+        <li>Smart watch</li>
+        <li>Fitness tracker</li>
+        <li>Phone step counter</li>
+        <li>Other reliable tracking device</li>
+      </ul>
+      <p>At the end of the challenge, submit your recorded total. All verified steps from your team will be combined.</p>
+
+      <h3>The winner</h3>
+      <p>The team with the <b>highest combined number of steps</b> wins Challenge Five.</p>
+      <p>No shortcuts. No guessing. If it isn’t recorded, it doesn’t count.</p>
+
+      <p>The Queen’s Assassins can travel enormous distances without stopping. Tomorrow, we find out which team can keep moving the longest.</p>
+      <p><b>04:00–19:00. Every step counts.</b></p>
+      <div class="sign">— The White Queen</div>
+    </div>
+  </section>
+
+  <footer>All times New Zealand. Totals are saved to the shared database and update live for everyone. <span class="glyph">♛&#xFE0E;</span></footer>
+</div>
+
+<div class="sheet" id="c5Sheet" role="dialog" aria-modal="true" aria-labelledby="c5SheetTitle" hidden>
+  <div class="sheet-card">
+    <h3 id="c5SheetTitle">Submit this total?</h3>
+    <div class="sheet-big num" id="c5SheetBig">0 steps</div>
+    <div class="sheet-sub" id="c5SheetSub"></div>
+    <div class="sheet-warn">Made a mistake? You can fix it afterwards with ✎ Correct on your row.</div>
+    <div class="sheet-actions">
+      <button class="submit" id="c5Confirm" type="button">Yes, submit it</button>
+      <button class="btn-ghost" id="c5Cancel" type="button">Go back</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="c5Toast" role="status" aria-live="polite"></div>
+
+</div>
+
+<div id="tab-wk" class="pane" role="tabpanel" aria-labelledby="tabBtnWk" hidden>
+
 
 <nav class="top" aria-label="Sections">
   <div class="wrap">
@@ -288,6 +469,9 @@
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+</div>
 
 <script>
 (function(){
@@ -518,6 +702,253 @@
   document.addEventListener('visibilitychange', () => { if(!document.hidden && editingId === null) refresh(); });
 
   renderLoad(); renderAll(); refresh();
+})();
+</script>
+<script>
+(function(){
+  // ---- Supabase (same project as the earlier challenges) ----
+  const SUPABASE_URL = 'https://ktvccsdglgqtketqytsb.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_SPtO-5L4vs7SpxTONGF4TA_mOVGzPaD';
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const TZ = 'Pacific/Auckland';
+  const C5_DATE = '2026-11-25';          // challenge day (change this if the date moves)
+  const WINDOW_START = '04:00', WINDOW_END = '19:00';
+  const TEAM = 'Cheshire Cats';
+  const $ = id => document.getElementById(id);
+
+  /*C5-PURE-START*/
+  const DEVICES = ['Smart watch', 'Fitness tracker', 'Phone step counter', 'Other reliable device'];
+  const pad = n => String(n).padStart(2, '0');
+  function validSteps(n){ return Number.isInteger(n) && n >= 0 && n <= 300000; }
+  function totalSteps(rows){ return rows.reduce((s, r) => s + r.steps, 0); }
+  function averageSteps(rows){ return rows.length ? Math.round(totalSteps(rows) / rows.length) : 0; }
+  function rankAssassins(rows){
+    const sorted = rows.slice().sort((a, b) => b.steps - a.steps || a.name.localeCompare(b.name));
+    let pos = 0, prev = null;
+    return sorted.map((r, i) => { if(prev === null || r.steps !== prev){ pos = i + 1; prev = r.steps; } return Object.assign({}, r, { pos }); });
+  }
+  function phaseFor(now, start, end){ return now < start ? 'before' : (now >= end ? 'ended' : 'live'); }
+  function fmtDur(ms){ const t = Math.max(0, Math.floor(ms / 1000)); return pad(Math.floor(t / 3600)) + ':' + pad(Math.floor(t % 3600 / 60)) + ':' + pad(t % 60); }
+  function ordinal(n){ const v = n % 100; if(v >= 11 && v <= 13) return n + 'th'; return n + (['th','st','nd','rd'][n % 10] || 'th'); }
+  function normName(s){ return (s || '').trim().replace(/\s+/g, ' '); }
+  /*C5-PURE-END*/
+
+  const START_MS = Date.parse(C5_DATE + 'T' + WINDOW_START + ':00+13:00');
+  const END_MS = Date.parse(C5_DATE + 'T' + WINDOW_END + ':00+13:00');
+
+  const state = { scores: [], ready: false, setupMissing: false };
+  let device = null, pendingId = null, sending = false, editingId = null, armedId = null, armedTimer = null;
+
+  const fmt = n => Number(n).toLocaleString('en-NZ');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function uuid(){
+    if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+  }
+  const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k, v){ try{ localStorage.setItem(k, v); }catch(e){} } };
+  function toast(msg){ const t = $('c5Toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 3400); }
+  const nzTime = ms => new Intl.DateTimeFormat('en-NZ', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms));
+  const existingFor = name => state.scores.find(s => s.name.toLowerCase() === name.toLowerCase());
+
+  // ---------- clock (information only, nothing is blocked) ----------
+  function renderClock(){
+    const now = Date.now(), ph = phaseFor(now, START_MS, END_MS), pill = $('c5Pill');
+    pill.dataset.phase = ph;
+    pill.textContent = ph === 'live' ? 'LIVE' : ph === 'before' ? 'OPENS SOON' : 'WINDOW ENDED';
+    $('c5CdLabel').textContent = ph === 'before' ? 'Opens in' : ph === 'live' ? 'Time remaining' : 'Submit your recorded total';
+    $('c5CdTime').textContent = ph === 'before' ? fmtDur(START_MS - now) : ph === 'live' ? fmtDur(END_MS - now) : '00:00:00';
+  }
+
+  // ---------- rendering ----------
+  function renderOverview(){
+    const rows = state.scores, best = rows.reduce((m, r) => Math.max(m, r.steps), 0);
+    $('c5Total').innerHTML = fmt(totalSteps(rows)) + '<small>steps</small>';
+    $('c5Count').textContent = fmt(rows.length);
+    $('c5Top').textContent = fmt(best);
+    $('c5Avg').textContent = fmt(averageSteps(rows));
+  }
+
+  function renderBoard(){
+    const ranked = rankAssassins(state.scores), lb = $('c5Lb');
+    if(!ranked.length){ lb.innerHTML = '<li class="empty">No totals yet. Keep moving.</li>'; return; }
+    const top = ranked[0].steps;
+    lb.innerHTML = ranked.map(r => {
+      const editing = editingId === r.id, armed = armedId === r.id;
+      const acts = editing ? '' : `<span class="acts"><button class="mini" type="button" data-edit="${r.id}">✎ Correct</button><button class="mini${armed ? ' armed' : ''}" type="button" data-del="${r.id}">${armed ? 'Tap to delete' : '✕'}</button></span>`;
+      const form = editing ? `<div class="lb-edit">
+          <label class="wide">Name<input id="c5EditName" type="text" maxlength="30" value="${esc(r.name)}"></label>
+          <label>Total steps<input id="c5EditSteps" class="num" type="number" inputmode="numeric" min="0" max="300000" value="${r.steps}"></label>
+          <label>Device<select id="c5EditDev">${DEVICES.map(d => `<option${d === r.device ? ' selected' : ''}>${esc(d)}</option>`).join('')}</select></label>
+          <div class="edit-btns"><button class="mini save" type="button" data-save>Save correction</button><button class="mini" type="button" data-cancel>Cancel</button></div>
+        </div>` : '';
+      return `<li class="lb-row${r.pos === 1 && top > 0 ? ' first' : ''}">
+        <div class="pos num">${r.pos}</div>
+        <div>
+          <div class="lb-top"><span class="lb-name">${esc(r.name)}</span><span class="lb-reps num">${fmt(r.steps)}<small>steps</small></span></div>
+          <div class="bar"><i style="width:${top > 0 ? Math.max(2, Math.round(r.steps / top * 100)) : 0}%"></i></div>
+          <div class="lb-sub"><span class="dev">${esc(r.device)} · ${nzTime(new Date(r.created_at).getTime())}${r.corrected ? ' <span class="tag">· corrected</span>' : ''}</span>${acts}</div>
+          ${form}
+        </div></li>`;
+    }).join('');
+  }
+
+  function formState(){
+    const name = normName($('c5Name').value), steps = $('c5Steps').value === '' ? NaN : parseInt($('c5Steps').value, 10), ex = name.length >= 2 ? existingFor(name) : null;
+    return { name, steps, ex, ok: name.length >= 2 && !ex && validSteps(steps) && !!device && $('c5Chk').checked && !sending && state.ready };
+  }
+  function renderForm(){
+    document.querySelectorAll('[data-dev]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dev === device)));
+    const f = formState();
+    $('c5Eq').textContent = f.name.length >= 2 && validSteps(f.steps) ? `${f.name} · ${TEAM}${device ? ' · ' + device : ''}` : 'Enter your name and your steps';
+    $('c5Add').innerHTML = '+' + fmt(validSteps(f.steps) ? f.steps : 0) + '<span> steps</span>';
+    $('c5Submit').disabled = !f.ok;
+    $('c5Lock').textContent = f.name.length < 2 ? 'Type your name first. Totals can only be added against a name.'
+      : f.ex ? `${f.ex.name} has already submitted ${fmt(f.ex.steps)} steps. One total per person. Use ✎ Correct on your row to fix it.`
+      : !validSteps(f.steps) ? 'Enter your total steps (0 to 300,000).'
+      : !device ? 'Pick the device that recorded your steps.'
+      : !$('c5Chk').checked ? 'Tick the box to confirm your steps are recorded on a device.' : '';
+  }
+  function renderAll(){ renderOverview(); if(editingId === null) renderBoard(); renderForm(); }
+
+  // ---------- data ----------
+  async function refresh(){
+    try{
+      const { data, error } = await sb.from('cc_c5_steps').select('id,name,steps,device,corrected,created_at').order('steps', { ascending: false }).limit(1000);
+      if(error) throw error;
+      state.scores = (data || []).map(r => ({ id: r.id, name: r.name, steps: Number(r.steps) || 0, device: r.device, corrected: !!r.corrected, created_at: r.created_at }));
+      state.ready = true; state.setupMissing = false;
+    }catch(e){
+      console.error(e);
+      if(state.ready) toast('Connection hiccup. Showing the last known totals.'); else state.setupMissing = true;
+    }
+    $('c5SetupError').hidden = !state.setupMissing;
+    renderAll();
+  }
+
+  // ---------- submitting a total ----------
+  function openSheet(){
+    const f = formState(); if(!f.ok){ renderForm(); return; }
+    pendingId = uuid();
+    $('c5SheetBig').textContent = fmt(f.steps) + ' steps';
+    $('c5SheetSub').textContent = `${f.name} · ${device}`;
+    $('c5Sheet').hidden = false; $('c5Confirm').disabled = false; $('c5Confirm').focus();
+  }
+  const closeSheet = () => { $('c5Sheet').hidden = true; };
+
+  async function confirmSteps(){
+    if(sending || !pendingId) return;
+    const f = formState();
+    if(!(f.name.length >= 2 && validSteps(f.steps) && device)){ closeSheet(); toast('Check your name, steps and device.'); return; }
+    sending = true; $('c5Confirm').disabled = true; $('c5Submit').disabled = true;
+    store.set('c5_name', f.name);
+    try{
+      const { error } = await sb.from('cc_c5_steps').insert({ id: pendingId, name: f.name, steps: f.steps, device });
+      if(error && error.code === '23505' && !/pkey/.test(error.message || '')){ closeSheet(); toast(f.name + ' has already submitted a total.'); }
+      else if(error && error.code !== '23505'){ throw error; }
+      else {
+        closeSheet(); pendingId = null;
+        $('c5Ok').textContent = `✔ Submitted: ${fmt(f.steps)} steps for ${f.name} at ${nzTime(Date.now())}`; $('c5Ok').hidden = false;
+        toast(`${fmt(f.steps)} steps added to ${TEAM}`);
+        $('c5Steps').value = ''; $('c5Chk').checked = false;
+      }
+    }catch(e){ console.error(e); toast('Could not save that total. Check your signal and try again.'); }
+    await refresh();
+    setTimeout(() => { sending = false; renderForm(); }, 1200);
+  }
+
+  // ---------- corrections ----------
+  function arm(id){ armedId = id; clearTimeout(armedTimer); armedTimer = setTimeout(() => { armedId = null; if(editingId === null) renderBoard(); }, 4000); if(editingId === null) renderBoard(); }
+  async function saveFix(id){
+    const cur = state.scores.find(x => x.id === id);
+    if(!cur){ editingId = null; renderBoard(); return; }
+    const name = normName($('c5EditName').value), steps = parseInt($('c5EditSteps').value, 10), dev = $('c5EditDev').value;
+    if(name.length < 2){ toast('Name needs at least 2 letters.'); return; }
+    if(!validSteps(steps)){ toast('Enter a whole number of steps from 0 to 300,000.'); return; }
+    const dup = existingFor(name);
+    if(dup && dup.id !== id){ toast(dup.name + ' already has a total. Names must be different.'); return; }
+    if(name === cur.name && steps === cur.steps && dev === cur.device){ editingId = null; renderBoard(); return; }
+    const payload = { name, steps, device: dev, updated_at: new Date().toISOString() };
+    if(steps !== cur.steps) payload.corrected = true;      // flag changes to the step total itself
+    const { error } = await sb.from('cc_c5_steps').update(payload).eq('id', id);
+    if(error){ console.error(error); toast(error.code === '23505' ? 'That name already has a total.' : 'Could not save that correction.'); return; }
+    editingId = null; toast('Total corrected'); await refresh(); renderBoard();
+  }
+  async function removeScore(id){
+    if(armedId !== id){ arm(id); return; }
+    armedId = null;
+    const { error } = await sb.from('cc_c5_steps').delete().eq('id', id);
+    if(error){ console.error(error); toast('Could not delete that total.'); return; }
+    toast('Total deleted'); await refresh();
+  }
+
+  // ---------- wiring ----------
+  $('c5DevOpts').addEventListener('click', e => { const b = e.target.closest('[data-dev]'); if(!b) return; device = b.dataset.dev; $('c5Ok').hidden = true; renderForm(); });
+  ['c5Name','c5Steps'].forEach(id => $(id).addEventListener('input', () => { $('c5Ok').hidden = true; renderForm(); }));
+  $('c5Chk').addEventListener('change', renderForm);
+  $('c5Submit').addEventListener('click', openSheet);
+  $('c5Confirm').addEventListener('click', confirmSteps);
+  $('c5Cancel').addEventListener('click', closeSheet);
+  $('c5Sheet').addEventListener('click', e => { if(e.target === $('c5Sheet')) closeSheet(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeSheet(); });
+  $('c5Lb').addEventListener('click', e => {
+    const ed = e.target.closest('[data-edit]'), sv = e.target.closest('[data-save]'), dl = e.target.closest('[data-del]');
+    if(ed){ editingId = ed.dataset.edit; armedId = null; renderBoard(); const i = $('c5EditSteps'); if(i){ i.focus(); i.select(); } return; }
+    if(e.target.closest('[data-cancel]')){ editingId = null; renderBoard(); return; }
+    if(sv){ saveFix(editingId); return; }
+    if(dl) removeScore(dl.dataset.del);
+  });
+  $('c5Lb').addEventListener('keydown', e => {
+    if(!['c5EditName','c5EditSteps','c5EditDev'].includes(e.target.id)) return;
+    if(e.key === 'Enter'){ saveFix(editingId); }
+    if(e.key === 'Escape'){ editingId = null; renderBoard(); }
+  });
+
+  // header date from C5_DATE
+  try{
+    const d = new Date(C5_DATE + 'T12:00:00+13:00');
+    const wd = new Intl.DateTimeFormat('en-NZ', { timeZone: TZ, weekday: 'long' }).format(d);
+    const dn = parseInt(new Intl.DateTimeFormat('en-NZ', { timeZone: TZ, day: 'numeric' }).format(d), 10);
+    $('c5DateChip').textContent = wd + ' ' + ordinal(dn);
+    $('c5HoursChip').textContent = WINDOW_START + '–' + WINDOW_END + ' NZ time';
+  }catch(e){}
+
+  const savedName = store.get('c5_name'); if(savedName) $('c5Name').value = savedName;
+
+  // live updates + backup polling
+  try{
+    sb.channel('c5-live').on('postgres_changes', { event: '*', schema: 'public', table: 'cc_c5_steps' }, () => { if(editingId === null) refresh(); }).subscribe();
+  }catch(e){ console.warn('Realtime unavailable, using polling', e); }
+  setInterval(() => { if(!document.hidden && editingId === null) refresh(); }, 15000);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden && editingId === null) refresh(); });
+  setInterval(renderClock, 1000);
+
+  renderClock(); renderAll(); refresh();
+})();
+</script>
+
+<script>
+(function(){
+  // Tabs: Challenge Five is the main page. Open the White Knights tab by default only via #white-knights.
+  var tabs = { c5: { btn: 'tabBtnC5', pane: 'tab-c5' }, wk: { btn: 'tabBtnWk', pane: 'tab-wk' } };
+  function show(k, scroll){
+    Object.keys(tabs).forEach(function(key){
+      var on = key === k;
+      document.getElementById(tabs[key].pane).hidden = !on;
+      var b = document.getElementById(tabs[key].btn);
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    document.body.setAttribute('data-tab', k);
+    document.title = k === 'wk' ? 'Challenge Four: The White Knights' : "Challenge Five: The Queen\u2019s Assassins";
+    if(scroll) window.scrollTo(0, 0);
+  }
+  document.getElementById('tabBtnC5').addEventListener('click', function(){ show('c5', true); });
+  document.getElementById('tabBtnWk').addEventListener('click', function(){ show('wk', true); });
+  document.querySelector('.tabbar').addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ var k = document.body.getAttribute('data-tab') === 'c5' ? 'wk' : 'c5'; show(k, false); document.getElementById(tabs[k].btn).focus(); }
+  });
+  show(location.hash === '#white-knights' ? 'wk' : 'c5', false);
 })();
 </script>
 </body>
