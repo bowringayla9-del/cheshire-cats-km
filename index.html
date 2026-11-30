@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d11">
-<title>Challenge Five: The Queen’s Assassins</title>
+<title>Tuesday Medal Challenge</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -190,18 +190,174 @@
   #tab-c5 .cd-label{ font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--dim); }
   #tab-c5 .cd-time{ font-size:32px; font-weight:800; letter-spacing:.02em; }
   #tab-c5 .tile-val{ overflow-wrap:anywhere; }
+
+  /* ================= TUESDAY MEDAL CHALLENGE ================= */
+  :root{ --tabh:68px; }
+  .tabbar .inner{ grid-template-columns:repeat(3,1fr); gap:5px; padding:8px 8px; }
+  .tab{ font-size:11px; padding:0 4px; }
+  .tab small{ font-size:9px; letter-spacing:.14em; }
+  section{ scroll-margin-top:140px; }
+  .tab[data-k="md"][aria-selected="true"]{ border-color:#e0a82e; background:linear-gradient(180deg,rgba(224,168,46,.30),rgba(224,168,46,.10)); }
+  body[data-tab="md"]{ background: radial-gradient(900px 420px at 50% -140px, rgba(224,168,46,.26), transparent 70%), var(--bg); }
+  #tab-md{ --blue:#e0a82e; --blue-bright:#ffd36b; --blue-dark:#5a4210; --silver:#f6efdc; }
+  #tab-md nav.top a.go{ color:#1a1204; }
+  #tab-md .rule-line{ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 7h28' stroke='%23e0a82e' stroke-width='1.2'/%3E%3Ccircle cx='14' cy='7' r='4' fill='none' stroke='%23e0a82e' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x center; }
+  #tab-md .tile.big{ background:linear-gradient(135deg,rgba(224,168,46,.24),var(--panel) 62%); border-color:rgba(224,168,46,.45); }
+  #tab-md .summary{ border-color:rgba(224,168,46,.55); }
+  #tab-md .submit{ color:#1a1204; background:linear-gradient(180deg,#ffd36b,#e0a82e); box-shadow:0 12px 28px -14px rgba(224,168,46,.9); }
+  #tab-md .submit:disabled{ background:var(--panel-2); color:var(--faint); box-shadow:none; }
+  #tab-md .mini.save{ color:#1a1204; border-color:#ffd36b; }
+  #tab-md .lb-row.first{ border-color:rgba(246,239,220,.75); background:linear-gradient(135deg,rgba(224,168,46,.26),var(--panel) 70%); box-shadow:0 10px 30px -16px rgba(224,168,46,.85); }
+  #tab-md .lb-row.first .lb-name::before{ content:'★ '; color:var(--blue-bright); }
+  #tab-md input[type=number]{ -moz-appearance:textfield; appearance:textfield; }
+  #tab-md input[type=number]::-webkit-outer-spin-button, #tab-md input[type=number]::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+  .dot{ width:22px; height:22px; border-radius:50%; flex:none; display:inline-block; }
+  .dot.g{ background:radial-gradient(circle at 30% 30%,#ffeaa6,#d4a017); }
+  .dot.s{ background:radial-gradient(circle at 30% 30%,#ffffff,#a9b3c2); }
+  .dot.b{ background:radial-gradient(circle at 30% 30%,#f2b684,#9c5d2a); }
+  .dot.o{ background:radial-gradient(circle at 30% 30%,#f2b684,#9c5d2a); box-shadow:0 0 0 2px var(--panel-2),0 0 0 4px #ff6a73; }
+  .medal-row{ display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; background:var(--panel-2); border:1px solid var(--line); border-radius:14px; padding:10px 12px; margin-top:10px; }
+  .medal-name{ display:flex; align-items:center; gap:12px; font-weight:700; font-size:15px; line-height:1.2; min-width:0; }
+  .medal-name small{ display:block; font-size:12px; color:var(--dim); font-weight:600; margin-top:2px; }
+  .stepper{ display:flex; align-items:center; gap:6px; }
+  .stepper button{ width:44px; height:44px; border-radius:12px; border:1.5px solid var(--line); background:var(--panel); color:var(--text); font:800 22px 'Inter',sans-serif; cursor:pointer; }
+  .stepper button:active{ transform:scale(.94); }
+  .stepper button:focus-visible{ outline:2px solid var(--silver); outline-offset:2px; }
+  .stepper input{ width:60px; height:44px; text-align:center; border-radius:12px; border:1.5px solid var(--line); background:var(--bg); color:var(--text); font:800 20px 'Inter',sans-serif; padding:0; }
+  .pts-grid{ display:grid; gap:10px; grid-template-columns:repeat(2,1fr); margin:4px 0 6px; }
+  .pts-grid div{ display:flex; align-items:center; gap:10px; background:var(--panel-2); border:1px solid var(--line); border-radius:14px; padding:12px 14px; font-size:14px; font-weight:600; }
+  .pts-grid b{ margin-left:auto; font-size:20px; color:var(--blue-bright); }
+  .mchips{ display:flex; gap:6px; flex-wrap:wrap; margin-top:2px; }
+  .mchip{ display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; padding:3px 9px; border-radius:99px; background:var(--panel-2); border:1px solid var(--line); color:var(--text); }
+  .mchip .dot{ width:10px; height:10px; box-shadow:none; }
+  .mchip .dot.o{ box-shadow:0 0 0 1.5px var(--panel-2),0 0 0 2.5px #ff6a73; }
+  .lb-edit .grid4{ grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .lb-edit .grid4 label{ display:flex; flex-direction:column; gap:4px; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); }
+  @media(max-width:420px){ .pts-grid{ grid-template-columns:1fr; } }
 </style>
 </head>
-<body data-tab="c5">
+<body data-tab="md">
 
 <div class="tabbar" role="tablist" aria-label="Challenges">
   <div class="inner">
-    <button class="tab" id="tabBtnC5" data-k="c5" role="tab" aria-selected="true" aria-controls="tab-c5"><small>Challenge Five</small>The Queen’s Assassins</button>
+    <button class="tab" id="tabBtnMd" data-k="md" role="tab" aria-selected="true" aria-controls="tab-md"><small>Tuesday</small>Medal Challenge</button>
+    <button class="tab" id="tabBtnC5" data-k="c5" role="tab" aria-selected="false" aria-controls="tab-c5" tabindex="-1"><small>Challenge Five</small>The Queen’s Assassins</button>
     <button class="tab" id="tabBtnWk" data-k="wk" role="tab" aria-selected="false" aria-controls="tab-wk" tabindex="-1"><small>Challenge Four</small>The White Knights</button>
   </div>
 </div>
 
-<div id="tab-c5" class="pane" role="tabpanel" aria-labelledby="tabBtnC5">
+<div id="tab-md" class="pane" role="tabpanel" aria-labelledby="tabBtnMd">
+
+<nav class="top" aria-label="Tuesday Medal Challenge sections">
+  <div class="wrap">
+    <a href="#md-board">Leaderboard</a>
+    <a href="#md-points">Points</a>
+    <a class="go" href="#md-submit">Submit my medals</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="watermark glyph" aria-hidden="true" style="font-size:200px">★&#xFE0E;</div>
+    <div class="kicker"><span class="glyph" aria-hidden="true">★&#xFE0E;</span> Tuesday</div>
+    <h1>Medal <em>Challenge</em></h1>
+    <div class="chips">
+      <span class="chip-info">Team Cheshire Cats</span>
+      <span class="chip-info">Tuesday</span>
+    </div>
+    <p class="lede">Tally up the medals you earned and add them to the team. Every medal scores points, and the leaderboard ranks everyone by their total.</p>
+  </header>
+
+  <div class="setup-error" id="mdSetupError" hidden>
+    <b>Setup not finished.</b> The Tuesday Medal table was not found. In Supabase, open SQL Editor and run the Tuesday Medal Challenge SQL, then refresh this page.
+  </div>
+
+  <div class="rule-line" aria-hidden="true"></div>
+
+  <div class="ov" aria-label="Cheshire Cats scoreboard">
+    <div class="tile big">
+      <div class="tile-label">Cheshire Cats · total points</div>
+      <div class="tile-val num" id="mdTotal">0<small>points</small></div>
+    </div>
+    <div class="tile"><div class="tile-label">Entries in</div><div class="tile-val num" id="mdCount">0</div></div>
+    <div class="tile"><div class="tile-label">Top score</div><div class="tile-val num" id="mdTop">0</div></div>
+    <div class="tile"><div class="tile-label">Average</div><div class="tile-val num" id="mdAvg">0</div></div>
+  </div>
+
+  <section id="md-submit">
+    <div class="sec-head"><h2>Submit your medals</h2><span class="sec-note">One entry per person</span></div>
+    <div class="card">
+      <label class="fl" for="mdName">Your name</label>
+      <input class="txt" type="text" id="mdName" maxlength="30" placeholder="First name and last initial" autocomplete="given-name">
+      <div class="help">Use the same name every time. Two people with the same first name? Add a last initial.</div>
+
+      <label class="fl">Your medals</label>
+      <div class="medal-row">
+        <div class="medal-name"><span class="dot g"></span><span>Gold<small>2 points each</small></span></div>
+        <div class="stepper"><button type="button" data-step="gold" data-d="-1" aria-label="Fewer gold">−</button><input class="num" type="number" id="mdGold" inputmode="numeric" min="0" max="100" step="1" placeholder="0" aria-label="Gold medals"><button type="button" data-step="gold" data-d="1" aria-label="More gold">+</button></div>
+      </div>
+      <div class="medal-row">
+        <div class="medal-name"><span class="dot s"></span><span>Silver<small>4 points each</small></span></div>
+        <div class="stepper"><button type="button" data-step="silver" data-d="-1" aria-label="Fewer silver">−</button><input class="num" type="number" id="mdSilver" inputmode="numeric" min="0" max="100" step="1" placeholder="0" aria-label="Silver medals"><button type="button" data-step="silver" data-d="1" aria-label="More silver">+</button></div>
+      </div>
+      <div class="medal-row">
+        <div class="medal-name"><span class="dot b"></span><span>Bronze<small>1 point each</small></span></div>
+        <div class="stepper"><button type="button" data-step="bronze" data-d="-1" aria-label="Fewer bronze">−</button><input class="num" type="number" id="mdBronze" inputmode="numeric" min="0" max="100" step="1" placeholder="0" aria-label="Bronze medals"><button type="button" data-step="bronze" data-d="1" aria-label="More bronze">+</button></div>
+      </div>
+      <div class="medal-row">
+        <div class="medal-name"><span class="dot o"></span><span>Bronze overshot<small>6 points each</small></span></div>
+        <div class="stepper"><button type="button" data-step="overshot" data-d="-1" aria-label="Fewer bronze overshot">−</button><input class="num" type="number" id="mdOver" inputmode="numeric" min="0" max="100" step="1" placeholder="0" aria-label="Bronze overshot medals"><button type="button" data-step="overshot" data-d="1" aria-label="More bronze overshot">+</button></div>
+      </div>
+      <div class="help">Enter how many of each medal you earned (0 to 100). You need at least one medal to submit.</div>
+
+      <div class="summary">
+        <div class="eq num" id="mdEq">Enter your name and your medals</div>
+        <div class="add num" id="mdAdd">+0<span> points</span></div>
+      </div>
+      <button class="submit" id="mdSubmit" type="button" disabled>Submit my medals</button>
+      <div class="lock-note" id="mdLock"></div>
+      <div class="ok" id="mdOk" hidden></div>
+    </div>
+  </section>
+
+  <section id="md-board">
+    <div class="sec-head"><h2>The Leaderboard</h2><span class="sec-note">Ranked by points · updates live</span></div>
+    <ol class="lb" id="mdLb"><li class="empty">Loading the medal table…</li></ol>
+  </section>
+
+  <section id="md-points">
+    <div class="sec-head"><h2>How points work</h2></div>
+    <div class="card decree">
+      <div class="pts-grid">
+        <div><span class="dot g"></span>Gold<b>2</b></div>
+        <div><span class="dot s"></span>Silver<b>4</b></div>
+        <div><span class="dot b"></span>Bronze<b>1</b></div>
+        <div><span class="dot o"></span>Bronze overshot<b>6</b></div>
+      </div>
+      <p>Your points are your medal counts multiplied by the values above, added together. The team total is everyone’s points combined.</p>
+    </div>
+  </section>
+
+  <footer>All times New Zealand. Entries are saved to the shared database and update live for everyone. <span class="glyph">★&#xFE0E;</span></footer>
+</div>
+
+<div class="sheet" id="mdSheet" role="dialog" aria-modal="true" aria-labelledby="mdSheetTitle" hidden>
+  <div class="sheet-card">
+    <h3 id="mdSheetTitle">Submit these medals?</h3>
+    <div class="sheet-big num" id="mdSheetBig">0 points</div>
+    <div class="sheet-sub" id="mdSheetSub"></div>
+    <div class="sheet-warn">Made a mistake? You can fix it afterwards with ✎ Correct on your row.</div>
+    <div class="sheet-actions">
+      <button class="submit" id="mdConfirm" type="button">Yes, submit it</button>
+      <button class="btn-ghost" id="mdCancel" type="button">Go back</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="mdToast" role="status" aria-live="polite"></div>
+
+</div>
+
+<div id="tab-c5" class="pane" role="tabpanel" aria-labelledby="tabBtnC5" hidden>
 
 <nav class="top" aria-label="Challenge Five sections">
   <div class="wrap">
@@ -929,10 +1085,233 @@
 
 <script>
 (function(){
-  // Tabs: Challenge Five is the main page. Open the White Knights tab by default only via #white-knights.
-  var tabs = { c5: { btn: 'tabBtnC5', pane: 'tab-c5' }, wk: { btn: 'tabBtnWk', pane: 'tab-wk' } };
+  // ---- Supabase (same project as the earlier challenges) ----
+  const SUPABASE_URL = 'https://ktvccsdglgqtketqytsb.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_SPtO-5L4vs7SpxTONGF4TA_mOVGzPaD';
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const TZ = 'Pacific/Auckland';
+  const TEAM = 'Cheshire Cats';
+  const $ = id => document.getElementById(id);
+
+  /*MD-PURE-START*/
+  // Points are calculated here (not saved), so they can change later without touching stored data.
+  const PTS = { gold: 2, silver: 4, bronze: 1, overshot: 6 };
+  const KEYS = ['gold', 'silver', 'bronze', 'overshot'];
+  function validCount(n){ return Number.isInteger(n) && n >= 0 && n <= 100; }
+  function pointsOf(r){ return r.gold * PTS.gold + r.silver * PTS.silver + r.bronze * PTS.bronze + r.overshot * PTS.overshot; }
+  function medalsOf(r){ return r.gold + r.silver + r.bronze + r.overshot; }
+  function totalPoints(rows){ return rows.reduce((s, r) => s + pointsOf(r), 0); }
+  function averagePoints(rows){ return rows.length ? Math.round(totalPoints(rows) / rows.length * 10) / 10 : 0; }
+  function rankEntries(rows){
+    const sorted = rows.map(r => Object.assign({}, r, { pts: pointsOf(r) }))
+      .sort((a, b) => b.pts - a.pts || b.gold - a.gold || a.name.localeCompare(b.name));
+    let pos = 0, prev = null;
+    return sorted.map((r, i) => { if(prev === null || r.pts !== prev){ pos = i + 1; prev = r.pts; } return Object.assign({}, r, { pos }); });
+  }
+  function normName(s){ return (s || '').trim().replace(/\s+/g, ' '); }
+  /*MD-PURE-END*/
+
+  const state = { rows: [], ready: false, setupMissing: false };
+  let pendingId = null, sending = false, editingId = null, armedId = null, armedTimer = null;
+
+  const fmt = n => Number(n).toLocaleString('en-NZ');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function uuid(){
+    if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+  }
+  const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k, v){ try{ localStorage.setItem(k, v); }catch(e){} } };
+  function toast(msg){ const t = $('mdToast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 3400); }
+  const nzTime = ms => new Intl.DateTimeFormat('en-NZ', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms));
+  const existingFor = name => state.rows.find(s => s.name.toLowerCase() === name.toLowerCase());
+  const INPUT_ID = { gold: 'mdGold', silver: 'mdSilver', bronze: 'mdBronze', overshot: 'mdOver' };
+  const EDIT_ID = { gold: 'mdEditGold', silver: 'mdEditSilver', bronze: 'mdEditBronze', overshot: 'mdEditOver' };
+  const LABEL = { gold: 'Gold', silver: 'Silver', bronze: 'Bronze', overshot: 'Bronze overshot' };
+  const DOT = { gold: 'g', silver: 's', bronze: 'b', overshot: 'o' };
+  const parseCount = v => v === '' ? 0 : (/^\d+$/.test(String(v).trim()) ? parseInt(v, 10) : NaN);
+
+  // ---------- rendering ----------
+  function renderOverview(){
+    const rows = state.rows, best = rows.reduce((m, r) => Math.max(m, pointsOf(r)), 0);
+    $('mdTotal').innerHTML = fmt(totalPoints(rows)) + '<small>points</small>';
+    $('mdCount').textContent = fmt(rows.length);
+    $('mdTop').textContent = fmt(best);
+    $('mdAvg').textContent = fmt(averagePoints(rows));
+  }
+
+  function chips(r){
+    return '<div class="mchips">' + KEYS.filter(k => r[k] > 0).map(k =>
+      `<span class="mchip" title="${LABEL[k]}"><span class="dot ${DOT[k]}"></span>${r[k]} ${LABEL[k].toLowerCase()}</span>`).join('') + '</div>';
+  }
+
+  function renderBoard(){
+    const ranked = rankEntries(state.rows), lb = $('mdLb');
+    if(!ranked.length){ lb.innerHTML = '<li class="empty">No medals yet. Be the first on the board.</li>'; return; }
+    const top = ranked[0].pts;
+    lb.innerHTML = ranked.map(r => {
+      const editing = editingId === r.id, armed = armedId === r.id;
+      const acts = editing ? '' : `<span class="acts"><button class="mini" type="button" data-edit="${r.id}">✎ Correct</button><button class="mini${armed ? ' armed' : ''}" type="button" data-del="${r.id}">${armed ? 'Tap to delete' : '✕'}</button></span>`;
+      const form = editing ? `<div class="lb-edit">
+          <label class="wide">Name<input id="mdEditName" type="text" maxlength="30" value="${esc(r.name)}"></label>
+          <div class="grid4">
+            ${KEYS.map(k => `<label>${LABEL[k]}<input id="${EDIT_ID[k]}" class="num" type="number" inputmode="numeric" min="0" max="100" value="${r[k]}"></label>`).join('')}
+          </div>
+          <div class="edit-btns"><button class="mini save" type="button" data-save>Save correction</button><button class="mini" type="button" data-cancel>Cancel</button></div>
+        </div>` : '';
+      return `<li class="lb-row${r.pos === 1 && top > 0 ? ' first' : ''}">
+        <div class="pos num">${r.pos}</div>
+        <div>
+          <div class="lb-top"><span class="lb-name">${esc(r.name)}</span><span class="lb-reps num">${fmt(r.pts)}<small>pts</small></span></div>
+          <div class="bar"><i style="width:${top > 0 ? Math.max(2, Math.round(r.pts / top * 100)) : 0}%"></i></div>
+          ${chips(r)}
+          <div class="lb-sub" style="margin-top:8px"><span>${nzTime(new Date(r.created_at).getTime())}${r.corrected ? ' <span class="tag">· corrected</span>' : ''}</span>${acts}</div>
+          ${form}
+        </div></li>`;
+    }).join('');
+  }
+
+  function formState(){
+    const name = normName($('mdName').value);
+    const c = {}; KEYS.forEach(k => { c[k] = parseCount($('' + INPUT_ID[k]).value); });
+    const countsOk = KEYS.every(k => validCount(c[k]));
+    const any = countsOk && KEYS.some(k => c[k] > 0);
+    const ex = name.length >= 2 ? existingFor(name) : null;
+    const pts = countsOk ? pointsOf(c) : 0;
+    return { name, c, countsOk, any, ex, pts, ok: name.length >= 2 && !ex && any && !sending && state.ready };
+  }
+  function renderForm(){
+    const f = formState();
+    $('mdEq').textContent = f.name.length >= 2 && f.any ? `${f.name} · ${TEAM}` : 'Enter your name and your medals';
+    $('mdAdd').innerHTML = '+' + fmt(f.pts) + '<span> points</span>';
+    $('mdSubmit').disabled = !f.ok;
+    $('mdLock').textContent = f.name.length < 2 ? 'Type your name first. Medals can only be added against a name.'
+      : f.ex ? `${f.ex.name} has already submitted ${fmt(pointsOf(f.ex))} points. One entry per person. Use ✎ Correct on your row to fix it.`
+      : !f.countsOk ? 'Each medal count must be a whole number from 0 to 100.'
+      : !f.any ? 'Enter at least one medal.' : '';
+  }
+  function renderAll(){ renderOverview(); if(editingId === null) renderBoard(); renderForm(); }
+
+  // ---------- data ----------
+  async function refresh(){
+    try{
+      const { data, error } = await sb.from('cc_medal_entries').select('id,name,gold,silver,bronze,bronze_overshot,corrected,created_at').order('created_at', { ascending: false }).limit(1000);
+      if(error) throw error;
+      state.rows = (data || []).map(r => ({ id: r.id, name: r.name, gold: Number(r.gold) || 0, silver: Number(r.silver) || 0, bronze: Number(r.bronze) || 0, overshot: Number(r.bronze_overshot) || 0, corrected: !!r.corrected, created_at: r.created_at }));
+      state.ready = true; state.setupMissing = false;
+    }catch(e){
+      console.error(e);
+      if(state.ready) toast('Connection hiccup. Showing the last known medals.'); else state.setupMissing = true;
+    }
+    $('mdSetupError').hidden = !state.setupMissing;
+    renderAll();
+  }
+
+  // ---------- submitting ----------
+  function openSheet(){
+    const f = formState(); if(!f.ok){ renderForm(); return; }
+    pendingId = uuid();
+    $('mdSheetBig').textContent = fmt(f.pts) + ' points';
+    $('mdSheetSub').textContent = f.name + ' · ' + KEYS.filter(k => f.c[k] > 0).map(k => f.c[k] + ' ' + LABEL[k].toLowerCase()).join(', ');
+    $('mdSheet').hidden = false; $('mdConfirm').disabled = false; $('mdConfirm').focus();
+  }
+  const closeSheet = () => { $('mdSheet').hidden = true; };
+
+  async function confirmEntry(){
+    if(sending || !pendingId) return;
+    const f = formState();
+    if(!(f.name.length >= 2 && f.any)){ closeSheet(); toast('Check your name and medals.'); return; }
+    sending = true; $('mdConfirm').disabled = true; $('mdSubmit').disabled = true;
+    store.set('md_name', f.name);
+    try{
+      const { error } = await sb.from('cc_medal_entries').insert({ id: pendingId, name: f.name, gold: f.c.gold, silver: f.c.silver, bronze: f.c.bronze, bronze_overshot: f.c.overshot });
+      if(error && error.code === '23505' && /pkey/.test(error.message || '')){ /* retry of the same submission: already saved */ }
+      else if(error) throw error;
+      closeSheet(); pendingId = null;
+      $('mdOk').textContent = `✔ Submitted: ${fmt(f.pts)} points for ${f.name} at ${nzTime(Date.now())}`; $('mdOk').hidden = false;
+      toast(`${fmt(f.pts)} points added to ${TEAM}`);
+      KEYS.forEach(k => { $(INPUT_ID[k]).value = ''; });
+    }catch(e){ console.error(e); toast('Could not save those medals. Check your signal and try again.'); }
+    await refresh();
+    setTimeout(() => { sending = false; renderForm(); }, 1200);
+  }
+
+  // ---------- corrections ----------
+  function arm(id){ armedId = id; clearTimeout(armedTimer); armedTimer = setTimeout(() => { armedId = null; if(editingId === null) renderBoard(); }, 4000); if(editingId === null) renderBoard(); }
+  async function saveFix(id){
+    const cur = state.rows.find(x => x.id === id);
+    if(!cur){ editingId = null; renderBoard(); return; }
+    const name = normName($('mdEditName').value);
+    const c = {}; KEYS.forEach(k => { c[k] = parseCount($(EDIT_ID[k]).value); });
+    if(name.length < 2){ toast('Name needs at least 2 letters.'); return; }
+    if(!KEYS.every(k => validCount(c[k]))){ toast('Each medal count must be a whole number from 0 to 100.'); return; }
+    if(!KEYS.some(k => c[k] > 0)){ toast('An entry needs at least one medal. Use ✕ to delete it instead.'); return; }
+    const dup = existingFor(name);
+    if(dup && dup.id !== id){ toast(dup.name + ' already has an entry. Names must be different.'); return; }
+    const countsChanged = KEYS.some(k => c[k] !== cur[k]);
+    if(name === cur.name && !countsChanged){ editingId = null; renderBoard(); return; }
+    const payload = { name, gold: c.gold, silver: c.silver, bronze: c.bronze, bronze_overshot: c.overshot, updated_at: new Date().toISOString() };
+    if(countsChanged) payload.corrected = true;      // flag changes to the medal counts themselves
+    const { error } = await sb.from('cc_medal_entries').update(payload).eq('id', id);
+    if(error){ console.error(error); toast('Could not save that correction.'); return; }
+    editingId = null; toast('Entry corrected'); await refresh(); renderBoard();
+  }
+  async function removeEntry(id){
+    if(armedId !== id){ arm(id); return; }
+    armedId = null;
+    const { error } = await sb.from('cc_medal_entries').delete().eq('id', id);
+    if(error){ console.error(error); toast('Could not delete that entry.'); return; }
+    toast('Entry deleted'); await refresh();
+  }
+
+  // ---------- wiring ----------
+  document.querySelectorAll('#tab-md [data-step]').forEach(b => b.addEventListener('click', () => {
+    const inp = $(INPUT_ID[b.dataset.step]), cur = parseCount(inp.value);
+    const base = Number.isInteger(cur) ? cur : 0;
+    inp.value = String(Math.min(100, Math.max(0, base + parseInt(b.dataset.d, 10))));
+    $('mdOk').hidden = true; renderForm();
+  }));
+  ['mdName','mdGold','mdSilver','mdBronze','mdOver'].forEach(id => $(id).addEventListener('input', () => { $('mdOk').hidden = true; renderForm(); }));
+  $('mdSubmit').addEventListener('click', openSheet);
+  $('mdConfirm').addEventListener('click', confirmEntry);
+  $('mdCancel').addEventListener('click', closeSheet);
+  $('mdSheet').addEventListener('click', e => { if(e.target === $('mdSheet')) closeSheet(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeSheet(); });
+  $('mdLb').addEventListener('click', e => {
+    const ed = e.target.closest('[data-edit]'), sv = e.target.closest('[data-save]'), dl = e.target.closest('[data-del]');
+    if(ed){ editingId = ed.dataset.edit; armedId = null; renderBoard(); const i = $('mdEditGold'); if(i){ i.focus(); i.select(); } return; }
+    if(e.target.closest('[data-cancel]')){ editingId = null; renderBoard(); return; }
+    if(sv){ saveFix(editingId); return; }
+    if(dl) removeEntry(dl.dataset.del);
+  });
+  $('mdLb').addEventListener('keydown', e => {
+    if(!['mdEditName','mdEditGold','mdEditSilver','mdEditBronze','mdEditOver'].includes(e.target.id)) return;
+    if(e.key === 'Enter'){ saveFix(editingId); }
+    if(e.key === 'Escape'){ editingId = null; renderBoard(); }
+  });
+
+  const savedName = store.get('md_name'); if(savedName) $('mdName').value = savedName;
+
+  // live updates + backup polling
+  try{
+    sb.channel('md-live').on('postgres_changes', { event: '*', schema: 'public', table: 'cc_medal_entries' }, () => { if(editingId === null) refresh(); }).subscribe();
+  }catch(e){ console.warn('Realtime unavailable, using polling', e); }
+  setInterval(() => { if(!document.hidden && editingId === null) refresh(); }, 15000);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden && editingId === null) refresh(); });
+
+  renderAll(); refresh();
+})();
+</script>
+
+<script>
+(function(){
+  // Tabs: Tuesday Medal Challenge opens by default. Use #queens-assassins or #white-knights to open the others.
+  var order = ['md', 'c5', 'wk'];
+  var tabs = { md: { btn: 'tabBtnMd', pane: 'tab-md', title: 'Tuesday Medal Challenge' },
+               c5: { btn: 'tabBtnC5', pane: 'tab-c5', title: 'Challenge Five: The Queen\u2019s Assassins' },
+               wk: { btn: 'tabBtnWk', pane: 'tab-wk', title: 'Challenge Four: The White Knights' } };
   function show(k, scroll){
-    Object.keys(tabs).forEach(function(key){
+    order.forEach(function(key){
       var on = key === k;
       document.getElementById(tabs[key].pane).hidden = !on;
       var b = document.getElementById(tabs[key].btn);
@@ -940,15 +1319,18 @@
       b.tabIndex = on ? 0 : -1;
     });
     document.body.setAttribute('data-tab', k);
-    document.title = k === 'wk' ? 'Challenge Four: The White Knights' : "Challenge Five: The Queen\u2019s Assassins";
+    document.title = tabs[k].title;
     if(scroll) window.scrollTo(0, 0);
   }
-  document.getElementById('tabBtnC5').addEventListener('click', function(){ show('c5', true); });
-  document.getElementById('tabBtnWk').addEventListener('click', function(){ show('wk', true); });
+  order.forEach(function(k){ document.getElementById(tabs[k].btn).addEventListener('click', function(){ show(k, true); }); });
   document.querySelector('.tabbar').addEventListener('keydown', function(e){
-    if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ var k = document.body.getAttribute('data-tab') === 'c5' ? 'wk' : 'c5'; show(k, false); document.getElementById(tabs[k].btn).focus(); }
+    if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+      var i = order.indexOf(document.body.getAttribute('data-tab'));
+      var k = order[(i + (e.key === 'ArrowRight' ? 1 : order.length - 1)) % order.length];
+      show(k, false); document.getElementById(tabs[k].btn).focus();
+    }
   });
-  show(location.hash === '#white-knights' ? 'wk' : 'c5', false);
+  show(location.hash === '#white-knights' ? 'wk' : location.hash === '#queens-assassins' ? 'c5' : 'md', false);
 })();
 </script>
 </body>
