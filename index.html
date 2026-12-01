@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d11">
-<title>Challenge Five: The Queen’s Assassins</title>
+<title>Tuesday Medal Challenge</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -191,53 +191,179 @@
   #tab-c5 .cd-time{ font-size:32px; font-weight:800; letter-spacing:.02em; }
   #tab-c5 .tile-val{ overflow-wrap:anywhere; }
 
-/* ================= WEDNESDAY STEPS THEME (scoped) ================= */
-  #tab-wed{ --blue:#2fbf9b; --blue-bright:#7be3c8; --blue-dark:#0f4a3b; --silver:#f1ece6; }
-  #tab-wed nav.top a.go{ color:#04201a; }
-  #tab-wed .banner{ background:rgba(94,10,18,.45); border-color:#0f4a3b; }
-  #tab-wed .rule-line{ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='14'%3E%3Cpath d='M0 7h36' stroke='%232fbf9b' stroke-width='1.4'/%3E%3Cpath d='M6 7l3-6 3 6M22 7l3 6 3-6' fill='%232fbf9b'/%3E%3C/svg%3E") repeat-x center; }
-  #tab-wed .tile.big{ background:linear-gradient(135deg,rgba(47,191,155,.24),var(--panel) 62%); border-color:rgba(47,191,155,.45); }
-  #tab-wed .summary{ border-color:rgba(47,191,155,.55); }
-  #tab-wed .submit{ color:#04201a; background:linear-gradient(180deg,#7be3c8,#2fbf9b); box-shadow:0 12px 28px -14px rgba(47,191,155,.9); }
-  #tab-wed .submit:disabled{ background:var(--panel-2); color:var(--faint); box-shadow:none; }
-  #tab-wed .opt[aria-pressed="true"]{ color:#04201a; border-color:#7be3c8; }
-  #tab-wed .mini.save{ color:#04201a; border-color:#7be3c8; }
-  #tab-wed .lb-row.first{ border-color:rgba(241,236,230,.75); background:linear-gradient(135deg,rgba(47,191,155,.28),var(--panel) 70%); box-shadow:0 10px 30px -16px rgba(47,191,155,.85); }
-  #tab-wed .lb-row.first .lb-name::before{ content:'★ '; }
-  #tab-wed .lb-edit select{ height:44px; padding:0 10px; border-radius:10px; border:1.5px solid var(--line); background:var(--panel-2); color:var(--text); font:600 16px 'Inter',sans-serif; text-transform:none; letter-spacing:0; }
-  #tab-wed .lb-edit select:focus{ outline:2px solid var(--blue); outline-offset:1px; }
-  #tab-wed .dev{ color:var(--dim); }
-  #tab-wed .pill{ font-size:12px; font-weight:800; letter-spacing:.14em; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--panel-2); }
-  #tab-wed .pill[data-phase="live"]{ background:#2fbf9b; border-color:#7be3c8; color:#04201a; }
-  #tab-wed .pill[data-phase="live"]::before{ content:''; display:inline-block; width:7px; height:7px; border-radius:50%; background:#04201a; margin-right:7px; animation:tabwedblink 1.4s infinite; }
-  #tab-wed .pill[data-phase="ended"]{ border-color:var(--silver); color:var(--silver); }
-  @keyframes tabwedblink{ 50%{ opacity:.25; } }
-  #tab-wed .cd{ display:inline-flex; flex-direction:column; gap:2px; margin-top:14px; padding:12px 18px; border-radius:var(--radius); background:linear-gradient(180deg,var(--panel-2),var(--panel)); border:1px solid var(--line); }
-  #tab-wed .cd-label{ font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--dim); }
-  #tab-wed .cd-time{ font-size:32px; font-weight:800; letter-spacing:.02em; }
-  #tab-wed .tile-val{ overflow-wrap:anywhere; }
-
-/* ================= TAB BAR: scrolls sideways when there are several tabs ================= */
-  :root{ --tabh:66px; }
-  .tabbar .inner{ display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
-  .tabbar .inner::-webkit-scrollbar{ display:none; }
-  .tab{ flex:0 0 auto; min-width:132px; padding:0 14px; font-size:12.5px; white-space:nowrap; }
-  .tab[data-k="wed"][aria-selected="true"]{ border-color:#2fbf9b; background:linear-gradient(180deg,rgba(47,191,155,.28),rgba(47,191,155,.08)); }
-  body[data-tab="wed"]{ background: radial-gradient(900px 420px at 50% -140px, rgba(47,191,155,.22), transparent 70%), var(--bg); }
-
-  </style>
+  /* ================= TUESDAY MEDAL CHALLENGE ================= */
+  :root{ --tabh:68px; }
+  .tabbar .inner{ grid-template-columns:repeat(3,1fr); gap:5px; padding:8px 8px; }
+  .tab{ font-size:11px; padding:0 4px; }
+  .tab small{ font-size:9px; letter-spacing:.14em; }
+  section{ scroll-margin-top:140px; }
+  .tab[data-k="md"][aria-selected="true"]{ border-color:#e0a82e; background:linear-gradient(180deg,rgba(224,168,46,.30),rgba(224,168,46,.10)); }
+  body[data-tab="md"]{ background: radial-gradient(900px 420px at 50% -140px, rgba(224,168,46,.26), transparent 70%), var(--bg); }
+  #tab-md{ --blue:#e0a82e; --blue-bright:#ffd36b; --blue-dark:#5a4210; --silver:#f6efdc; }
+  #tab-md nav.top a.go{ color:#1a1204; }
+  #tab-md .rule-line{ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 7h28' stroke='%23e0a82e' stroke-width='1.2'/%3E%3Ccircle cx='14' cy='7' r='4' fill='none' stroke='%23e0a82e' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x center; }
+  #tab-md .tile.big{ background:linear-gradient(135deg,rgba(224,168,46,.24),var(--panel) 62%); border-color:rgba(224,168,46,.45); }
+  #tab-md .summary{ border-color:rgba(224,168,46,.55); }
+  #tab-md .submit{ color:#1a1204; background:linear-gradient(180deg,#ffd36b,#e0a82e); box-shadow:0 12px 28px -14px rgba(224,168,46,.9); }
+  #tab-md .submit:disabled{ background:var(--panel-2); color:var(--faint); box-shadow:none; }
+  #tab-md .mini.save{ color:#1a1204; border-color:#ffd36b; }
+  #tab-md .lb-row.first{ border-color:rgba(246,239,220,.75); background:linear-gradient(135deg,rgba(224,168,46,.26),var(--panel) 70%); box-shadow:0 10px 30px -16px rgba(224,168,46,.85); }
+  #tab-md .lb-row.first .lb-name::before{ content:'★ '; color:var(--blue-bright); }
+  #tab-md input[type=number]{ -moz-appearance:textfield; appearance:textfield; }
+  #tab-md input[type=number]::-webkit-outer-spin-button, #tab-md input[type=number]::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+  .dot{ width:22px; height:22px; border-radius:50%; flex:none; display:inline-block; }
+  .dot.g{ background:radial-gradient(circle at 30% 30%,#ffeaa6,#d4a017); }
+  .dot.s{ background:radial-gradient(circle at 30% 30%,#ffffff,#a9b3c2); }
+  .dot.b{ background:radial-gradient(circle at 30% 30%,#f2b684,#9c5d2a); }
+  .dot.o{ background:radial-gradient(circle at 30% 30%,#f2b684,#9c5d2a); box-shadow:0 0 0 2px var(--panel-2),0 0 0 4px #ff6a73; }
+  .medal-row{ display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; background:var(--panel-2); border:1px solid var(--line); border-radius:14px; padding:10px 12px; margin-top:10px; }
+  .medal-name{ display:flex; align-items:center; gap:12px; font-weight:700; font-size:15px; line-height:1.2; min-width:0; }
+  .medal-name small{ display:block; font-size:12px; color:var(--dim); font-weight:600; margin-top:2px; }
+  .stepper{ display:flex; align-items:center; gap:6px; }
+  .stepper button{ width:44px; height:44px; border-radius:12px; border:1.5px solid var(--line); background:var(--panel); color:var(--text); font:800 22px 'Inter',sans-serif; cursor:pointer; }
+  .stepper button:active{ transform:scale(.94); }
+  .stepper button:focus-visible{ outline:2px solid var(--silver); outline-offset:2px; }
+  .stepper input{ width:60px; height:44px; text-align:center; border-radius:12px; border:1.5px solid var(--line); background:var(--bg); color:var(--text); font:800 20px 'Inter',sans-serif; padding:0; }
+  .pts-grid{ display:grid; gap:10px; grid-template-columns:repeat(2,1fr); margin:4px 0 6px; }
+  .pts-grid div{ display:flex; align-items:center; gap:10px; background:var(--panel-2); border:1px solid var(--line); border-radius:14px; padding:12px 14px; font-size:14px; font-weight:600; }
+  .pts-grid b{ margin-left:auto; font-size:20px; color:var(--blue-bright); }
+  .mchips{ display:flex; gap:6px; flex-wrap:wrap; margin-top:2px; }
+  .mchip{ display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; padding:3px 9px; border-radius:99px; background:var(--panel-2); border:1px solid var(--line); color:var(--text); }
+  .mchip .dot{ width:10px; height:10px; box-shadow:none; }
+  .mchip .dot.o{ box-shadow:0 0 0 1.5px var(--panel-2),0 0 0 2.5px #ff6a73; }
+  .lb-edit .grid4{ grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .lb-edit .grid4 label{ display:flex; flex-direction:column; gap:4px; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); }
+  .entries{ margin-top:10px; border-top:1px solid var(--line); }
+  .entry{ padding:10px 0; border-bottom:1px solid var(--line); }
+  .entry:last-child{ border-bottom:none; padding-bottom:0; }
+  .entry-row{ display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .entry-text{ font-size:12px; color:var(--dim); }
+  .entry-text b{ color:var(--text); font-weight:700; }
+  @media(max-width:420px){ .pts-grid{ grid-template-columns:1fr; } }
+</style>
 </head>
-<body data-tab="c5">
+<body data-tab="md">
 
 <div class="tabbar" role="tablist" aria-label="Challenges">
   <div class="inner">
-    <button class="tab" id="tabBtnC5" data-k="c5" role="tab" aria-selected="true" aria-controls="tab-c5"><small>Challenge Five</small>Queen’s Assassins</button>
-    <button class="tab" id="tabBtnWed" data-k="wed" role="tab" aria-selected="false" aria-controls="tab-wed" aria-label="Wednesday step challenge" tabindex="-1"><small>Wednesday</small>Step challenge</button>
-    <button class="tab" id="tabBtnWk" data-k="wk" role="tab" aria-selected="false" aria-controls="tab-wk" tabindex="-1"><small>Challenge Four</small>White Knights</button>
+    <button class="tab" id="tabBtnMd" data-k="md" role="tab" aria-selected="true" aria-controls="tab-md"><small>Tuesday</small>Medal Challenge</button>
+    <button class="tab" id="tabBtnC5" data-k="c5" role="tab" aria-selected="false" aria-controls="tab-c5" tabindex="-1"><small>Challenge Five</small>The Queen’s Assassins</button>
+    <button class="tab" id="tabBtnWk" data-k="wk" role="tab" aria-selected="false" aria-controls="tab-wk" tabindex="-1"><small>Challenge Four</small>The White Knights</button>
   </div>
 </div>
 
-<div id="tab-c5" class="pane" role="tabpanel" aria-labelledby="tabBtnC5">
+<div id="tab-md" class="pane" role="tabpanel" aria-labelledby="tabBtnMd">
+
+<nav class="top" aria-label="Tuesday Medal Challenge sections">
+  <div class="wrap">
+    <a href="#md-board">Leaderboard</a>
+    <a href="#md-points">Points</a>
+    <a class="go" href="#md-submit">Submit my medals</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="watermark glyph" aria-hidden="true" style="font-size:200px">★&#xFE0E;</div>
+    <div class="kicker"><span class="glyph" aria-hidden="true">★&#xFE0E;</span> Tuesday</div>
+    <h1>Medal <em>Challenge</em></h1>
+    <div class="chips">
+      <span class="chip-info">Team Cheshire Cats</span>
+      <span class="chip-info">Tuesday</span>
+    </div>
+    <p class="lede">Tally up the medals you earned and add them to the team. Every medal scores points, and the leaderboard ranks everyone by their total.</p>
+  </header>
+
+  <div class="setup-error" id="mdSetupError" hidden>
+    <b>Setup not finished.</b> The Tuesday Medal table was not found. In Supabase, open SQL Editor and run the Tuesday Medal Challenge SQL, then refresh this page.
+  </div>
+
+  <div class="rule-line" aria-hidden="true"></div>
+
+  <div class="ov" aria-label="Cheshire Cats scoreboard">
+    <div class="tile big">
+      <div class="tile-label">Cheshire Cats · total points</div>
+      <div class="tile-val num" id="mdTotal">0<small>points</small></div>
+    </div>
+    <div class="tile"><div class="tile-label">Entries in</div><div class="tile-val num" id="mdCount">0</div></div>
+    <div class="tile"><div class="tile-label">Top score</div><div class="tile-val num" id="mdTop">0</div></div>
+    <div class="tile"><div class="tile-label">Avg per person</div><div class="tile-val num" id="mdAvg">0</div></div>
+  </div>
+
+  <section id="md-submit">
+    <div class="sec-head"><h2>Submit your medals</h2><span class="sec-note">Add as many entries as you like</span></div>
+    <div class="card">
+      <label class="fl" for="mdName">Your name</label>
+      <input class="txt" type="text" id="mdName" maxlength="30" placeholder="First name and last initial" autocomplete="given-name">
+      <div class="help">Use the same name every time. Two people with the same first name? Add a last initial.</div>
+
+      <label class="fl">Your medals</label>
+      <div class="medal-row">
+        <div class="medal-name"><span class="dot g"></span><span>Gold<small>2 points each</small></span></div>
+        <div class="stepper"><button type="button" data-step="gold" data-d="-1" aria-label="Fewer gold">−</button><input class="num" type="number" id="mdGold" inputmode="numeric" min="0" max="100" step="1" placeholder="0" aria-label="Gold medals"><button type="button" data-step="gold" data-d="1" aria-label="More gold">+</button></div>
+      </div>
+      <div class="medal-row">
+        <div class="medal-name"><span class="dot s"></span><span>Silver<small>4 points each</small></span></div>
+        <div class="stepper"><button type="button" data-step="silver" data-d="-1" aria-label="Fewer silver">−</button><input class="num" type="number" id="mdSilver" inputmode="numeric" min="0" max="100" step="1" placeholder="0" aria-label="Silver medals"><button type="button" data-step="silver" data-d="1" aria-label="More silver">+</button></div>
+      </div>
+      <div class="medal-row">
+        <div class="medal-name"><span class="dot b"></span><span>Bronze<small>1 point each</small></span></div>
+        <div class="stepper"><button type="button" data-step="bronze" data-d="-1" aria-label="Fewer bronze">−</button><input class="num" type="number" id="mdBronze" inputmode="numeric" min="0" max="100" step="1" placeholder="0" aria-label="Bronze medals"><button type="button" data-step="bronze" data-d="1" aria-label="More bronze">+</button></div>
+      </div>
+      <div class="medal-row">
+        <div class="medal-name"><span class="dot o"></span><span>Bronze overshot<small>6 points each</small></span></div>
+        <div class="stepper"><button type="button" data-step="overshot" data-d="-1" aria-label="Fewer bronze overshot">−</button><input class="num" type="number" id="mdOver" inputmode="numeric" min="0" max="100" step="1" placeholder="0" aria-label="Bronze overshot medals"><button type="button" data-step="overshot" data-d="1" aria-label="More bronze overshot">+</button></div>
+      </div>
+      <div class="help">Enter how many of each medal you earned (0 to 100). You need at least one medal to submit.</div>
+
+      <div class="summary">
+        <div class="eq num" id="mdEq">Enter your name and your medals</div>
+        <div class="add num" id="mdAdd">+0<span> points</span></div>
+      </div>
+      <button class="submit" id="mdSubmit" type="button" disabled>Submit my medals</button>
+      <div class="lock-note" id="mdLock"></div>
+      <div class="ok" id="mdOk" hidden></div>
+    </div>
+  </section>
+
+  <section id="md-board">
+    <div class="sec-head"><h2>The Leaderboard</h2><span class="sec-note">Ranked by points · updates live</span></div>
+    <ol class="lb" id="mdLb"><li class="empty">Loading the medal table…</li></ol>
+  </section>
+
+  <section id="md-points">
+    <div class="sec-head"><h2>How points work</h2></div>
+    <div class="card decree">
+      <div class="pts-grid">
+        <div><span class="dot g"></span>Gold<b>2</b></div>
+        <div><span class="dot s"></span>Silver<b>4</b></div>
+        <div><span class="dot b"></span>Bronze<b>1</b></div>
+        <div><span class="dot o"></span>Bronze overshot<b>6</b></div>
+      </div>
+      <p>Your points are your medal counts multiplied by the values above, added together. The team total is everyone’s points combined.</p>
+    </div>
+  </section>
+
+  <footer>All times New Zealand. Entries are saved to the shared database and update live for everyone. <span class="glyph">★&#xFE0E;</span></footer>
+</div>
+
+<div class="sheet" id="mdSheet" role="dialog" aria-modal="true" aria-labelledby="mdSheetTitle" hidden>
+  <div class="sheet-card">
+    <h3 id="mdSheetTitle">Submit these medals?</h3>
+    <div class="sheet-big num" id="mdSheetBig">0 points</div>
+    <div class="sheet-sub" id="mdSheetSub"></div>
+    <div class="sheet-warn">Made a mistake? You can fix it afterwards with ✎ Correct on your row.</div>
+    <div class="sheet-actions">
+      <button class="submit" id="mdConfirm" type="button">Yes, submit it</button>
+      <button class="btn-ghost" id="mdCancel" type="button">Go back</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="mdToast" role="status" aria-live="polite"></div>
+
+</div>
+
+<div id="tab-c5" class="pane" role="tabpanel" aria-labelledby="tabBtnC5" hidden>
 
 <nav class="top" aria-label="Challenge Five sections">
   <div class="wrap">
@@ -506,133 +632,6 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-
-</div>
-
-<div id="tab-wed" class="pane" role="tabpanel" aria-labelledby="tabBtnWed" hidden>
-
-<nav class="top" aria-label="Wednesday step challenge sections">
-  <div class="wrap">
-    <a href="#wed-board">Leaderboard</a>
-    <a href="#wed-rules">The Rules</a>
-    <a class="go" href="#wed-submit">Submit my steps</a>
-  </div>
-</nav>
-
-<div class="wrap">
-  <header class="hero">
-    <div class="watermark glyph" aria-hidden="true">👣</div>
-    <div class="kicker">Wednesday step challenge</div>
-    <h1>Wednesday <em>Step Challenge</em></h1>
-    <div class="chips">
-      <span class="chip-info">Team Cheshire Cats</span>
-      <span class="chip-info" id="wdDateChip">Wednesday</span>
-      <span class="chip-info" id="wdHoursChip">All day Wednesday · NZ time</span>
-      <span class="pill" id="wdPill" data-phase="before">LOADING</span>
-    </div>
-    <p class="lede">Rack up as many steps as you can across the whole of Wednesday. Every step counts towards your team’s total.</p>
-    <div class="banner">MOVE ALL DAY.</div><br>
-    <div class="cd">
-      <span class="cd-label" id="wdCdLabel">Time left on Wednesday</span>
-      <span class="cd-time num" id="wdCdTime">--:--:--</span>
-    </div>
-  </header>
-
-  <div class="setup-error" id="wdSetupError" hidden>
-    <b>Setup not finished.</b> The Wednesday step challenge table was not found. In Supabase, open SQL Editor and run <code>cheshire-wednesday-setup.sql</code>, then refresh this page.
-  </div>
-
-  <div class="rule-line" aria-hidden="true"></div>
-
-  <div class="ov" aria-label="Cheshire Cats scoreboard">
-    <div class="tile big">
-      <div class="tile-label">Cheshire Cats · total steps</div>
-      <div class="tile-val num" id="wdTotal">0<small>steps</small></div>
-    </div>
-    <div class="tile"><div class="tile-label">Steppers in</div><div class="tile-val num" id="wdCount">0</div></div>
-    <div class="tile"><div class="tile-label">Top total</div><div class="tile-val num" id="wdTop">0</div></div>
-    <div class="tile"><div class="tile-label">Average</div><div class="tile-val num" id="wdAvg">0</div></div>
-  </div>
-
-  <section id="wed-submit">
-    <div class="sec-head"><h2>Submit your steps</h2><span class="sec-note">Add or update any time</span></div>
-    <div class="card">
-      <label class="fl" for="wdName">Your name</label>
-      <input class="txt" type="text" id="wdName" maxlength="30" placeholder="First name and last initial" autocomplete="given-name">
-      <div class="help">Use the same name every time. Two people with the same first name? Add a last initial.</div>
-
-      <label class="fl" for="wdSteps">Your total steps so far</label>
-      <input class="big num" type="number" id="wdSteps" inputmode="numeric" min="0" max="300000" step="1" placeholder="0">
-      <div class="help">Enter your running total, not just new steps. Come back later in the day and submit again to update it.</div>
-
-      <label class="fl" id="wdDevLbl">Which device tracked your steps?</label>
-      <div class="opts" id="wdDevOpts" role="group" aria-labelledby="wdDevLbl">
-        <button type="button" class="opt" data-dev="Smart watch" aria-pressed="false">Smart watch</button>
-        <button type="button" class="opt" data-dev="Fitness tracker" aria-pressed="false">Fitness tracker</button>
-        <button type="button" class="opt" data-dev="Phone step counter" aria-pressed="false">Phone step counter</button>
-        <button type="button" class="opt" data-dev="Other reliable device" aria-pressed="false">Other reliable device</button>
-      </div>
-
-      <label class="check" for="wdChk"><input type="checkbox" id="wdChk"><span>These steps were <b>recorded on a device</b>, and I can <b>show the evidence</b> if asked.</span></label>
-
-      <div class="summary">
-        <div class="eq num" id="wdEq">Enter your name and your steps</div>
-        <div class="add num" id="wdAdd">+0<span> steps</span></div>
-      </div>
-      <button class="submit" id="wdSubmit" type="button" disabled>Submit my total</button>
-      <div class="lock-note" id="wdLock"></div>
-      <div class="ok" id="wdOk" hidden></div>
-      <div class="help" style="text-align:center">If it isn’t recorded on a device, it doesn’t count.</div>
-    </div>
-  </section>
-
-  <section id="wed-board">
-    <div class="sec-head"><h2>The Leaderboard</h2><span class="sec-note">Ranked by steps · updates live</span></div>
-    <ol class="lb" id="wdLb"><li class="empty">Loading the field…</li></ol>
-  </section>
-
-  <section id="wed-rules">
-    <div class="sec-head"><h2>How it works</h2></div>
-    <div class="card decree">
-      <h3>The challenge</h3>
-      <p>Accumulate as many steps as you can across <b>the whole of Wednesday</b>. Every person’s total is added together for the team score. The team with the highest combined steps wins.</p>
-
-      <h3>What you submit</h3>
-      <ul>
-        <li>Your name</li>
-        <li>Your total steps</li>
-        <li>The device that tracked them</li>
-      </ul>
-      <p>You can submit at <b>any time</b>. Come back later in the day and submit again to update your total.</p>
-
-      <h3>The evidence</h3>
-      <p>Your steps must be recorded on a device. This can include a:</p>
-      <ul>
-        <li>Smart watch</li>
-        <li>Fitness tracker</li>
-        <li>Phone step counter</li>
-        <li>Other reliable tracking device</li>
-      </ul>
-      <p>If it isn’t recorded, it doesn’t count.</p>
-    </div>
-  </section>
-
-  <footer>All times New Zealand. Totals are saved to the shared database and update live for everyone.</footer>
-</div>
-
-<div class="sheet" id="wdSheet" role="dialog" aria-modal="true" aria-labelledby="wdSheetTitle" hidden>
-  <div class="sheet-card">
-    <h3 id="wdSheetTitle">Submit this total?</h3>
-    <div class="sheet-big num" id="wdSheetBig">0 steps</div>
-    <div class="sheet-sub" id="wdSheetSub"></div>
-    <div class="sheet-warn">Made a mistake? You can fix it afterwards with ✎ Correct on your row.</div>
-    <div class="sheet-actions">
-      <button class="submit" id="wdConfirm" type="button">Yes, save it</button>
-      <button class="btn-ghost" id="wdCancel" type="button">Go back</button>
-    </div>
-  </div>
-</div>
-<div class="toast" id="wdToast" role="status" aria-live="polite"></div>
 
 </div>
 
@@ -1098,32 +1097,42 @@
   const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   const TZ = 'Pacific/Auckland';
-  const WED_DATE = '2026-11-25';          // the Wednesday (change this if the date moves)
   const TEAM = 'Cheshire Cats';
   const $ = id => document.getElementById(id);
 
-  /*WED-PURE-START*/
-  const DEVICES = ['Smart watch', 'Fitness tracker', 'Phone step counter', 'Other reliable device'];
-  const pad = n => String(n).padStart(2, '0');
-  function validSteps(n){ return Number.isInteger(n) && n >= 0 && n <= 300000; }
-  function totalSteps(rows){ return rows.reduce((s, r) => s + r.steps, 0); }
-  function averageSteps(rows){ return rows.length ? Math.round(totalSteps(rows) / rows.length) : 0; }
-  function rankAssassins(rows){
-    const sorted = rows.slice().sort((a, b) => b.steps - a.steps || a.name.localeCompare(b.name));
+  /*MD-PURE-START*/
+  // Points are calculated here (not saved), so they can change later without touching stored data.
+  const PTS = { gold: 2, silver: 4, bronze: 1, overshot: 6 };
+  const KEYS = ['gold', 'silver', 'bronze', 'overshot'];
+  function validCount(n){ return Number.isInteger(n) && n >= 0 && n <= 100; }
+  function pointsOf(r){ return r.gold * PTS.gold + r.silver * PTS.silver + r.bronze * PTS.bronze + r.overshot * PTS.overshot; }
+  function medalsOf(r){ return r.gold + r.silver + r.bronze + r.overshot; }
+  function totalPoints(rows){ return rows.reduce((s, r) => s + pointsOf(r), 0); }
+  function averagePoints(rows){ return rows.length ? Math.round(totalPoints(rows) / rows.length * 10) / 10 : 0; }
+  function rankEntries(rows){
+    const sorted = rows.map(r => Object.assign({}, r, { pts: pointsOf(r) }))
+      .sort((a, b) => b.pts - a.pts || b.gold - a.gold || a.name.localeCompare(b.name));
     let pos = 0, prev = null;
-    return sorted.map((r, i) => { if(prev === null || r.steps !== prev){ pos = i + 1; prev = r.steps; } return Object.assign({}, r, { pos }); });
+    return sorted.map((r, i) => { if(prev === null || r.pts !== prev){ pos = i + 1; prev = r.pts; } return Object.assign({}, r, { pos }); });
   }
-  function phaseFor(now, start, end){ return now < start ? 'before' : (now >= end ? 'ended' : 'live'); }
-  function fmtDur(ms){ const t = Math.max(0, Math.floor(ms / 1000)); return pad(Math.floor(t / 3600)) + ':' + pad(Math.floor(t % 3600 / 60)) + ':' + pad(t % 60); }
-  function ordinal(n){ const v = n % 100; if(v >= 11 && v <= 13) return n + 'th'; return n + (['th','st','nd','rd'][n % 10] || 'th'); }
+  // One person can have many entries. Their leaderboard score is all their entries added together.
+  function groupPeople(rows){
+    const map = new Map();
+    rows.forEach(r => {
+      const key = r.name.toLowerCase();
+      let p = map.get(key);
+      if(!p){ p = { key, name: r.name, gold: 0, silver: 0, bronze: 0, overshot: 0, entries: [] }; map.set(key, p); }
+      KEYS.forEach(k => { p[k] += r[k]; });
+      p.entries.push(r);
+    });
+    map.forEach(p => p.entries.sort((a, b) => new Date(a.created_at) - new Date(b.created_at)));
+    return Array.from(map.values());
+  }
   function normName(s){ return (s || '').trim().replace(/\s+/g, ' '); }
-  /*WED-PURE-END*/
+  /*MD-PURE-END*/
 
-  const START_MS = Date.parse(WED_DATE + 'T00:00:00+13:00');
-  const END_MS = START_MS + 24 * 3600 * 1000;      // the whole of Wednesday
-
-  const state = { scores: [], ready: false, setupMissing: false };
-  let device = null, pendingId = null, sending = false, editingId = null, armedId = null, armedTimer = null;
+  const state = { rows: [], ready: false, setupMissing: false };
+  let pendingId = null, sending = false, editingId = null, armedId = null, armedTimer = null;
 
   const fmt = n => Number(n).toLocaleString('en-NZ');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1132,116 +1141,124 @@
     return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
   }
   const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k, v){ try{ localStorage.setItem(k, v); }catch(e){} } };
-  function toast(msg){ const t = $('wdToast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 3400); }
+  function toast(msg){ const t = $('mdToast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 3400); }
   const nzTime = ms => new Intl.DateTimeFormat('en-NZ', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms));
-  const existingFor = name => state.scores.find(s => s.name.toLowerCase() === name.toLowerCase());
-
-  // ---------- clock (information only, nothing is blocked) ----------
-  function renderClock(){
-    const now = Date.now(), ph = phaseFor(now, START_MS, END_MS), pill = $('wdPill');
-    pill.dataset.phase = ph;
-    pill.textContent = ph === 'live' ? 'LIVE' : ph === 'before' ? 'OPENS SOON' : 'WEDNESDAY OVER';
-    $('wdCdLabel').textContent = ph === 'before' ? 'Wednesday starts in' : ph === 'live' ? 'Time left on Wednesday' : 'Wednesday is over';
-    $('wdCdTime').textContent = ph === 'before' ? fmtDur(START_MS - now) : ph === 'live' ? fmtDur(END_MS - now) : '00:00:00';
-  }
+  const INPUT_ID = { gold: 'mdGold', silver: 'mdSilver', bronze: 'mdBronze', overshot: 'mdOver' };
+  const EDIT_ID = { gold: 'mdEditGold', silver: 'mdEditSilver', bronze: 'mdEditBronze', overshot: 'mdEditOver' };
+  const LABEL = { gold: 'Gold', silver: 'Silver', bronze: 'Bronze', overshot: 'Bronze overshot' };
+  const DOT = { gold: 'g', silver: 's', bronze: 'b', overshot: 'o' };
+  const parseCount = v => v === '' ? 0 : (/^\d+$/.test(String(v).trim()) ? parseInt(v, 10) : NaN);
 
   // ---------- rendering ----------
   function renderOverview(){
-    const rows = state.scores, best = rows.reduce((m, r) => Math.max(m, r.steps), 0);
-    $('wdTotal').innerHTML = fmt(totalSteps(rows)) + '<small>steps</small>';
-    $('wdCount').textContent = fmt(rows.length);
-    $('wdTop').textContent = fmt(best);
-    $('wdAvg').textContent = fmt(averageSteps(rows));
+    const rows = state.rows, people = groupPeople(rows), best = people.reduce((m, p) => Math.max(m, pointsOf(p)), 0);
+    $('mdTotal').innerHTML = fmt(totalPoints(rows)) + '<small>points</small>';
+    $('mdCount').textContent = fmt(rows.length);
+    $('mdTop').textContent = fmt(best);
+    $('mdAvg').textContent = fmt(people.length ? Math.round(totalPoints(rows) / people.length * 10) / 10 : 0);
+  }
+
+  function chips(r){
+    return '<div class="mchips">' + KEYS.filter(k => r[k] > 0).map(k =>
+      `<span class="mchip" title="${LABEL[k]}"><span class="dot ${DOT[k]}"></span>${r[k]} ${LABEL[k].toLowerCase()}</span>`).join('') + '</div>';
+  }
+
+  function entryHtml(e, n, total){
+    const editing = editingId === e.id, armed = armedId === e.id;
+    const acts = editing ? '' : `<span class="acts"><button class="mini" type="button" data-edit="${e.id}">✎ Correct</button><button class="mini${armed ? ' armed' : ''}" type="button" data-del="${e.id}">${armed ? 'Tap to delete' : '✕'}</button></span>`;
+    const form = editing ? `<div class="lb-edit">
+        <label class="wide">Name<input id="mdEditName" type="text" maxlength="30" value="${esc(e.name)}"></label>
+        <div class="grid4">
+          ${KEYS.map(k => `<label>${LABEL[k]}<input id="${EDIT_ID[k]}" class="num" type="number" inputmode="numeric" min="0" max="100" value="${e[k]}"></label>`).join('')}
+        </div>
+        <div class="edit-btns"><button class="mini save" type="button" data-save>Save correction</button><button class="mini" type="button" data-cancel>Cancel</button></div>
+      </div>` : '';
+    const desc = KEYS.filter(k => e[k] > 0).map(k => e[k] + ' ' + LABEL[k].toLowerCase()).join(', ');
+    return `<div class="entry">
+      <div class="entry-row">
+        <span class="entry-text num">${total > 1 ? 'Entry ' + n + ' · ' : ''}${nzTime(new Date(e.created_at).getTime())} · <b>${esc(desc)}</b> · ${fmt(pointsOf(e))} pts${e.corrected ? ' <span class="tag">· corrected</span>' : ''}</span>
+        ${acts}
+      </div>
+      ${form}
+    </div>`;
   }
 
   function renderBoard(){
-    const ranked = rankAssassins(state.scores), lb = $('wdLb');
-    if(!ranked.length){ lb.innerHTML = '<li class="empty">No totals yet. Keep moving.</li>'; return; }
-    const top = ranked[0].steps;
+    const ranked = rankEntries(groupPeople(state.rows)), lb = $('mdLb');
+    if(!ranked.length){ lb.innerHTML = '<li class="empty">No medals yet. Be the first on the board.</li>'; return; }
+    const top = ranked[0].pts;
     lb.innerHTML = ranked.map(r => {
-      const editing = editingId === r.id, armed = armedId === r.id;
-      const acts = editing ? '' : `<span class="acts"><button class="mini" type="button" data-edit="${r.id}">✎ Correct</button><button class="mini${armed ? ' armed' : ''}" type="button" data-del="${r.id}">${armed ? 'Tap to delete' : '✕'}</button></span>`;
-      const form = editing ? `<div class="lb-edit">
-          <label class="wide">Name<input id="wdEditName" type="text" maxlength="30" value="${esc(r.name)}"></label>
-          <label>Total steps<input id="wdEditSteps" class="num" type="number" inputmode="numeric" min="0" max="300000" value="${r.steps}"></label>
-          <label>Device<select id="wdEditDev">${DEVICES.map(d => `<option${d === r.device ? ' selected' : ''}>${esc(d)}</option>`).join('')}</select></label>
-          <div class="edit-btns"><button class="mini save" type="button" data-save>Save correction</button><button class="mini" type="button" data-cancel>Cancel</button></div>
-        </div>` : '';
+      const n = r.entries.length;
       return `<li class="lb-row${r.pos === 1 && top > 0 ? ' first' : ''}">
         <div class="pos num">${r.pos}</div>
         <div>
-          <div class="lb-top"><span class="lb-name">${esc(r.name)}</span><span class="lb-reps num">${fmt(r.steps)}<small>steps</small></span></div>
-          <div class="bar"><i style="width:${top > 0 ? Math.max(2, Math.round(r.steps / top * 100)) : 0}%"></i></div>
-          <div class="lb-sub"><span class="dev">${esc(r.device)} · updated ${nzTime(new Date(r.updated_at).getTime())}${r.corrected ? ' <span class="tag">· corrected</span>' : ''}</span>${acts}</div>
-          ${form}
+          <div class="lb-top"><span class="lb-name">${esc(r.name)}</span><span class="lb-reps num">${fmt(r.pts)}<small>pts</small></span></div>
+          <div class="bar"><i style="width:${top > 0 ? Math.max(2, Math.round(r.pts / top * 100)) : 0}%"></i></div>
+          ${chips(r)}
+          <div class="entries">${r.entries.map((e, i) => entryHtml(e, i + 1, n)).join('')}</div>
         </div></li>`;
     }).join('');
   }
 
   function formState(){
-    const name = normName($('wdName').value), steps = $('wdSteps').value === '' ? NaN : parseInt($('wdSteps').value, 10), ex = name.length >= 2 ? existingFor(name) : null;
-    return { name, steps, ex, ok: name.length >= 2 && validSteps(steps) && !!device && $('wdChk').checked && !sending && state.ready };
+    const name = normName($('mdName').value);
+    const c = {}; KEYS.forEach(k => { c[k] = parseCount($('' + INPUT_ID[k]).value); });
+    const countsOk = KEYS.every(k => validCount(c[k]));
+    const any = countsOk && KEYS.some(k => c[k] > 0);
+    const pts = countsOk ? pointsOf(c) : 0;
+    return { name, c, countsOk, any, pts, ok: name.length >= 2 && any && !sending && state.ready };
   }
   function renderForm(){
-    document.querySelectorAll('[data-dev]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dev === device)));
     const f = formState();
-    $('wdEq').textContent = f.name.length >= 2 && validSteps(f.steps) ? `${f.name} · ${TEAM}${device ? ' · ' + device : ''}` : 'Enter your name and your steps';
-    $('wdAdd').innerHTML = '+' + fmt(validSteps(f.steps) ? f.steps : 0) + '<span> steps</span>';
-    $('wdSubmit').disabled = !f.ok;
-    $('wdSubmit').textContent = f.ex ? 'Update my total' : 'Submit my total';
-    $('wdLock').textContent = f.name.length < 2 ? 'Type your name first. Totals can only be added against a name.'
-      : !validSteps(f.steps) ? 'Enter your total steps (0 to 300,000).'
-      : !device ? 'Pick the device that recorded your steps.'
-      : !$('wdChk').checked ? 'Tick the box to confirm your steps are recorded on a device.'
-      : f.ex ? `${f.ex.name} already has ${fmt(f.ex.steps)} steps on the board. Submitting replaces it with this new total.` : '';
+    $('mdEq').textContent = f.name.length >= 2 && f.any ? `${f.name} · ${TEAM}` : 'Enter your name and your medals';
+    $('mdAdd').innerHTML = '+' + fmt(f.pts) + '<span> points</span>';
+    $('mdSubmit').disabled = !f.ok;
+    $('mdLock').textContent = f.name.length < 2 ? 'Type your name first. Medals can only be added against a name.'
+      : !f.countsOk ? 'Each medal count must be a whole number from 0 to 100.'
+      : !f.any ? 'Enter at least one medal.' : '';
   }
   function renderAll(){ renderOverview(); if(editingId === null) renderBoard(); renderForm(); }
 
   // ---------- data ----------
   async function refresh(){
     try{
-      const { data, error } = await sb.from('cc_wed_steps').select('id,name,steps,device,corrected,created_at,updated_at').order('steps', { ascending: false }).limit(1000);
+      const { data, error } = await sb.from('cc_medal_entries').select('id,name,gold,silver,bronze,bronze_overshot,corrected,created_at').order('created_at', { ascending: false }).limit(1000);
       if(error) throw error;
-      state.scores = (data || []).map(r => ({ id: r.id, name: r.name, steps: Number(r.steps) || 0, device: r.device, corrected: !!r.corrected, created_at: r.created_at, updated_at: r.updated_at || r.created_at }));
+      state.rows = (data || []).map(r => ({ id: r.id, name: r.name, gold: Number(r.gold) || 0, silver: Number(r.silver) || 0, bronze: Number(r.bronze) || 0, overshot: Number(r.bronze_overshot) || 0, corrected: !!r.corrected, created_at: r.created_at }));
       state.ready = true; state.setupMissing = false;
     }catch(e){
       console.error(e);
-      if(state.ready) toast('Connection hiccup. Showing the last known totals.'); else state.setupMissing = true;
+      if(state.ready) toast('Connection hiccup. Showing the last known medals.'); else state.setupMissing = true;
     }
-    $('wdSetupError').hidden = !state.setupMissing;
+    $('mdSetupError').hidden = !state.setupMissing;
     renderAll();
   }
 
-  // ---------- submitting a total ----------
+  // ---------- submitting ----------
   function openSheet(){
     const f = formState(); if(!f.ok){ renderForm(); return; }
     pendingId = uuid();
-    $('wdSheetTitle').textContent = f.ex ? 'Update your total?' : 'Submit this total?';
-    $('wdSheetBig').textContent = fmt(f.steps) + ' steps';
-    $('wdSheetSub').textContent = f.ex ? `${f.name} · ${fmt(f.ex.steps)} → ${fmt(f.steps)} steps · ${device}` : `${f.name} · ${device}`;
-    $('wdSheet').hidden = false; $('wdConfirm').disabled = false; $('wdConfirm').focus();
+    $('mdSheetBig').textContent = fmt(f.pts) + ' points';
+    $('mdSheetSub').textContent = f.name + ' · ' + KEYS.filter(k => f.c[k] > 0).map(k => f.c[k] + ' ' + LABEL[k].toLowerCase()).join(', ');
+    $('mdSheet').hidden = false; $('mdConfirm').disabled = false; $('mdConfirm').focus();
   }
-  const closeSheet = () => { $('wdSheet').hidden = true; };
+  const closeSheet = () => { $('mdSheet').hidden = true; };
 
-  async function confirmSteps(){
+  async function confirmEntry(){
     if(sending || !pendingId) return;
     const f = formState();
-    if(!(f.name.length >= 2 && validSteps(f.steps) && device)){ closeSheet(); toast('Check your name, steps and device.'); return; }
-    sending = true; $('wdConfirm').disabled = true; $('wdSubmit').disabled = true;
-    store.set('wed_name', f.name);
+    if(!(f.name.length >= 2 && f.any)){ closeSheet(); toast('Check your name and medals.'); return; }
+    sending = true; $('mdConfirm').disabled = true; $('mdSubmit').disabled = true;
+    store.set('md_name', f.name);
     try{
-      const wasUpdate = !!f.ex; let error;
-      if(wasUpdate){ ({ error } = await sb.from('cc_wed_steps').update({ steps: f.steps, device, updated_at: new Date().toISOString() }).eq('id', f.ex.id)); }
-      else { ({ error } = await sb.from('cc_wed_steps').insert({ id: pendingId, name: f.name, steps: f.steps, device })); }
-      if(error && error.code === '23505' && !/pkey/.test(error.message || '')){ closeSheet(); toast(f.name + ' already has a total. Tap submit again to update it.'); }
-      else if(error && error.code !== '23505'){ throw error; }
-      else {
-        closeSheet(); pendingId = null;
-        $('wdOk').textContent = `✔ ${wasUpdate ? 'Updated' : 'Submitted'}: ${fmt(f.steps)} steps for ${f.name} at ${nzTime(Date.now())}`; $('wdOk').hidden = false;
-        toast(`${fmt(f.steps)} steps added to ${TEAM}`);
-        $('wdSteps').value = ''; $('wdChk').checked = false;
-      }
-    }catch(e){ console.error(e); toast('Could not save that total. Check your signal and try again.'); }
+      const { error } = await sb.from('cc_medal_entries').insert({ id: pendingId, name: f.name, gold: f.c.gold, silver: f.c.silver, bronze: f.c.bronze, bronze_overshot: f.c.overshot });
+      if(error && error.code === '23505' && /pkey/.test(error.message || '')){ /* retry of the same submission: already saved */ }
+      else if(error) throw error;
+      closeSheet(); pendingId = null;
+      $('mdOk').textContent = `✔ Submitted: ${fmt(f.pts)} points for ${f.name} at ${nzTime(Date.now())}`; $('mdOk').hidden = false;
+      toast(`${fmt(f.pts)} points added to ${TEAM}`);
+      KEYS.forEach(k => { $(INPUT_ID[k]).value = ''; });
+    }catch(e){ console.error(e); toast('Could not save those medals. Check your signal and try again.'); }
     await refresh();
     setTimeout(() => { sending = false; renderForm(); }, 1200);
   }
@@ -1249,104 +1266,96 @@
   // ---------- corrections ----------
   function arm(id){ armedId = id; clearTimeout(armedTimer); armedTimer = setTimeout(() => { armedId = null; if(editingId === null) renderBoard(); }, 4000); if(editingId === null) renderBoard(); }
   async function saveFix(id){
-    const cur = state.scores.find(x => x.id === id);
+    const cur = state.rows.find(x => x.id === id);
     if(!cur){ editingId = null; renderBoard(); return; }
-    const name = normName($('wdEditName').value), steps = parseInt($('wdEditSteps').value, 10), dev = $('wdEditDev').value;
+    const name = normName($('mdEditName').value);
+    const c = {}; KEYS.forEach(k => { c[k] = parseCount($(EDIT_ID[k]).value); });
     if(name.length < 2){ toast('Name needs at least 2 letters.'); return; }
-    if(!validSteps(steps)){ toast('Enter a whole number of steps from 0 to 300,000.'); return; }
-    const dup = existingFor(name);
-    if(dup && dup.id !== id){ toast(dup.name + ' already has a total. Names must be different.'); return; }
-    if(name === cur.name && steps === cur.steps && dev === cur.device){ editingId = null; renderBoard(); return; }
-    const payload = { name, steps, device: dev, updated_at: new Date().toISOString() };
-    if(steps !== cur.steps) payload.corrected = true;      // flag changes to the step total itself
-    const { error } = await sb.from('cc_wed_steps').update(payload).eq('id', id);
-    if(error){ console.error(error); toast(error.code === '23505' ? 'That name already has a total.' : 'Could not save that correction.'); return; }
-    editingId = null; toast('Total corrected'); await refresh(); renderBoard();
+    if(!KEYS.every(k => validCount(c[k]))){ toast('Each medal count must be a whole number from 0 to 100.'); return; }
+    if(!KEYS.some(k => c[k] > 0)){ toast('An entry needs at least one medal. Use ✕ to delete it instead.'); return; }
+    const countsChanged = KEYS.some(k => c[k] !== cur[k]);
+    if(name === cur.name && !countsChanged){ editingId = null; renderBoard(); return; }
+    const payload = { name, gold: c.gold, silver: c.silver, bronze: c.bronze, bronze_overshot: c.overshot, updated_at: new Date().toISOString() };
+    if(countsChanged) payload.corrected = true;      // flag changes to the medal counts themselves
+    const { error } = await sb.from('cc_medal_entries').update(payload).eq('id', id);
+    if(error){ console.error(error); toast('Could not save that correction.'); return; }
+    editingId = null; toast('Entry corrected'); await refresh(); renderBoard();
   }
-  async function removeScore(id){
+  async function removeEntry(id){
     if(armedId !== id){ arm(id); return; }
     armedId = null;
-    const { error } = await sb.from('cc_wed_steps').delete().eq('id', id);
-    if(error){ console.error(error); toast('Could not delete that total.'); return; }
-    toast('Total deleted'); await refresh();
+    const { error } = await sb.from('cc_medal_entries').delete().eq('id', id);
+    if(error){ console.error(error); toast('Could not delete that entry.'); return; }
+    toast('Entry deleted'); await refresh();
   }
 
   // ---------- wiring ----------
-  $('wdDevOpts').addEventListener('click', e => { const b = e.target.closest('[data-dev]'); if(!b) return; device = b.dataset.dev; $('wdOk').hidden = true; renderForm(); });
-  ['wdName','wdSteps'].forEach(id => $(id).addEventListener('input', () => { $('wdOk').hidden = true; renderForm(); }));
-  $('wdChk').addEventListener('change', renderForm);
-  $('wdSubmit').addEventListener('click', openSheet);
-  $('wdConfirm').addEventListener('click', confirmSteps);
-  $('wdCancel').addEventListener('click', closeSheet);
-  $('wdSheet').addEventListener('click', e => { if(e.target === $('wdSheet')) closeSheet(); });
+  document.querySelectorAll('#tab-md [data-step]').forEach(b => b.addEventListener('click', () => {
+    const inp = $(INPUT_ID[b.dataset.step]), cur = parseCount(inp.value);
+    const base = Number.isInteger(cur) ? cur : 0;
+    inp.value = String(Math.min(100, Math.max(0, base + parseInt(b.dataset.d, 10))));
+    $('mdOk').hidden = true; renderForm();
+  }));
+  ['mdName','mdGold','mdSilver','mdBronze','mdOver'].forEach(id => $(id).addEventListener('input', () => { $('mdOk').hidden = true; renderForm(); }));
+  $('mdSubmit').addEventListener('click', openSheet);
+  $('mdConfirm').addEventListener('click', confirmEntry);
+  $('mdCancel').addEventListener('click', closeSheet);
+  $('mdSheet').addEventListener('click', e => { if(e.target === $('mdSheet')) closeSheet(); });
   document.addEventListener('keydown', e => { if(e.key === 'Escape') closeSheet(); });
-  $('wdLb').addEventListener('click', e => {
+  $('mdLb').addEventListener('click', e => {
     const ed = e.target.closest('[data-edit]'), sv = e.target.closest('[data-save]'), dl = e.target.closest('[data-del]');
-    if(ed){ editingId = ed.dataset.edit; armedId = null; renderBoard(); const i = $('wdEditSteps'); if(i){ i.focus(); i.select(); } return; }
+    if(ed){ editingId = ed.dataset.edit; armedId = null; renderBoard(); const i = $('mdEditGold'); if(i){ i.focus(); i.select(); } return; }
     if(e.target.closest('[data-cancel]')){ editingId = null; renderBoard(); return; }
     if(sv){ saveFix(editingId); return; }
-    if(dl) removeScore(dl.dataset.del);
+    if(dl) removeEntry(dl.dataset.del);
   });
-  $('wdLb').addEventListener('keydown', e => {
-    if(!['wdEditName','wdEditSteps','wdEditDev'].includes(e.target.id)) return;
+  $('mdLb').addEventListener('keydown', e => {
+    if(!['mdEditName','mdEditGold','mdEditSilver','mdEditBronze','mdEditOver'].includes(e.target.id)) return;
     if(e.key === 'Enter'){ saveFix(editingId); }
     if(e.key === 'Escape'){ editingId = null; renderBoard(); }
   });
 
-  // header date from WED_DATE
-  try{
-    const d = new Date(WED_DATE + 'T12:00:00+13:00');
-    const wd = new Intl.DateTimeFormat('en-NZ', { timeZone: TZ, weekday: 'long' }).format(d);
-    const dn = parseInt(new Intl.DateTimeFormat('en-NZ', { timeZone: TZ, day: 'numeric' }).format(d), 10);
-    $('wdDateChip').textContent = wd + ' ' + ordinal(dn);
-
-  }catch(e){}
-
-  const savedName = store.get('wed_name'); if(savedName) $('wdName').value = savedName;
+  const savedName = store.get('md_name'); if(savedName) $('mdName').value = savedName;
 
   // live updates + backup polling
   try{
-    sb.channel('wed-live').on('postgres_changes', { event: '*', schema: 'public', table: 'cc_wed_steps' }, () => { if(editingId === null) refresh(); }).subscribe();
+    sb.channel('md-live').on('postgres_changes', { event: '*', schema: 'public', table: 'cc_medal_entries' }, () => { if(editingId === null) refresh(); }).subscribe();
   }catch(e){ console.warn('Realtime unavailable, using polling', e); }
   setInterval(() => { if(!document.hidden && editingId === null) refresh(); }, 15000);
   document.addEventListener('visibilitychange', () => { if(!document.hidden && editingId === null) refresh(); });
-  setInterval(renderClock, 1000);
 
-  renderClock(); renderAll(); refresh();
+  renderAll(); refresh();
 })();
 </script>
 
 <script>
 (function(){
-  // Tabs. Queen's Assassins is the main page. Other tabs can be opened directly with
-  // #wednesday or #white-knights on the end of the link.
-  var order = ['c5', 'wed', 'wk'];
-  var tabs = { c5: ['tabBtnC5', 'tab-c5'], wed: ['tabBtnWed', 'tab-wed'], wk: ['tabBtnWk', 'tab-wk'] };
-  var titles = { c5: 'Challenge Five: The Queen\u2019s Assassins', wed: 'Wednesday step challenge', wk: 'Challenge Four: The White Knights' };
+  // Tabs: Tuesday Medal Challenge opens by default. Use #queens-assassins or #white-knights to open the others.
+  var order = ['md', 'c5', 'wk'];
+  var tabs = { md: { btn: 'tabBtnMd', pane: 'tab-md', title: 'Tuesday Medal Challenge' },
+               c5: { btn: 'tabBtnC5', pane: 'tab-c5', title: 'Challenge Five: The Queen\u2019s Assassins' },
+               wk: { btn: 'tabBtnWk', pane: 'tab-wk', title: 'Challenge Four: The White Knights' } };
   function show(k, scroll){
     order.forEach(function(key){
       var on = key === k;
-      document.getElementById(tabs[key][1]).hidden = !on;
-      var b = document.getElementById(tabs[key][0]);
+      document.getElementById(tabs[key].pane).hidden = !on;
+      var b = document.getElementById(tabs[key].btn);
       b.setAttribute('aria-selected', String(on));
       b.tabIndex = on ? 0 : -1;
-      if(on && b.scrollIntoView){ try{ b.scrollIntoView({ inline: 'center', block: 'nearest' }); }catch(e){} }
     });
     document.body.setAttribute('data-tab', k);
-    document.title = titles[k];
+    document.title = tabs[k].title;
     if(scroll) window.scrollTo(0, 0);
   }
-  order.forEach(function(k){
-    document.getElementById(tabs[k][0]).addEventListener('click', function(){ show(k, true); });
-  });
+  order.forEach(function(k){ document.getElementById(tabs[k].btn).addEventListener('click', function(){ show(k, true); }); });
   document.querySelector('.tabbar').addEventListener('keydown', function(e){
-    if(e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    var cur = order.indexOf(document.body.getAttribute('data-tab'));
-    var next = order[(cur + (e.key === 'ArrowRight' ? 1 : order.length - 1)) % order.length];
-    show(next, false); document.getElementById(tabs[next][0]).focus();
+    if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+      var i = order.indexOf(document.body.getAttribute('data-tab'));
+      var k = order[(i + (e.key === 'ArrowRight' ? 1 : order.length - 1)) % order.length];
+      show(k, false); document.getElementById(tabs[k].btn).focus();
+    }
   });
-  var h = location.hash;
-  show(h === '#white-knights' ? 'wk' : h === '#wednesday' ? 'wed' : 'c5', false);
+  show(location.hash === '#white-knights' ? 'wk' : location.hash === '#queens-assassins' ? 'c5' : 'md', false);
 })();
 </script>
 </body>
