@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d11">
-<title>Tuesday Medal Challenge</title>
+<title>Wednesday Step Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -240,19 +240,50 @@
   .entry-text{ font-size:12px; color:var(--dim); }
   .entry-text b{ color:var(--text); font-weight:700; }
   @media(max-width:420px){ .pts-grid{ grid-template-columns:1fr; } }
+
+  /* ================= WEDNESDAY STEP TRACKER ================= */
+  .tabbar .inner{ grid-template-columns:repeat(4,1fr); gap:4px; padding:8px 6px; }
+  .tab{ font-size:10.5px; line-height:1.1; padding:0 3px; }
+  .tab small{ font-size:8.5px; letter-spacing:.1em; }
+  .tab[data-k="ws"][aria-selected="true"]{ border-color:#2fae6f; background:linear-gradient(180deg,rgba(47,174,111,.30),rgba(47,174,111,.10)); }
+  body[data-tab="ws"]{ background: radial-gradient(900px 420px at 50% -140px, rgba(47,174,111,.26), transparent 70%), var(--bg); }
+  #tab-ws{ --blue:#2fae6f; --blue-bright:#6ee7a8; --blue-dark:#0d3b24; --silver:#e8f5ee; }
+  #tab-ws nav.top a.go{ color:#04170d; }
+  #tab-ws .banner{ background:rgba(13,59,36,.45); border-color:#0d3b24; }
+  #tab-ws .rule-line{ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='14'%3E%3Cpath d='M0 7h36' stroke='%232fae6f' stroke-width='1.4'/%3E%3Cpath d='M6 7l3-6 3 6M22 7l3 6 3-6' fill='%232fae6f'/%3E%3C/svg%3E") repeat-x center; }
+  #tab-ws .tile.big{ background:linear-gradient(135deg,rgba(47,174,111,.24),var(--panel) 62%); border-color:rgba(47,174,111,.45); }
+  #tab-ws .summary{ border-color:rgba(47,174,111,.55); }
+  #tab-ws .submit{ color:#04170d; background:linear-gradient(180deg,#3cc884,#1f9a5c); box-shadow:0 12px 28px -14px rgba(47,174,111,.9); }
+  #tab-ws .submit:disabled{ background:var(--panel-2); color:var(--faint); box-shadow:none; }
+  #tab-ws .opt[aria-pressed="true"]{ color:#fff; border-color:#6ee7a8; }
+  #tab-ws .mini.save{ color:#04170d; border-color:#6ee7a8; }
+  #tab-ws .lb-row.first{ border-color:rgba(232,245,238,.75); background:linear-gradient(135deg,rgba(47,174,111,.28),var(--panel) 70%); box-shadow:0 10px 30px -16px rgba(47,174,111,.85); }
+  #tab-ws .lb-row.first .lb-name::before{ content:'★ '; }
+  #tab-ws .lb-edit select{ height:44px; padding:0 10px; border-radius:10px; border:1.5px solid var(--line); background:var(--panel-2); color:var(--text); font:600 16px 'Inter',sans-serif; text-transform:none; letter-spacing:0; }
+  #tab-ws .lb-edit select:focus{ outline:2px solid var(--blue); outline-offset:1px; }
+  #tab-ws .dev{ color:var(--dim); }
+  #tab-ws .pill{ font-size:12px; font-weight:800; letter-spacing:.14em; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--panel-2); }
+  #tab-ws .pill[data-phase="live"]{ background:#1f9a5c; border-color:#6ee7a8; color:#fff; }
+  #tab-ws .pill[data-phase="live"]::before{ content:''; display:inline-block; width:7px; height:7px; border-radius:50%; background:#fff; margin-right:7px; animation:c5blink 1.4s infinite; }
+  #tab-ws .pill[data-phase="ended"]{ border-color:var(--silver); color:var(--silver); }
+  #tab-ws .cd{ display:inline-flex; flex-direction:column; gap:2px; margin-top:14px; padding:12px 18px; border-radius:var(--radius); background:linear-gradient(180deg,var(--panel-2),var(--panel)); border:1px solid var(--line); }
+  #tab-ws .cd-label{ font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--dim); }
+  #tab-ws .cd-time{ font-size:32px; font-weight:800; letter-spacing:.02em; }
+  #tab-ws .tile-val{ overflow-wrap:anywhere; }
 </style>
 </head>
-<body data-tab="md">
+<body data-tab="ws">
 
 <div class="tabbar" role="tablist" aria-label="Challenges">
   <div class="inner">
-    <button class="tab" id="tabBtnMd" data-k="md" role="tab" aria-selected="true" aria-controls="tab-md"><small>Tuesday</small>Medal Challenge</button>
+    <button class="tab" id="tabBtnWs" data-k="ws" role="tab" aria-selected="true" aria-controls="tab-ws"><small>Wednesday</small>Step Tracker</button>
+    <button class="tab" id="tabBtnMd" data-k="md" role="tab" aria-selected="false" aria-controls="tab-md" tabindex="-1"><small>Tuesday</small>Medal Challenge</button>
     <button class="tab" id="tabBtnC5" data-k="c5" role="tab" aria-selected="false" aria-controls="tab-c5" tabindex="-1"><small>Challenge Five</small>The Queen’s Assassins</button>
     <button class="tab" id="tabBtnWk" data-k="wk" role="tab" aria-selected="false" aria-controls="tab-wk" tabindex="-1"><small>Challenge Four</small>The White Knights</button>
   </div>
 </div>
 
-<div id="tab-md" class="pane" role="tabpanel" aria-labelledby="tabBtnMd">
+<div id="tab-md" class="pane" role="tabpanel" aria-labelledby="tabBtnMd" hidden>
 
 <nav class="top" aria-label="Tuesday Medal Challenge sections">
   <div class="wrap">
@@ -360,6 +391,132 @@
   </div>
 </div>
 <div class="toast" id="mdToast" role="status" aria-live="polite"></div>
+
+</div>
+
+<div id="tab-ws" class="pane" role="tabpanel" aria-labelledby="tabBtnWs">
+
+<nav class="top" aria-label="Wednesday Step Tracker sections">
+  <div class="wrap">
+    <a href="#ws-board">Leaderboard</a>
+    <a href="#ws-mission">The Rules</a>
+    <a class="go" href="#ws-submit">Submit my steps</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="watermark glyph" aria-hidden="true">★&#xFE0E;</div>
+    <div class="kicker"><span class="glyph" aria-hidden="true">★&#xFE0E;</span> Wednesday</div>
+    <h1>Wednesday <em>Step Tracker</em></h1>
+    <div class="chips">
+      <span class="chip-info">Team Cheshire Cats</span>
+      <span class="chip-info" id="wsDateChip">Wednesday</span>
+      <span class="chip-info" id="wsHoursChip">All day · NZ time</span>
+      <span class="pill" id="wsPill" data-phase="before">LOADING</span>
+    </div>
+    <p class="lede">Every step you take on Wednesday counts. Wear your watch, carry your phone, and keep moving all day. Everyone’s steps are added together for the team’s combined score.</p>
+    <div class="banner">ALL DAY. EVERY STEP COUNTS.</div><br>
+    <div class="cd">
+      <span class="cd-label" id="wsCdLabel">Starts in</span>
+      <span class="cd-time num" id="wsCdTime">--:--:--</span>
+    </div>
+  </header>
+
+  <div class="setup-error" id="wsSetupError" hidden>
+    <b>Setup not finished.</b> The Wednesday Step Tracker table was not found. In Supabase, open SQL Editor and run the Wednesday Step Tracker SQL, then refresh this page.
+  </div>
+
+  <div class="rule-line" aria-hidden="true"></div>
+
+  <div class="ov" aria-label="Cheshire Cats scoreboard">
+    <div class="tile big">
+      <div class="tile-label">Cheshire Cats · combined steps</div>
+      <div class="tile-val num" id="wsTotal">0<small>steps</small></div>
+    </div>
+    <div class="tile"><div class="tile-label">People in</div><div class="tile-val num" id="wsCount">0</div></div>
+    <div class="tile"><div class="tile-label">Top total</div><div class="tile-val num" id="wsTop">0</div></div>
+    <div class="tile"><div class="tile-label">Average</div><div class="tile-val num" id="wsAvg">0</div></div>
+  </div>
+
+  <section id="ws-submit">
+    <div class="sec-head"><h2>Submit your steps</h2><span class="sec-note">One total per person</span></div>
+    <div class="card">
+      <label class="fl" for="wsName">Your name</label>
+      <input class="txt" type="text" id="wsName" maxlength="30" placeholder="First name and last initial" autocomplete="given-name">
+      <div class="help">Use the same name every time. Two people with the same first name? Add a last initial.</div>
+
+      <label class="fl" for="wsSteps">Your total steps for Wednesday</label>
+      <input class="big num" type="number" id="wsSteps" inputmode="numeric" min="0" step="1" placeholder="0">
+      <div class="help">Read your total from your device at the end of Wednesday (midnight NZ time), then enter it here.</div>
+
+      <label class="fl" id="wsDevLbl">What recorded your steps?</label>
+      <div class="opts" id="wsDevOpts" role="group" aria-labelledby="wsDevLbl">
+        <button type="button" class="opt" data-dev="Smart watch" aria-pressed="false">Smart watch</button>
+        <button type="button" class="opt" data-dev="Fitness tracker" aria-pressed="false">Fitness tracker</button>
+        <button type="button" class="opt" data-dev="Phone step counter" aria-pressed="false">Phone step counter</button>
+        <button type="button" class="opt" data-dev="Other reliable device" aria-pressed="false">Other reliable device</button>
+      </div>
+
+      <label class="check" for="wsChk"><input type="checkbox" id="wsChk"><span>These steps were <b>recorded on a device</b> on Wednesday, and I can <b>show the evidence</b> if asked.</span></label>
+
+      <div class="summary">
+        <div class="eq num" id="wsEq">Enter your name and your steps</div>
+        <div class="add num" id="wsAdd">+0<span> steps</span></div>
+      </div>
+      <button class="submit" id="wsSubmit" type="button" disabled>Submit my total</button>
+      <div class="lock-note" id="wsLock"></div>
+      <div class="ok" id="wsOk" hidden></div>
+      <div class="help" style="text-align:center">No shortcuts. No guessing. If it isn’t recorded, it doesn’t count.</div>
+    </div>
+  </section>
+
+  <section id="ws-board">
+    <div class="sec-head"><h2>The Leaderboard</h2><span class="sec-note">Ranked by steps · updates live</span></div>
+    <ol class="lb" id="wsLb"><li class="empty">Loading the step counts…</li></ol>
+  </section>
+
+  <section id="ws-mission">
+    <div class="sec-head"><h2>The Rules</h2></div>
+    <div class="card decree">
+      <h3>Wednesday Step Tracker</h3>
+      <p>A daily step challenge for the whole team. Every step counts, from the first thing in the morning to the last thing at night.</p>
+
+      <h3>Your mission</h3>
+      <p>All day <b>Wednesday</b>, from midnight to midnight NZ time, track your steps. Walk, run, train, commute. However you move, it all adds up.</p>
+
+      <h3>The rules</h3>
+      <p>Your steps must be tracked on a device as evidence. This can include a:</p>
+      <ul>
+        <li>Smart watch</li>
+        <li>Fitness tracker</li>
+        <li>Phone step counter</li>
+        <li>Other reliable tracking device</li>
+      </ul>
+      <p>At the end of Wednesday, submit your recorded total. You can submit one total per person.</p>
+
+      <h3>The score</h3>
+      <p>Everyone’s steps are added together. The <b>combined total</b> is the team’s score.</p>
+      <p><b>All day Wednesday. Every step counts.</b></p>
+    </div>
+  </section>
+
+  <footer>All times New Zealand. Totals are saved to the shared database and update live for everyone. <span class="glyph">★&#xFE0E;</span></footer>
+</div>
+
+<div class="sheet" id="wsSheet" role="dialog" aria-modal="true" aria-labelledby="wsSheetTitle" hidden>
+  <div class="sheet-card">
+    <h3 id="wsSheetTitle">Submit this total?</h3>
+    <div class="sheet-big num" id="wsSheetBig">0 steps</div>
+    <div class="sheet-sub" id="wsSheetSub"></div>
+    <div class="sheet-warn">Made a mistake? You can fix it afterwards with ✎ Correct on your row.</div>
+    <div class="sheet-actions">
+      <button class="submit" id="wsConfirm" type="button">Yes, submit it</button>
+      <button class="btn-ghost" id="wsCancel" type="button">Go back</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="wsToast" role="status" aria-live="polite"></div>
 
 </div>
 
@@ -1330,9 +1487,231 @@
 
 <script>
 (function(){
-  // Tabs: Tuesday Medal Challenge opens by default. Use #queens-assassins or #white-knights to open the others.
-  var order = ['md', 'c5', 'wk'];
+  // ---- Supabase (same project as the earlier challenges) ----
+  const SUPABASE_URL = 'https://ktvccsdglgqtketqytsb.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_SPtO-5L4vs7SpxTONGF4TA_mOVGzPaD';
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const TZ = 'Pacific/Auckland';
+  const WS_DATE = '2026-12-02';          // Wednesday (change this if the date moves)
+  const TEAM = 'Cheshire Cats';
+  const $ = id => document.getElementById(id);
+
+  /*WS-PURE-START*/
+  const DEVICES = ['Smart watch', 'Fitness tracker', 'Phone step counter', 'Other reliable device'];
+  const pad = n => String(n).padStart(2, '0');
+  function validSteps(n){ return Number.isInteger(n) && n >= 0 && n <= 2147483647; }
+  function totalSteps(rows){ return rows.reduce((s, r) => s + r.steps, 0); }
+  function averageSteps(rows){ return rows.length ? Math.round(totalSteps(rows) / rows.length) : 0; }
+  function rankAssassins(rows){
+    const sorted = rows.slice().sort((a, b) => b.steps - a.steps || a.name.localeCompare(b.name));
+    let pos = 0, prev = null;
+    return sorted.map((r, i) => { if(prev === null || r.steps !== prev){ pos = i + 1; prev = r.steps; } return Object.assign({}, r, { pos }); });
+  }
+  function phaseFor(now, start, end){ return now < start ? 'before' : (now >= end ? 'ended' : 'live'); }
+  function fmtDur(ms){ const t = Math.max(0, Math.floor(ms / 1000)); return pad(Math.floor(t / 3600)) + ':' + pad(Math.floor(t % 3600 / 60)) + ':' + pad(t % 60); }
+  function ordinal(n){ const v = n % 100; if(v >= 11 && v <= 13) return n + 'th'; return n + (['th','st','nd','rd'][n % 10] || 'th'); }
+  function normName(s){ return (s || '').trim().replace(/\s+/g, ' '); }
+  /*WS-PURE-END*/
+
+  const START_MS = Date.parse(WS_DATE + 'T00:00:00+13:00');
+  const END_MS = START_MS + 24 * 3600 * 1000;   // midnight at the end of Wednesday
+
+  const state = { scores: [], ready: false, setupMissing: false };
+  let device = null, pendingId = null, sending = false, editingId = null, armedId = null, armedTimer = null;
+
+  const fmt = n => Number(n).toLocaleString('en-NZ');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function uuid(){
+    if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+  }
+  const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k, v){ try{ localStorage.setItem(k, v); }catch(e){} } };
+  function toast(msg){ const t = $('wsToast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 3400); }
+  const nzTime = ms => new Intl.DateTimeFormat('en-NZ', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms));
+  const existingFor = name => state.scores.find(s => s.name.toLowerCase() === name.toLowerCase());
+
+  // ---------- clock (information only, nothing is blocked) ----------
+  function renderClock(){
+    const now = Date.now(), ph = phaseFor(now, START_MS, END_MS), pill = $('wsPill');
+    pill.dataset.phase = ph;
+    pill.textContent = ph === 'live' ? 'LIVE' : ph === 'before' ? 'STARTS SOON' : 'DAY ENDED';
+    $('wsCdLabel').textContent = ph === 'before' ? 'Starts in' : ph === 'live' ? 'Time remaining' : 'Submit your recorded total';
+    $('wsCdTime').textContent = ph === 'before' ? fmtDur(START_MS - now) : ph === 'live' ? fmtDur(END_MS - now) : '00:00:00';
+  }
+
+  // ---------- rendering ----------
+  function renderOverview(){
+    const rows = state.scores, best = rows.reduce((m, r) => Math.max(m, r.steps), 0);
+    $('wsTotal').innerHTML = fmt(totalSteps(rows)) + '<small>steps</small>';
+    $('wsCount').textContent = fmt(rows.length);
+    $('wsTop').textContent = fmt(best);
+    $('wsAvg').textContent = fmt(averageSteps(rows));
+  }
+
+  function renderBoard(){
+    const ranked = rankAssassins(state.scores), lb = $('wsLb');
+    if(!ranked.length){ lb.innerHTML = '<li class="empty">No totals yet. Keep moving.</li>'; return; }
+    const top = ranked[0].steps;
+    lb.innerHTML = ranked.map(r => {
+      const editing = editingId === r.id, armed = armedId === r.id;
+      const acts = editing ? '' : `<span class="acts"><button class="mini" type="button" data-edit="${r.id}">✎ Correct</button><button class="mini${armed ? ' armed' : ''}" type="button" data-del="${r.id}">${armed ? 'Tap to delete' : '✕'}</button></span>`;
+      const form = editing ? `<div class="lb-edit">
+          <label class="wide">Name<input id="wsEditName" type="text" maxlength="30" value="${esc(r.name)}"></label>
+          <label>Total steps<input id="wsEditSteps" class="num" type="number" inputmode="numeric" min="0" value="${r.steps}"></label>
+          <label>Device<select id="wsEditDev">${DEVICES.map(d => `<option${d === r.device ? ' selected' : ''}>${esc(d)}</option>`).join('')}</select></label>
+          <div class="edit-btns"><button class="mini save" type="button" data-save>Save correction</button><button class="mini" type="button" data-cancel>Cancel</button></div>
+        </div>` : '';
+      return `<li class="lb-row${r.pos === 1 && top > 0 ? ' first' : ''}">
+        <div class="pos num">${r.pos}</div>
+        <div>
+          <div class="lb-top"><span class="lb-name">${esc(r.name)}</span><span class="lb-reps num">${fmt(r.steps)}<small>steps</small></span></div>
+          <div class="bar"><i style="width:${top > 0 ? Math.max(2, Math.round(r.steps / top * 100)) : 0}%"></i></div>
+          <div class="lb-sub"><span class="dev">${esc(r.device)} · ${nzTime(new Date(r.created_at).getTime())}${r.corrected ? ' <span class="tag">· corrected</span>' : ''}</span>${acts}</div>
+          ${form}
+        </div></li>`;
+    }).join('');
+  }
+
+  function formState(){
+    const name = normName($('wsName').value), steps = $('wsSteps').value === '' ? NaN : parseInt($('wsSteps').value, 10), ex = name.length >= 2 ? existingFor(name) : null;
+    return { name, steps, ex, ok: name.length >= 2 && !ex && validSteps(steps) && !!device && $('wsChk').checked && !sending && state.ready };
+  }
+  function renderForm(){
+    document.querySelectorAll('[data-dev]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dev === device)));
+    const f = formState();
+    $('wsEq').textContent = f.name.length >= 2 && validSteps(f.steps) ? `${f.name} · ${TEAM}${device ? ' · ' + device : ''}` : 'Enter your name and your steps';
+    $('wsAdd').innerHTML = '+' + fmt(validSteps(f.steps) ? f.steps : 0) + '<span> steps</span>';
+    $('wsSubmit').disabled = !f.ok;
+    $('wsLock').textContent = f.name.length < 2 ? 'Type your name first. Totals can only be added against a name.'
+      : f.ex ? `${f.ex.name} has already submitted ${fmt(f.ex.steps)} steps. One total per person. Use ✎ Correct on your row to fix it.`
+      : !validSteps(f.steps) ? 'Enter your total steps as a whole number.'
+      : !device ? 'Pick the device that recorded your steps.'
+      : !$('wsChk').checked ? 'Tick the box to confirm your steps are recorded on a device.' : '';
+  }
+  function renderAll(){ renderOverview(); if(editingId === null) renderBoard(); renderForm(); }
+
+  // ---------- data ----------
+  async function refresh(){
+    try{
+      const { data, error } = await sb.from('cc_wed_steps').select('id,name,steps,device,corrected,created_at').order('steps', { ascending: false }).limit(1000);
+      if(error) throw error;
+      state.scores = (data || []).map(r => ({ id: r.id, name: r.name, steps: Number(r.steps) || 0, device: r.device, corrected: !!r.corrected, created_at: r.created_at }));
+      state.ready = true; state.setupMissing = false;
+    }catch(e){
+      console.error(e);
+      if(state.ready) toast('Connection hiccup. Showing the last known totals.'); else state.setupMissing = true;
+    }
+    $('wsSetupError').hidden = !state.setupMissing;
+    renderAll();
+  }
+
+  // ---------- submitting a total ----------
+  function openSheet(){
+    const f = formState(); if(!f.ok){ renderForm(); return; }
+    pendingId = uuid();
+    $('wsSheetBig').textContent = fmt(f.steps) + ' steps';
+    $('wsSheetSub').textContent = `${f.name} · ${device}`;
+    $('wsSheet').hidden = false; $('wsConfirm').disabled = false; $('wsConfirm').focus();
+  }
+  const closeSheet = () => { $('wsSheet').hidden = true; };
+
+  async function confirmSteps(){
+    if(sending || !pendingId) return;
+    const f = formState();
+    if(!(f.name.length >= 2 && validSteps(f.steps) && device)){ closeSheet(); toast('Check your name, steps and device.'); return; }
+    sending = true; $('wsConfirm').disabled = true; $('wsSubmit').disabled = true;
+    store.set('ws_name', f.name);
+    try{
+      const { error } = await sb.from('cc_wed_steps').insert({ id: pendingId, name: f.name, steps: f.steps, device });
+      if(error && error.code === '23505' && !/pkey/.test(error.message || '')){ closeSheet(); toast(f.name + ' has already submitted a total.'); }
+      else if(error && error.code !== '23505'){ throw error; }
+      else {
+        closeSheet(); pendingId = null;
+        $('wsOk').textContent = `✔ Submitted: ${fmt(f.steps)} steps for ${f.name} at ${nzTime(Date.now())}`; $('wsOk').hidden = false;
+        toast(`${fmt(f.steps)} steps added to ${TEAM}`);
+        $('wsSteps').value = ''; $('wsChk').checked = false;
+      }
+    }catch(e){ console.error(e); toast('Could not save that total. Check your signal and try again.'); }
+    await refresh();
+    setTimeout(() => { sending = false; renderForm(); }, 1200);
+  }
+
+  // ---------- corrections ----------
+  function arm(id){ armedId = id; clearTimeout(armedTimer); armedTimer = setTimeout(() => { armedId = null; if(editingId === null) renderBoard(); }, 4000); if(editingId === null) renderBoard(); }
+  async function saveFix(id){
+    const cur = state.scores.find(x => x.id === id);
+    if(!cur){ editingId = null; renderBoard(); return; }
+    const name = normName($('wsEditName').value), steps = parseInt($('wsEditSteps').value, 10), dev = $('wsEditDev').value;
+    if(name.length < 2){ toast('Name needs at least 2 letters.'); return; }
+    if(!validSteps(steps)){ toast('Enter a whole number of steps (0 or more).'); return; }
+    const dup = existingFor(name);
+    if(dup && dup.id !== id){ toast(dup.name + ' already has a total. Names must be different.'); return; }
+    if(name === cur.name && steps === cur.steps && dev === cur.device){ editingId = null; renderBoard(); return; }
+    const payload = { name, steps, device: dev, updated_at: new Date().toISOString() };
+    if(steps !== cur.steps) payload.corrected = true;      // flag changes to the step total itself
+    const { error } = await sb.from('cc_wed_steps').update(payload).eq('id', id);
+    if(error){ console.error(error); toast(error.code === '23505' ? 'That name already has a total.' : 'Could not save that correction.'); return; }
+    editingId = null; toast('Total corrected'); await refresh(); renderBoard();
+  }
+  async function removeScore(id){
+    if(armedId !== id){ arm(id); return; }
+    armedId = null;
+    const { error } = await sb.from('cc_wed_steps').delete().eq('id', id);
+    if(error){ console.error(error); toast('Could not delete that total.'); return; }
+    toast('Total deleted'); await refresh();
+  }
+
+  // ---------- wiring ----------
+  $('wsDevOpts').addEventListener('click', e => { const b = e.target.closest('[data-dev]'); if(!b) return; device = b.dataset.dev; $('wsOk').hidden = true; renderForm(); });
+  ['wsName','wsSteps'].forEach(id => $(id).addEventListener('input', () => { $('wsOk').hidden = true; renderForm(); }));
+  $('wsChk').addEventListener('change', renderForm);
+  $('wsSubmit').addEventListener('click', openSheet);
+  $('wsConfirm').addEventListener('click', confirmSteps);
+  $('wsCancel').addEventListener('click', closeSheet);
+  $('wsSheet').addEventListener('click', e => { if(e.target === $('wsSheet')) closeSheet(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeSheet(); });
+  $('wsLb').addEventListener('click', e => {
+    const ed = e.target.closest('[data-edit]'), sv = e.target.closest('[data-save]'), dl = e.target.closest('[data-del]');
+    if(ed){ editingId = ed.dataset.edit; armedId = null; renderBoard(); const i = $('wsEditSteps'); if(i){ i.focus(); i.select(); } return; }
+    if(e.target.closest('[data-cancel]')){ editingId = null; renderBoard(); return; }
+    if(sv){ saveFix(editingId); return; }
+    if(dl) removeScore(dl.dataset.del);
+  });
+  $('wsLb').addEventListener('keydown', e => {
+    if(!['wsEditName','wsEditSteps','wsEditDev'].includes(e.target.id)) return;
+    if(e.key === 'Enter'){ saveFix(editingId); }
+    if(e.key === 'Escape'){ editingId = null; renderBoard(); }
+  });
+
+  // header date from WS_DATE
+  try{
+    const d = new Date(WS_DATE + 'T12:00:00+13:00');
+    const wd = new Intl.DateTimeFormat('en-NZ', { timeZone: TZ, weekday: 'long' }).format(d);
+    const dn = parseInt(new Intl.DateTimeFormat('en-NZ', { timeZone: TZ, day: 'numeric' }).format(d), 10);
+    $('wsDateChip').textContent = wd + ' ' + ordinal(dn);
+  }catch(e){}
+
+  const savedName = store.get('ws_name'); if(savedName) $('wsName').value = savedName;
+
+  // live updates + backup polling
+  try{
+    sb.channel('ws-live').on('postgres_changes', { event: '*', schema: 'public', table: 'cc_wed_steps' }, () => { if(editingId === null) refresh(); }).subscribe();
+  }catch(e){ console.warn('Realtime unavailable, using polling', e); }
+  setInterval(() => { if(!document.hidden && editingId === null) refresh(); }, 15000);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden && editingId === null) refresh(); });
+  setInterval(renderClock, 1000);
+
+  renderClock(); renderAll(); refresh();
+})();
+</script>
+
+<script>
+(function(){
+  // Tabs: Wednesday Step Tracker opens by default. Use #tuesday-medal, #queens-assassins or #white-knights to open the others.
+  var order = ['ws', 'md', 'c5', 'wk'];
   var tabs = { md: { btn: 'tabBtnMd', pane: 'tab-md', title: 'Tuesday Medal Challenge' },
+               ws: { btn: 'tabBtnWs', pane: 'tab-ws', title: 'Wednesday Step Tracker' },
                c5: { btn: 'tabBtnC5', pane: 'tab-c5', title: 'Challenge Five: The Queen\u2019s Assassins' },
                wk: { btn: 'tabBtnWk', pane: 'tab-wk', title: 'Challenge Four: The White Knights' } };
   function show(k, scroll){
@@ -1355,7 +1734,7 @@
       show(k, false); document.getElementById(tabs[k].btn).focus();
     }
   });
-  show(location.hash === '#white-knights' ? 'wk' : location.hash === '#queens-assassins' ? 'c5' : 'md', false);
+  show(location.hash === '#white-knights' ? 'wk' : location.hash === '#queens-assassins' ? 'c5' : location.hash === '#tuesday-medal' ? 'md' : 'ws', false);
 })();
 </script>
 </body>
