@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d11">
-<title>Wednesday Step Tracker</title>
+<title>Friday Stairs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -270,17 +270,139 @@
   #tab-ws .cd-label{ font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--dim); }
   #tab-ws .cd-time{ font-size:32px; font-weight:800; letter-spacing:.02em; }
   #tab-ws .tile-val{ overflow-wrap:anywhere; }
+
+  /* ================= STAIR CLIMB COUNTER ================= */
+  .tabbar .inner{ display:flex; overflow-x:auto; gap:5px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .tabbar .inner::-webkit-scrollbar{ display:none; }
+  .tab{ flex:0 0 auto; min-width:92px; }
+  .goalbar{ height:10px; border-radius:99px; background:var(--panel-2); border:1px solid var(--line); overflow:hidden; margin-top:12px; }
+  .goalbar i{ display:block; height:100%; width:0; background:linear-gradient(90deg,#7c3aed,#c4b5fd); transition:width .6s ease; }
+  .goalnote{ font-size:12px; color:var(--dim); margin-top:7px; font-weight:600; }
+  .tab[data-k="st"][aria-selected="true"]{ border-color:#8b5cf6; background:linear-gradient(180deg,rgba(139,92,246,.30),rgba(139,92,246,.10)); }
+  body[data-tab="st"]{ background: radial-gradient(900px 420px at 50% -140px, rgba(139,92,246,.26), transparent 70%), var(--bg); }
+  #tab-st{ --blue:#8b5cf6; --blue-bright:#c4b5fd; --blue-dark:#2e1a5e; --silver:#f1ecff; }
+  #tab-st nav.top a.go{ color:#fff; }
+  #tab-st .rule-line{ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 7h28' stroke='%23e0a82e' stroke-width='1.2'/%3E%3Ccircle cx='14' cy='7' r='4' fill='none' stroke='%23e0a82e' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x center; }
+  #tab-st .tile.big{ background:linear-gradient(135deg,rgba(139,92,246,.24),var(--panel) 62%); border-color:rgba(139,92,246,.45); }
+  #tab-st .summary{ border-color:rgba(139,92,246,.55); }
+  #tab-st .submit{ color:#fff; background:linear-gradient(180deg,#9b7bf7,#7c3aed); box-shadow:0 12px 28px -14px rgba(139,92,246,.9); }
+  #tab-st .submit:disabled{ background:var(--panel-2); color:var(--faint); box-shadow:none; }
+  #tab-st .mini.save{ color:#fff; border-color:#c4b5fd; }
+  #tab-st .lb-row.first{ border-color:rgba(241,236,255,.75); background:linear-gradient(135deg,rgba(139,92,246,.26),var(--panel) 70%); box-shadow:0 10px 30px -16px rgba(139,92,246,.85); }
+  #tab-st .lb-row.first .lb-name::before{ content:'▲ '; color:var(--blue-bright); }
+  #tab-st input[type=number]{ -moz-appearance:textfield; appearance:textfield; }
+  #tab-st input[type=number]::-webkit-outer-spin-button, #tab-st input[type=number]::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
 </style>
 </head>
-<body data-tab="ws">
+<body data-tab="st">
 
 <div class="tabbar" role="tablist" aria-label="Challenges">
   <div class="inner">
-    <button class="tab" id="tabBtnWs" data-k="ws" role="tab" aria-selected="true" aria-controls="tab-ws"><small>Wednesday</small>Step Tracker</button>
+    <button class="tab" id="tabBtnSt" data-k="st" role="tab" aria-selected="true" aria-controls="tab-st"><small>Friday</small>Stairs</button>
+    <button class="tab" id="tabBtnWs" data-k="ws" role="tab" aria-selected="false" aria-controls="tab-ws" tabindex="-1"><small>Wednesday</small>Step Tracker</button>
     <button class="tab" id="tabBtnMd" data-k="md" role="tab" aria-selected="false" aria-controls="tab-md" tabindex="-1"><small>Tuesday</small>Medal Challenge</button>
     <button class="tab" id="tabBtnC5" data-k="c5" role="tab" aria-selected="false" aria-controls="tab-c5" tabindex="-1"><small>Challenge Five</small>The Queen’s Assassins</button>
     <button class="tab" id="tabBtnWk" data-k="wk" role="tab" aria-selected="false" aria-controls="tab-wk" tabindex="-1"><small>Challenge Four</small>The White Knights</button>
   </div>
+</div>
+
+<div id="tab-st" class="pane" role="tabpanel" aria-labelledby="tabBtnSt">
+
+<nav class="top" aria-label="Friday Stairs sections">
+  <div class="wrap">
+    <a href="#st-board">Leaderboard</a>
+    <a href="#st-how">How it works</a>
+    <a class="go" href="#st-submit">Add my climbs</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="watermark glyph" aria-hidden="true">▲&#xFE0E;</div>
+    <div class="kicker"><span class="glyph" aria-hidden="true">▲&#xFE0E;</span> Team target</div>
+    <h1>Friday <em>Stairs</em></h1>
+    <div class="chips">
+      <span class="chip-info">Team Cheshire Cats</span>
+      <span class="chip-info" id="stGoalChip">Target: 320 climbs</span>
+    </div>
+    <p class="lede">Every climb of the stairs counts. Add yours, and watch the team work towards 320 climbs together.</p>
+  </header>
+
+  <div class="setup-error" id="stSetupError" hidden>
+    <b>Setup not finished.</b> The Stair Climb Counter table was not found. In Supabase, open SQL Editor and run the Stair Climb Counter SQL, then refresh this page.
+  </div>
+
+  <div class="rule-line" aria-hidden="true"></div>
+
+  <div class="ov" aria-label="Cheshire Cats scoreboard">
+    <div class="tile big">
+      <div class="tile-label">Cheshire Cats · team climbs</div>
+      <div class="tile-val num" id="stTotal">0<small>of 320</small></div>
+      <div class="goalbar" role="progressbar" aria-valuemin="0" aria-valuemax="320" aria-valuenow="0" id="stBarWrap"><i id="stBar"></i></div>
+      <div class="goalnote num" id="stNote">320 to go</div>
+    </div>
+    <div class="tile"><div class="tile-label">People in</div><div class="tile-val num" id="stCount">0</div></div>
+    <div class="tile"><div class="tile-label">Top climber</div><div class="tile-val num" id="stTop">0</div></div>
+    <div class="tile"><div class="tile-label">To go</div><div class="tile-val num" id="stLeft">320</div></div>
+  </div>
+
+  <section id="st-submit">
+    <div class="sec-head"><h2>Add your climbs</h2><span class="sec-note">Add as many times as you like</span></div>
+    <div class="card">
+      <label class="fl" for="stName">Your name</label>
+      <input class="txt" type="text" id="stName" maxlength="30" placeholder="First name and last initial" autocomplete="given-name">
+      <div class="help">Use the same name every time so your climbs are added together. Two people with the same first name? Add a last initial.</div>
+
+      <label class="fl">Climbs of the stairs</label>
+      <div class="medal-row">
+        <div class="medal-name"><span class="dot s" style="background:radial-gradient(circle at 30% 30%,#d9ccff,#7c3aed)"></span><span>Climbs<small>Each climb adds 1 to the team total</small></span></div>
+        <div class="stepper"><button type="button" data-d="-1" aria-label="Fewer climbs">−</button><input class="num" type="number" id="stClimbs" inputmode="numeric" min="0" step="1" placeholder="0" aria-label="Number of climbs"><button type="button" data-d="1" aria-label="More climbs">+</button></div>
+      </div>
+
+      <div class="summary">
+        <div class="eq num" id="stEq">Enter your name and your climbs</div>
+        <div class="add num" id="stAdd">+0<span> climbs</span></div>
+      </div>
+      <button class="submit" id="stSubmit" type="button" disabled>Add my climbs</button>
+      <div class="lock-note" id="stLock"></div>
+      <div class="ok" id="stOk" hidden></div>
+    </div>
+  </section>
+
+  <section id="st-board">
+    <div class="sec-head"><h2>The Leaderboard</h2><span class="sec-note">Ranked by climbs · updates live</span></div>
+    <ol class="lb" id="stLb"><li class="empty">Loading the climbs…</li></ol>
+  </section>
+
+  <section id="st-how">
+    <div class="sec-head"><h2>How it works</h2></div>
+    <div class="card decree">
+      <h3>The target</h3>
+      <p>Together, the team needs <b>320 climbs of the stairs</b>.</p>
+      <h3>Your part</h3>
+      <p>Every time you climb the stairs, count it. Add your climbs here as you go, or all at once. You can add as many entries as you like, and they are all added to your total.</p>
+      <h3>The score</h3>
+      <p>Everyone’s climbs are added together. The <b>combined total</b> is the team’s score.</p>
+    </div>
+  </section>
+
+  <footer>All times New Zealand. Climbs are saved to the shared database and update live for everyone. <span class="glyph">▲&#xFE0E;</span></footer>
+</div>
+
+<div class="sheet" id="stSheet" role="dialog" aria-modal="true" aria-labelledby="stSheetTitle" hidden>
+  <div class="sheet-card">
+    <h3 id="stSheetTitle">Add these climbs?</h3>
+    <div class="sheet-big num" id="stSheetBig">0 climbs</div>
+    <div class="sheet-sub" id="stSheetSub"></div>
+    <div class="sheet-warn">Made a mistake? You can fix it afterwards with ✎ Correct on your entry.</div>
+    <div class="sheet-actions">
+      <button class="submit" id="stConfirm" type="button">Yes, add them</button>
+      <button class="btn-ghost" id="stCancel" type="button">Go back</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="stToast" role="status" aria-live="polite"></div>
+
 </div>
 
 <div id="tab-md" class="pane" role="tabpanel" aria-labelledby="tabBtnMd" hidden>
@@ -394,7 +516,7 @@
 
 </div>
 
-<div id="tab-ws" class="pane" role="tabpanel" aria-labelledby="tabBtnWs">
+<div id="tab-ws" class="pane" role="tabpanel" aria-labelledby="tabBtnWs" hidden>
 
 <nav class="top" aria-label="Wednesday Step Tracker sections">
   <div class="wrap">
@@ -1708,9 +1830,226 @@
 
 <script>
 (function(){
-  // Tabs: Wednesday Step Tracker opens by default. Use #tuesday-medal, #queens-assassins or #white-knights to open the others.
-  var order = ['ws', 'md', 'c5', 'wk'];
-  var tabs = { md: { btn: 'tabBtnMd', pane: 'tab-md', title: 'Tuesday Medal Challenge' },
+  const SUPABASE_URL = 'https://ktvccsdglgqtketqytsb.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_SPtO-5L4vs7SpxTONGF4TA_mOVGzPaD';
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const TZ = 'Pacific/Auckland';
+  const TEAM = 'Cheshire Cats';
+  const TARGET = 320;                       // team target (change here if it moves)
+  const $ = id => document.getElementById(id);
+
+  /*ST-PURE-START*/
+  function validClimbs(n){ return Number.isInteger(n) && n >= 1 && n <= 2147483647; }
+  function totalClimbs(rows){ return rows.reduce((s, r) => s + r.climbs, 0); }
+  function climbWord(n){ return n === 1 ? 'climb' : 'climbs'; }
+  // One person can add many entries. Their score is all their entries added together.
+  function groupPeople(rows){
+    const map = new Map();
+    rows.forEach(r => {
+      const key = r.name.toLowerCase();
+      let p = map.get(key);
+      if(!p){ p = { key, name: r.name, climbs: 0, entries: [] }; map.set(key, p); }
+      p.climbs += r.climbs; p.entries.push(r);
+    });
+    map.forEach(p => p.entries.sort((a, b) => new Date(a.created_at) - new Date(b.created_at)));
+    return Array.from(map.values());
+  }
+  function rankPeople(people){
+    const sorted = people.slice().sort((a, b) => b.climbs - a.climbs || a.name.localeCompare(b.name));
+    let pos = 0, prev = null;
+    return sorted.map((p, i) => { if(prev === null || p.climbs !== prev){ pos = i + 1; prev = p.climbs; } return Object.assign({}, p, { pos }); });
+  }
+  function normName(s){ return (s || '').trim().replace(/\s+/g, ' '); }
+  /*ST-PURE-END*/
+
+  const state = { rows: [], ready: false, setupMissing: false };
+  let pendingId = null, sending = false, editingId = null, armedId = null, armedTimer = null;
+
+  const fmt = n => Number(n).toLocaleString('en-NZ');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function uuid(){
+    if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+  }
+  const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k, v){ try{ localStorage.setItem(k, v); }catch(e){} } };
+  function toast(msg){ const t = $('stToast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 3400); }
+  const nzTime = ms => new Intl.DateTimeFormat('en-NZ', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms));
+  const parseCount = v => /^\d+$/.test(String(v).trim()) ? parseInt(v, 10) : NaN;
+
+  // ---------- rendering ----------
+  function renderOverview(){
+    const rows = state.rows, people = groupPeople(rows), total = totalClimbs(rows);
+    const best = people.reduce((m, p) => Math.max(m, p.climbs), 0), left = Math.max(0, TARGET - total);
+    const pct = Math.min(100, Math.round(total / TARGET * 100));
+    $('stTotal').innerHTML = fmt(total) + '<small>of ' + fmt(TARGET) + '</small>';
+    $('stBar').style.width = pct + '%';
+    $('stBarWrap').setAttribute('aria-valuenow', String(Math.min(total, TARGET)));
+    $('stNote').textContent = total >= TARGET ? 'Target reached! ' + fmt(total - TARGET) + ' over' : fmt(left) + ' to go · ' + pct + '%';
+    $('stCount').textContent = fmt(people.length);
+    $('stTop').textContent = fmt(best);
+    $('stLeft').textContent = total >= TARGET ? 'Done' : fmt(left);
+    $('stGoalChip').textContent = total >= TARGET ? 'Target reached!' : 'Target: ' + fmt(TARGET) + ' climbs';
+  }
+
+  function entryHtml(e, n, count){
+    const editing = editingId === e.id, armed = armedId === e.id;
+    const acts = editing ? '' : `<span class="acts"><button class="mini" type="button" data-edit="${e.id}">✎ Correct</button><button class="mini${armed ? ' armed' : ''}" type="button" data-del="${e.id}">${armed ? 'Tap to delete' : '✕'}</button></span>`;
+    const form = editing ? `<div class="lb-edit">
+        <label class="wide">Name<input id="stEditName" type="text" maxlength="30" value="${esc(e.name)}"></label>
+        <label>Climbs<input id="stEditClimbs" class="num" type="number" inputmode="numeric" min="1" step="1" value="${e.climbs}"></label>
+        <div class="edit-btns"><button class="mini save" type="button" data-save>Save correction</button><button class="mini" type="button" data-cancel>Cancel</button></div>
+      </div>` : '';
+    return `<div class="entry">
+      <div class="entry-row">
+        <span class="entry-text num">${count > 1 ? 'Entry ' + n + ' · ' : ''}${nzTime(new Date(e.created_at).getTime())} · <b>${fmt(e.climbs)} ${climbWord(e.climbs)}</b>${e.corrected ? ' <span class="tag">· corrected</span>' : ''}</span>
+        ${acts}
+      </div>
+      ${form}
+    </div>`;
+  }
+
+  function renderBoard(){
+    const ranked = rankPeople(groupPeople(state.rows)), lb = $('stLb');
+    if(!ranked.length){ lb.innerHTML = '<li class="empty">No climbs yet. Be the first on the board.</li>'; return; }
+    const top = ranked[0].climbs;
+    lb.innerHTML = ranked.map(r => {
+      const n = r.entries.length;
+      return `<li class="lb-row${r.pos === 1 && top > 0 ? ' first' : ''}">
+        <div class="pos num">${r.pos}</div>
+        <div>
+          <div class="lb-top"><span class="lb-name">${esc(r.name)}</span><span class="lb-reps num">${fmt(r.climbs)}<small>${climbWord(r.climbs)}</small></span></div>
+          <div class="bar"><i style="width:${top > 0 ? Math.max(2, Math.round(r.climbs / top * 100)) : 0}%"></i></div>
+          <div class="entries">${r.entries.map((e, i) => entryHtml(e, i + 1, n)).join('')}</div>
+        </div></li>`;
+    }).join('');
+  }
+
+  function formState(){
+    const name = normName($('stName').value), n = parseCount($('stClimbs').value);
+    const valid = validClimbs(n);
+    return { name, n, valid, ok: name.length >= 2 && valid && !sending && state.ready };
+  }
+  function renderForm(){
+    const f = formState();
+    $('stEq').textContent = f.name.length >= 2 && f.valid ? `${f.name} · ${TEAM}` : 'Enter your name and your climbs';
+    $('stAdd').innerHTML = '+' + fmt(f.valid ? f.n : 0) + '<span> ' + climbWord(f.valid ? f.n : 0) + '</span>';
+    $('stSubmit').disabled = !f.ok;
+    $('stLock').textContent = f.name.length < 2 ? 'Type your name first. Climbs are added against a name.'
+      : !f.valid ? 'Enter at least 1 climb (a whole number).' : '';
+  }
+  function renderAll(){ renderOverview(); if(editingId === null) renderBoard(); renderForm(); }
+
+  // ---------- data ----------
+  async function refresh(){
+    try{
+      const { data, error } = await sb.from('cc_stairs_entries').select('id,name,climbs,corrected,created_at').order('created_at', { ascending: false }).limit(2000);
+      if(error) throw error;
+      state.rows = (data || []).map(r => ({ id: r.id, name: r.name, climbs: Number(r.climbs) || 0, corrected: !!r.corrected, created_at: r.created_at }));
+      state.ready = true; state.setupMissing = false;
+    }catch(e){
+      console.error(e);
+      if(state.ready) toast('Connection hiccup. Showing the last known climbs.'); else state.setupMissing = true;
+    }
+    $('stSetupError').hidden = !state.setupMissing;
+    renderAll();
+  }
+
+  // ---------- adding ----------
+  function openSheet(){
+    const f = formState(); if(!f.ok){ renderForm(); return; }
+    pendingId = uuid();
+    $('stSheetBig').textContent = fmt(f.n) + ' ' + climbWord(f.n);
+    $('stSheetSub').textContent = f.name + ' · ' + TEAM;
+    $('stSheet').hidden = false; $('stConfirm').disabled = false; $('stConfirm').focus();
+  }
+  const closeSheet = () => { $('stSheet').hidden = true; };
+
+  async function confirmEntry(){
+    if(sending || !pendingId) return;
+    const f = formState();
+    if(!(f.name.length >= 2 && f.valid)){ closeSheet(); toast('Check your name and climbs.'); return; }
+    sending = true; $('stConfirm').disabled = true; $('stSubmit').disabled = true;
+    store.set('st_name', f.name);
+    try{
+      const { error } = await sb.from('cc_stairs_entries').insert({ id: pendingId, name: f.name, climbs: f.n });
+      if(error && error.code === '23505' && /pkey/.test(error.message || '')){ /* retry of the same submission: already saved */ }
+      else if(error) throw error;
+      closeSheet(); pendingId = null;
+      $('stOk').textContent = `✔ Added: ${fmt(f.n)} ${climbWord(f.n)} for ${f.name} at ${nzTime(Date.now())}`; $('stOk').hidden = false;
+      toast(`${fmt(f.n)} ${climbWord(f.n)} added to ${TEAM}`);
+      $('stClimbs').value = '';
+    }catch(e){ console.error(e); toast('Could not save those climbs. Check your signal and try again.'); }
+    await refresh();
+    setTimeout(() => { sending = false; renderForm(); }, 1200);
+  }
+
+  // ---------- corrections ----------
+  function arm(id){ armedId = id; clearTimeout(armedTimer); armedTimer = setTimeout(() => { armedId = null; if(editingId === null) renderBoard(); }, 4000); if(editingId === null) renderBoard(); }
+  async function saveFix(id){
+    const cur = state.rows.find(x => x.id === id);
+    if(!cur){ editingId = null; renderBoard(); return; }
+    const name = normName($('stEditName').value), n = parseCount($('stEditClimbs').value);
+    if(name.length < 2){ toast('Name needs at least 2 letters.'); return; }
+    if(!validClimbs(n)){ toast('Climbs must be a whole number, 1 or more. Use ✕ to delete an entry instead.'); return; }
+    if(name === cur.name && n === cur.climbs){ editingId = null; renderBoard(); return; }
+    const payload = { name, climbs: n, updated_at: new Date().toISOString() };
+    if(n !== cur.climbs) payload.corrected = true;       // flag changes to the climb count itself
+    const { error } = await sb.from('cc_stairs_entries').update(payload).eq('id', id);
+    if(error){ console.error(error); toast('Could not save that correction.'); return; }
+    editingId = null; toast('Entry corrected'); await refresh(); renderBoard();
+  }
+  async function removeEntry(id){
+    if(armedId !== id){ arm(id); return; }
+    armedId = null;
+    const { error } = await sb.from('cc_stairs_entries').delete().eq('id', id);
+    if(error){ console.error(error); toast('Could not delete that entry.'); return; }
+    toast('Entry deleted'); await refresh();
+  }
+
+  // ---------- wiring ----------
+  document.querySelectorAll('#tab-st .stepper button').forEach(b => b.addEventListener('click', () => {
+    const inp = $('stClimbs'), cur = parseCount(inp.value), base = Number.isInteger(cur) ? cur : 0;
+    inp.value = String(Math.max(0, base + parseInt(b.dataset.d, 10)));
+    $('stOk').hidden = true; renderForm();
+  }));
+  ['stName','stClimbs'].forEach(id => $(id).addEventListener('input', () => { $('stOk').hidden = true; renderForm(); }));
+  $('stSubmit').addEventListener('click', openSheet);
+  $('stConfirm').addEventListener('click', confirmEntry);
+  $('stCancel').addEventListener('click', closeSheet);
+  $('stSheet').addEventListener('click', e => { if(e.target === $('stSheet')) closeSheet(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeSheet(); });
+  $('stLb').addEventListener('click', e => {
+    const ed = e.target.closest('[data-edit]'), sv = e.target.closest('[data-save]'), dl = e.target.closest('[data-del]');
+    if(ed){ editingId = ed.dataset.edit; armedId = null; renderBoard(); const i = $('stEditClimbs'); if(i){ i.focus(); i.select(); } return; }
+    if(e.target.closest('[data-cancel]')){ editingId = null; renderBoard(); return; }
+    if(sv){ saveFix(editingId); return; }
+    if(dl) removeEntry(dl.dataset.del);
+  });
+  $('stLb').addEventListener('keydown', e => {
+    if(e.target.id !== 'stEditName' && e.target.id !== 'stEditClimbs') return;
+    if(e.key === 'Enter'){ saveFix(editingId); }
+    if(e.key === 'Escape'){ editingId = null; renderBoard(); }
+  });
+
+  const savedName = store.get('st_name'); if(savedName) $('stName').value = savedName;
+
+  try{
+    sb.channel('st-live').on('postgres_changes', { event: '*', schema: 'public', table: 'cc_stairs_entries' }, () => { if(editingId === null) refresh(); }).subscribe();
+  }catch(e){ console.warn('Realtime unavailable, using polling', e); }
+  setInterval(() => { if(!document.hidden && editingId === null) refresh(); }, 15000);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden && editingId === null) refresh(); });
+
+  renderAll(); refresh();
+})();
+</script>
+
+<script>
+(function(){
+  // Tabs: Friday Stairs opens by default. Use #wednesday-steps, #tuesday-medal, #queens-assassins or #white-knights to open the others.
+  var order = ['st', 'ws', 'md', 'c5', 'wk'];
+  var tabs = { st: { btn: 'tabBtnSt', pane: 'tab-st', title: 'Friday Stairs' },
+               md: { btn: 'tabBtnMd', pane: 'tab-md', title: 'Tuesday Medal Challenge' },
                ws: { btn: 'tabBtnWs', pane: 'tab-ws', title: 'Wednesday Step Tracker' },
                c5: { btn: 'tabBtnC5', pane: 'tab-c5', title: 'Challenge Five: The Queen\u2019s Assassins' },
                wk: { btn: 'tabBtnWk', pane: 'tab-wk', title: 'Challenge Four: The White Knights' } };
@@ -1724,6 +2063,8 @@
     });
     document.body.setAttribute('data-tab', k);
     document.title = tabs[k].title;
+    var activeBtn = document.getElementById(tabs[k].btn);
+    if(activeBtn.scrollIntoView) activeBtn.scrollIntoView({ inline: 'center', block: 'nearest' });
     if(scroll) window.scrollTo(0, 0);
   }
   order.forEach(function(k){ document.getElementById(tabs[k].btn).addEventListener('click', function(){ show(k, true); }); });
@@ -1734,7 +2075,7 @@
       show(k, false); document.getElementById(tabs[k].btn).focus();
     }
   });
-  show(location.hash === '#white-knights' ? 'wk' : location.hash === '#queens-assassins' ? 'c5' : location.hash === '#tuesday-medal' ? 'md' : 'ws', false);
+  show(location.hash === '#white-knights' ? 'wk' : location.hash === '#queens-assassins' ? 'c5' : location.hash === '#wednesday-steps' ? 'ws' : location.hash === '#tuesday-medal' ? 'md' : 'st', false);
 })();
 </script>
 </body>
